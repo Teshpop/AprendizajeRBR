@@ -1,5 +1,5 @@
 import { EngineView } from '@/engines'
-import { lessons } from '@/lessons'
+import { getLessonById } from '@/lessons'
 
 // Vista mínima del setup: muestra el engine en modo exploración.
 // feature/lesson-shell la sustituye por LessonShell y feature/home-summary-progress
@@ -10,7 +10,7 @@ interface LessonProps {
 }
 
 function Lesson({ lessonId, onExit }: LessonProps) {
-  const lesson = lessons.find((item) => item.id === lessonId)
+  const lesson = getLessonById(lessonId)
 
   return (
     <main className="mx-auto max-w-3xl p-4 md:p-8">

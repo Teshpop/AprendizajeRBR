@@ -53,7 +53,7 @@ Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no
   /engines       → EngineView.tsx (registro), FractionBarsEngine.tsx, SentenceBuilderEngine.tsx, index.ts (barrel)
                    fractionMath.ts (+ .test.ts)                        (feature/engine-fraction-bars)
                    sentenceCheck.ts (+ .test.ts)                       (feature/engine-sentence-builder)
-  /lessons       → fractions.json, first-conditional.json, index.ts (barrel + lista), lessons.test.ts
+  /lessons       → fractions.json, first-conditional.json, index.ts (barrel + cargador con import.meta.glob), lessons.test.ts
   /hooks         → useProgress.ts (+ .test.ts)                         (feature/home-summary-progress)
                    index.ts (barrel)
   /types         → lesson.ts, progress.ts, index.ts (barrel)
@@ -108,7 +108,7 @@ interface EngineProps<TData> {
 
 `LessonShell` recibe (`LessonShellProps`): `lesson`, `onChallengePassed(passed)`, `onComplete()` y `onExit()`.
 
-Agregar un tema nuevo con un engine existente = **solo crear un JSON** y registrarlo en `lessons/index.ts`. Agregar una interacción nueva = declarar su tipo en `types/lesson.ts`, crear el engine, añadir su caso en `EngineView` y su validador en `lessons.test.ts`.
+Agregar un tema nuevo con un engine existente = **solo crear un JSON** en `src/lessons/` (el cargador lo detecta con `import.meta.glob`). Agregar una interacción nueva = declarar su tipo en `types/lesson.ts`, crear el engine, añadir su caso en `EngineView` y su validador en `lessons.test.ts`.
 
 ## 8. Esquema JSON de lección
 Resumen de `src/types/lesson.ts`. `Lesson` es una unión discriminada por `engine`:
