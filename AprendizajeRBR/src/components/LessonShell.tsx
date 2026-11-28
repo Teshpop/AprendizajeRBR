@@ -19,6 +19,8 @@ import styles from './LessonShell.module.css'
 const subjects: Record<Subject, { label: string; className: string }> = {
   matematicas: { label: 'Matemáticas', className: styles.math },
   ingles: { label: 'Inglés', className: styles.english },
+  ciencias: { label: 'Ciencias', className: styles.science },
+  programacion: { label: 'Programación', className: styles.programming },
 }
 
 /** El estado pertenece a una lección: quien lo monte debe usar `key={lesson.id}`. */

@@ -6,6 +6,8 @@ import styles from './Home.module.css'
 const subjects: Record<Subject, { label: string; className: string }> = {
   matematicas: { label: 'Matemáticas', className: styles.math },
   ingles: { label: 'Inglés', className: styles.english },
+  ciencias: { label: 'Ciencias', className: styles.science },
+  programacion: { label: 'Programación', className: styles.programming },
 }
 
 interface HomeProps {

@@ -12,11 +12,16 @@
   --color-border: oklch(70.4% 0.04 256.788);
   --color-selected: oklch(92.9% 0.013 255.508);
 
-  /* Colores por materia: azul para matemáticas y verde para inglés. */
+  /* Colores por materia: azul para matemáticas, verde para inglés, cian para
+     ciencias y morado para programación. */
   --color-math: #1d4ed8;
   --color-math-soft: #eff6ff;
   --color-english: #15803d;
   --color-english-soft: #f0fdf4;
+  --color-science: #0e7490;
+  --color-science-soft: #ecfeff;
+  --color-programming: #7e22ce;
+  --color-programming-soft: #faf5ff;
 
   /* Piezas de fracción: un color fijo por denominador, para que piezas del mismo
      tamaño siempre coincidan. */

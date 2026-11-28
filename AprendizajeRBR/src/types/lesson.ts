@@ -1,7 +1,7 @@
 // Contratos compartidos entre lecciones, engines y LessonShell.
 // Cualquier cambio aquí va en un PR pequeño y avisando a la otra persona del equipo.
 
-export type Subject = 'matematicas' | 'ingles'
+export type Subject = 'matematicas' | 'ingles' | 'ciencias' | 'programacion'
 
 /** `explore`: sandbox sin evaluación. `challenge`: reto evaluado. */
 export type EngineMode = 'explore' | 'challenge'

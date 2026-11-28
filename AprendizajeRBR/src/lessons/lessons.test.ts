@@ -20,7 +20,7 @@ const isFraction = (value: unknown) =>
   isObject(value) && isPositiveInteger(value.num) && isPositiveInteger(value.den)
 
 // `Record` obliga a añadir una entrada al declarar una materia o un engine nuevos.
-const subjects: Record<Subject, true> = { matematicas: true, ingles: true }
+const subjects: Record<Subject, true> = { matematicas: true, ingles: true, ciencias: true, programacion: true }
 
 const dataValidators: Record<EngineName, (data: unknown) => boolean> = {
   'fraction-bars': (data) => isObject(data) && isFraction(data.target) && isListOf(data.pieces, isFraction),

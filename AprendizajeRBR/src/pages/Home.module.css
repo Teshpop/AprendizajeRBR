@@ -37,6 +37,16 @@
   --subject-background: var(--color-english-soft);
 }
 
+.science {
+  --subject-color: var(--color-science);
+  --subject-background: var(--color-science-soft);
+}
+
+.programming {
+  --subject-color: var(--color-programming);
+  --subject-background: var(--color-programming-soft);
+}
+
 .subject {
   display: block;
   font-size: 0.875rem;
