@@ -47,7 +47,7 @@ La integración continua queda pospuesta.
 Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no existe.
 ```
 /src
-  /components    → LessonShell, Feedback, ProgressBar, LessonSummary   (feature/lesson-shell)
+  /components    → LessonShell, Feedback, ProgressBar, LessonSummary (+ .module.css), lessonFlow.ts (+ .test.ts)
                    LessonCard                                          (feature/home-summary-progress)
                    index.ts (barrel)
   /engines       → EngineView.tsx (registro), index.ts (barrel)
@@ -67,7 +67,7 @@ Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no
 No hay página `Summary`: el Resumen es el paso 4 del `LessonShell`.
 Cada componente o página con estilos propios lleva su `Nombre.module.css` al lado.
 
-**Estado actual:** los dos engines son **provisionales** (simulan respuestas), las dos lecciones JSON son **semillas** de 1 reto y `Home` y `Lesson` son vistas mínimas. `LessonShell` y `useProgress` solo tienen su contrato en `types/`.
+**Estado actual:** `LessonShell` y los dos engines están implementados e integrados. Las dos lecciones JSON son **semillas** de 1 reto, `Home` es una vista mínima y los callbacks de progreso de `pages/Lesson.tsx` son provisionales (no guardan nada). `useProgress` solo tiene su contrato en `types/`.
 
 ## 6. Flujo de una lección (4 pasos)
 1. **Gancho:** problema cotidiano en 1–2 líneas + botón "Empezar".
