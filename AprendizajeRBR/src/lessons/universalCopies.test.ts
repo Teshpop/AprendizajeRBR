@@ -1,6 +1,7 @@
 // Las reproducciones experimentales conservan el contenido de las lecciones
 // originales: mismos textos pedagógicos, mismas piezas y mismas respuestas.
 import { describe, expect, it } from 'vitest'
+import { fractionCompositionModel } from '@/engines/universal/activities/fractionComposition'
 import type { Lesson } from '@/types'
 import { getLessonById, lessons } from './index'
 
@@ -33,7 +34,7 @@ function activities({ explore, challenges }: Lesson) {
   })
 }
 
-describe.each(['first-conditional'])('copia universal de %s', (originalId) => {
+describe.each(['first-conditional', 'fractions'])('copia universal de %s', (originalId) => {
   const original = getLessonById(originalId) as Lesson
   const copy = getLessonById(`${originalId}-universal`) as Lesson
 
@@ -51,6 +52,21 @@ describe.each(['first-conditional'])('copia universal de %s', (originalId) => {
 
   it('usa las mismas piezas y las mismas respuestas en cada paso', () => {
     expect(activities(copy)).toEqual(activities(original))
+  })
+})
+
+describe('copia universal de fracciones', () => {
+  const copy = getLessonById('fractions-universal') as Lesson
+
+  it('acepta distintas combinaciones equivalentes', () => {
+    const { data } = copy.challenges[0]
+    if (!('elements' in data) || data.type !== 'fraction-composition') throw new Error('Se esperaba una composición')
+    const accepted = (ids: string[]) => fractionCompositionModel.evaluate(data, { zones: [ids] }).correct
+    expect(accepted(['medio', 'cuarto-1'])).toBe(true)
+    expect(accepted(['cuarto-1', 'cuarto-2', 'cuarto-3'])).toBe(true)
+    expect(accepted(['medio', 'octavo-1', 'octavo-2'])).toBe(true)
+    expect(accepted(['cuarto-1', 'cuarto-2', 'octavo-1', 'octavo-2'])).toBe(true)
+    expect(accepted(['medio', 'octavo-1'])).toBe(false)
   })
 })
 
