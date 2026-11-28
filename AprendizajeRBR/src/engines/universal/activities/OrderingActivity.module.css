@@ -1,0 +1,64 @@
+/* Ordenamiento: ranuras en línea (como una frase) o apiladas (como un proceso). */
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.inline .item {
+  flex: 1 1 8rem;
+}
+
+/* Vacía: borde discontinuo. Ocupada: borde continuo. */
+.slot {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: calc(var(--touch-target) + 2 * var(--space-2) + 4px);
+  padding: var(--space-2);
+  border: 2px dashed var(--subject-color, var(--color-text));
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color 120ms,
+    outline-color 120ms;
+}
+
+.slotFilled {
+  border-style: solid;
+}
+
+.slotOver {
+  background: var(--subject-background, var(--color-selected));
+  outline-color: var(--subject-color, var(--color-text));
+}
+
+/* Número de ranura: dentro de la ranura vacía en línea, a su lado en la lista. */
+.marker {
+  color: var(--subject-color, var(--color-text));
+  font-weight: 700;
+}
+
+.stacked .marker {
+  flex: none;
+  min-width: 1.5rem;
+  text-align: right;
+}
