@@ -35,6 +35,23 @@
           { "num": 1, "den": 8 }
         ]
       }
+    },
+    {
+      "id": "temp-c2",
+      "prompt": "TEMP: iguala la mitad de la barra.",
+      "hint": "Cuenta cuántos cuartos u octavos caben en 1/2.",
+      "feedback_correct": "¡Bien! Tus piezas suman lo mismo que 1/2.",
+      "feedback_wrong": "Tus piezas no suman 1/2: compara dónde termina tu barra con la línea de la meta.",
+      "data": {
+        "target": { "num": 1, "den": 2 },
+        "pieces": [
+          { "num": 1, "den": 4 },
+          { "num": 1, "den": 4 },
+          { "num": 1, "den": 8 },
+          { "num": 2, "den": 4 },
+          { "num": 4, "den": 8 }
+        ]
+      }
     }
   ],
   "summary": {

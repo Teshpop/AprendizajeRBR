@@ -1,0 +1,224 @@
+/* Engine fraction-bars. Mobile-first: la base es móvil y se amplía desde 48rem. */
+
+.engine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.caption {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* SVG: ocupa todo el ancho y no deja hueco de línea debajo. */
+.shape {
+  display: block;
+  overflow: visible;
+}
+
+.shapeRect {
+  stroke: var(--color-text);
+}
+
+.shapeDivider {
+  stroke: var(--color-text);
+  stroke-dasharray: 3 3;
+  stroke-opacity: 0.6;
+}
+
+.shapeLabel {
+  fill: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Color por denominador (mapa en FractionShape.tsx). */
+.frac2 {
+  fill: var(--frac-2);
+}
+
+.frac3 {
+  fill: var(--frac-3);
+}
+
+.frac4 {
+  fill: var(--frac-4);
+}
+
+.frac6 {
+  fill: var(--frac-6);
+}
+
+.frac8 {
+  fill: var(--frac-8);
+}
+
+.frac12 {
+  fill: var(--frac-12);
+}
+
+.fracFallback {
+  fill: var(--frac-fallback);
+}
+
+/* Barra meta */
+.targetWhole {
+  fill: var(--color-selected);
+  stroke: var(--color-border);
+  stroke-width: 2;
+}
+
+.targetSegment {
+  fill: color-mix(in oklch, var(--color-math) 30%, transparent);
+  stroke: var(--color-math);
+  stroke-width: 2;
+}
+
+.targetTick {
+  stroke: var(--color-text);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+}
+
+/* Zona de suelta: sin padding horizontal para que las piezas empiecen en x = 0,
+   alineadas con la barra meta. */
+.zone {
+  position: relative;
+  padding-block: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  outline: 2px dashed transparent;
+  outline-offset: 2px;
+  transition:
+    background-color 120ms,
+    outline-color 120ms;
+}
+
+.zoneOver {
+  background: var(--color-math-soft);
+  outline-color: var(--color-math);
+}
+
+.zoneGuide {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.guideWhole {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.guideTarget {
+  stroke: var(--color-math);
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+
+.zoneRow {
+  position: relative;
+  display: flex;
+  min-height: var(--touch-target);
+}
+
+.zoneHint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-4);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.status {
+  margin-top: var(--space-2);
+}
+
+.statusMatch {
+  color: var(--color-math);
+  font-weight: 700;
+}
+
+/* Bandeja */
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: calc(var(--touch-target) + 2 * var(--space-2));
+  padding: var(--space-2);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+
+.trayOver {
+  background: var(--color-selected);
+  border-color: var(--color-text);
+}
+
+.trayEmpty {
+  align-self: center;
+  font-size: 0.875rem;
+}
+
+/* Piezas: botones táctiles (≥ 44 px de alto) que no desplazan la página al arrastrar. */
+.piece {
+  flex: none;
+  min-height: var(--touch-target);
+  border-radius: var(--radius-md);
+  touch-action: none;
+  transition:
+    scale 120ms,
+    box-shadow 120ms;
+}
+
+.piece:focus-visible {
+  outline: 3px solid var(--color-math);
+  outline-offset: 2px;
+}
+
+.pieceDragging {
+  position: relative;
+  z-index: 10;
+  scale: 1.05;
+  box-shadow: 0 6px 16px color-mix(in oklch, var(--color-text) 30%, transparent);
+  cursor: grabbing;
+}
+
+.piece:disabled {
+  cursor: default;
+}
+
+@media (min-width: 48rem) {
+  .engine {
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .tray {
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+}

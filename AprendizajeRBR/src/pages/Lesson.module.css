@@ -5,3 +5,16 @@
 .notFound {
   margin-top: var(--space-4);
 }
+
+/* TEMP: arnés de prueba de engines. Quitar al integrar LessonShell. */
+.tempControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}
+
+.tempMessage {
+  min-height: 1.5rem;
+  font-weight: 600;
+}

@@ -50,9 +50,11 @@ Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no
   /components    → LessonShell, Feedback, ProgressBar, LessonSummary   (feature/lesson-shell)
                    LessonCard                                          (feature/home-summary-progress)
                    index.ts (barrel)
-  /engines       → EngineView.tsx (registro), FractionBarsEngine.tsx, SentenceBuilderEngine.tsx, index.ts (barrel)
-                   fractionMath.ts (+ .test.ts)                        (feature/engine-fraction-bars)
-                   sentenceCheck.ts (+ .test.ts)                       (feature/engine-sentence-builder)
+  /engines       → EngineView.tsx (registro), index.ts (barrel)
+    /fractions   → FractionBarsEngine.tsx (+ .module.css), FractionShape.tsx, TargetBar.tsx,
+                   FractionPiece.tsx, DropArea.tsx, fractionMath.ts (+ .test.ts)
+    /sentences   → SentenceBuilderEngine.tsx (+ .module.css), SentencePiece.tsx, DropArea.tsx,
+                   sentenceCheck.ts, sentenceSlots.ts, sentenceDrag.ts (+ .test.ts de cada uno)
   /lessons       → fractions.json, first-conditional.json, index.ts (barrel + cargador con import.meta.glob), lessons.test.ts
   /hooks         → useProgress.ts (+ .test.ts)                         (feature/home-summary-progress)
                    index.ts (barrel)
