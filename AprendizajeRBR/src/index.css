@@ -1,17 +1,101 @@
-/* Colores base por materia: azul para matemáticas y verde para inglés. */
-@theme {
+/*
+ * Estilos globales: variables, base y clases compartidas.
+ * Lo específico de un componente o página va en su archivo *.module.css.
+ */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --color-background: oklch(98.4% 0.003 247.858);
+  --color-surface: #fff;
+  --color-text: oklch(20.8% 0.042 265.755);
+  --color-border: oklch(70.4% 0.04 256.788);
+  --color-selected: oklch(92.9% 0.013 255.508);
+
+  /* Colores por materia: azul para matemáticas y verde para inglés. */
   --color-math: #1d4ed8;
   --color-math-soft: #eff6ff;
   --color-english: #15803d;
   --color-english-soft: #f0fdf4;
+
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --content-width: 48rem;
+  /* Tamaño mínimo de un objetivo táctil (44 px). */
+  --touch-target: 2.75rem;
 }
 
-@layer base {
-  body {
-    @apply bg-slate-50 text-slate-900 antialiased;
-  }
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  button:not(:disabled) {
-    cursor: pointer;
+html {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  appearance: button;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Clases compartidas */
+.page {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--space-4);
+}
+
+.button {
+  min-height: var(--touch-target);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.button[aria-pressed='true'] {
+  background: var(--color-selected);
+}
+
+.button:disabled {
+  opacity: 0.5;
+}
+
+/* Pantallas anchas */
+@media (min-width: 48rem) {
+  .page {
+    padding: var(--space-8);
   }
 }
