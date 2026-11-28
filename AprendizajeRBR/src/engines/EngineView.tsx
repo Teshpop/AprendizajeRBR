@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import type { EngineViewProps } from '@/types'
-import FractionBarsEngine from './FractionBarsEngine'
+import FractionBarsEngine from './fractions/FractionBarsEngine'
 import SentenceBuilderEngine from './SentenceBuilderEngine'
 
 /**

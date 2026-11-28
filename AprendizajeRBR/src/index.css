@@ -18,6 +18,16 @@
   --color-english: #15803d;
   --color-english-soft: #f0fdf4;
 
+  /* Piezas de fracción: un color fijo por denominador, para que piezas del mismo
+     tamaño siempre coincidan. */
+  --frac-2: #93c5fd;
+  --frac-3: #fca5a5;
+  --frac-4: #86efac;
+  --frac-6: #fcd34d;
+  --frac-8: #c4b5fd;
+  --frac-12: #f9a8d4;
+  --frac-fallback: #cbd5e1;
+
   --space-2: 0.5rem;
   --space-4: 1rem;
   --space-6: 1.5rem;
