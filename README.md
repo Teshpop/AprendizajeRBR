@@ -475,7 +475,7 @@ Rutas relativas a `AprendizajeRBR/src/`.
 |---|---|
 | `feature/lesson-shell` | `components/LessonShell.tsx` y sus piezas, `components/index.ts`, `pages/Lesson.tsx` |
 | `feature/engine-fraction-bars` | `engines/FractionBarsEngine.tsx` y su `.module.css`, `engines/fractionMath.ts` y su prueba |
-| `feature/engine-sentence-builder` | `engines/SentenceBuilderEngine.tsx` y su `.module.css`, `engines/sentenceCheck.ts` y su prueba |
+| `feature/engine-sentence-builder` | `engines/sentences/`: `SentenceBuilderEngine.tsx` y su `.module.css`, `sentenceCheck.ts` y su prueba |
 | `content/lesson-fractions` | `lessons/fractions.json` y las pruebas de su contenido en un archivo propio |
 | `content/lesson-first-conditional` | `lessons/first-conditional.json` y las pruebas de su contenido en un archivo propio |
 | `feature/home-summary-progress` | `hooks/useProgress.ts` y su prueba, `hooks/index.ts`, `pages/Home.tsx`, `pages/Lesson.tsx` (progreso), `components/LessonCard.tsx` |
