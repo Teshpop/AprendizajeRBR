@@ -96,6 +96,27 @@ describe('textos de la secuencia', () => {
   })
 })
 
+describe('teclado según la distribución', () => {
+  const inline = activity({ a: 'x', b: 'y' }, ['a', 'b'])
+  const stacked = activity({ a: 'x', b: 'y' }, ['a', 'b'], { direction: 'stacked' })
+
+  it('la lista apilada se recorre en vertical y el resto en horizontal', () => {
+    expect(orderingModel.orientation(inline)).toBe('horizontal')
+    expect(orderingModel.orientation(cycle)).toBe('horizontal')
+    expect(orderingModel.orientation(stacked)).toBe('vertical')
+  })
+
+  it('las instrucciones describen las flechas que funcionan', () => {
+    expect(orderingModel.instructions(inline)).toContain('flechas izquierda y derecha')
+    expect(orderingModel.instructions(stacked)).toContain('flechas arriba y abajo')
+    expect(orderingModel.instructions(stacked)).not.toContain('izquierda')
+    for (const instructions of [orderingModel.instructions(inline), orderingModel.instructions(stacked)]) {
+      expect(instructions).toContain('Enter')
+      expect(instructions).toContain('Escape cancela')
+    }
+  })
+})
+
 describe('pieceLabels', () => {
   const base = { slot: null, freeSlot: 0, total: 2, locked: false }
 

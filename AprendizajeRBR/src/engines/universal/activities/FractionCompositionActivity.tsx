@@ -14,6 +14,7 @@ import {
   fractionOf,
   pieceLabels,
   placedFractions,
+  reachedTargetInExplore,
   scaleUnits,
 } from './fractionComposition'
 import { useElementWidth } from './useElementWidth'
@@ -26,7 +27,7 @@ const PIECE_SHAPE_HEIGHT = 28
 const TRAY_INSET = 40
 
 /** Componer una barra que iguale la meta. `data` debe estar ya validada. */
-function FractionCompositionActivity({ data, locked, onChange }: EngineProps<Composition>) {
+function FractionCompositionActivity({ data, mode, locked, onChange }: EngineProps<Composition>) {
   const { board, tray, containerRef, dndContextProps, activate } = useBoardActivity({
     activity: data,
     model: fractionCompositionModel,
@@ -113,6 +114,7 @@ function FractionCompositionActivity({ data, locked, onChange }: EngineProps<Com
 
         <p className={base.status} aria-live="polite">
           Llevas: <strong>{format(total)}</strong>
+          {reachedTargetInExplore(data, board, mode) && <span className={styles.match}> ¡Igualaste la meta!</span>}
         </p>
 
         <PieceTray

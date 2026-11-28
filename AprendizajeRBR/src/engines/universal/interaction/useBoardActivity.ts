@@ -109,7 +109,7 @@ export function useBoardActivity<TActivity extends UniversalActivity>({
   function handleDragStart({ active }: DragStartEvent) {
     dropMessageRef.current = undefined
     atStartRef.current = true
-    navigator.start(String(active.id), boardRef.current, specs)
+    navigator.start(String(active.id), boardRef.current, specs, model.orientation(activity))
   }
 
   function handleDragEnd({ active, over, activatorEvent }: DragEndEvent) {
@@ -150,7 +150,7 @@ export function useBoardActivity<TActivity extends UniversalActivity>({
   const dndContextProps: DndContextProps = {
     sensors,
     collisionDetection: navigator.collisionDetection,
-    accessibility: { announcements, screenReaderInstructions: { draggable: model.instructions } },
+    accessibility: { announcements, screenReaderInstructions: { draggable: model.instructions(activity) } },
     onDragStart: handleDragStart,
     onDragEnd: handleDragEnd,
     onDragCancel: handleDragCancel,

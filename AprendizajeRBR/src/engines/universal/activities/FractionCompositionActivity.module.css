@@ -28,6 +28,12 @@
   outline-color: var(--subject-color, var(--color-text));
 }
 
+/* El texto comunica el logro; el color y el peso solo lo destacan. */
+.match {
+  color: var(--subject-color, var(--color-text));
+  font-weight: 700;
+}
+
 .bar {
   position: relative;
 }

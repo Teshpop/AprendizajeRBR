@@ -28,6 +28,41 @@ describe('nextZone con varias ranuras', () => {
   })
 })
 
+describe('nextZone con ranuras apiladas', () => {
+  const next = (current: number | 'tray', code: string) => nextZone(current, code, 3, 1, 'vertical')
+
+  it('↑ y ↓ recorren las ranuras en orden', () => {
+    expect(next(0, 'ArrowDown')).toBe(1)
+    expect(next(1, 'ArrowDown')).toBe(2)
+    expect(next(2, 'ArrowUp')).toBe(1)
+    expect(next(0, 'ArrowUp')).toBe(0)
+  })
+
+  it('la bandeja está debajo de la última ranura y ↑ vuelve de ella', () => {
+    expect(next(2, 'ArrowDown')).toBe('tray')
+    expect(next('tray', 'ArrowDown')).toBe('tray')
+    expect(next('tray', 'ArrowUp')).toBe(2)
+  })
+
+  it('← y → no mueven y no se inventan zonas', () => {
+    for (const code of ['ArrowLeft', 'ArrowRight', 'KeyA']) {
+      expect(next(1, code)).toBe(1)
+      expect(next('tray', code)).toBe('tray')
+    }
+    expect(nextZone('tray', 'ArrowUp', 0, null, 'vertical')).toBe('tray')
+  })
+
+  it('desde la bandeja se alcanza cada ranura y se puede volver', () => {
+    let current: number | 'tray' = 'tray'
+    const visited: (number | 'tray')[] = []
+    for (const code of ['ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowDown']) {
+      current = next(current, code)
+      visited.push(current)
+    }
+    expect(visited).toEqual([2, 1, 0, 1, 2, 'tray'])
+  })
+})
+
 describe('nextZone con una sola zona', () => {
   it('↑ lleva a la zona y ↓ a la bandeja', () => {
     expect(nextZone('tray', 'ArrowUp', 1, 0)).toBe(0)

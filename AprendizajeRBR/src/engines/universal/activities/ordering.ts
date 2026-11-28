@@ -68,9 +68,15 @@ export const orderingModel: ActivityModel<OrderingActivity> = {
 
   zoneName: (activity, zone) => `la ranura ${zone + 1} de ${activity.validation.answer.length}`,
 
-  instructions:
+  orientation: (activity) => (activity.layout?.direction === 'stacked' ? 'vertical' : 'horizontal'),
+
+  instructions: (activity) =>
     'Pulsa Enter para colocar la pieza en la primera ranura libre o devolverla a la bandeja. ' +
-    'Para arrastrarla, pulsa Espacio, elige una ranura con las flechas izquierda y derecha, ' +
-    'usa flecha abajo para la bandeja o flecha arriba para volver a las ranuras, ' +
-    'y pulsa Espacio para soltarla. Escape cancela.',
+    'Para arrastrarla, pulsa Espacio, ' +
+    (activity.layout?.direction === 'stacked'
+      ? 'recorre las ranuras con las flechas arriba y abajo. La bandeja está debajo de la última ranura: ' +
+        'la flecha abajo lleva a ella y la flecha arriba vuelve a las ranuras. '
+      : 'elige una ranura con las flechas izquierda y derecha, ' +
+        'usa flecha abajo para la bandeja o flecha arriba para volver a las ranuras. ') +
+    'Pulsa Espacio para soltarla. Escape cancela.',
 }

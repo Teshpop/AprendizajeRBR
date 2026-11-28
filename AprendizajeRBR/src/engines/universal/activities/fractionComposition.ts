@@ -3,7 +3,7 @@
 import { equals, format, sum, toRatio } from '@/engines/fractions/fractionMath'
 import type { Board } from '@/engines/universal/board/board'
 import type { ActivityModel } from '@/engines/universal/interaction/activityModel'
-import type { Fraction, FractionCompositionActivity } from '@/types'
+import type { EngineMode, Fraction, FractionCompositionActivity } from '@/types'
 
 export function fractionOf(activity: FractionCompositionActivity, id: string): Fraction | undefined {
   return activity.elements.find((element) => element.id === id)?.fraction
@@ -56,8 +56,19 @@ export const fractionCompositionModel: ActivityModel<FractionCompositionActivity
 
   zoneName: () => 'tu barra',
 
-  instructions:
+  // Una sola zona encima de la bandeja: ↑ lleva a ella y ↓ vuelve.
+  orientation: () => 'horizontal',
+
+  instructions: () =>
     'Pulsa Enter para mover la pieza entre la bandeja y tu barra. Para arrastrarla, pulsa Espacio, ' +
     'usa flecha arriba para ir a tu barra o flecha abajo para la bandeja, y pulsa Espacio para soltarla. ' +
     'Escape cancela.',
+}
+
+/**
+ * La exploración celebra que se iguale la meta. En los retos nunca: no se revela el
+ * resultado antes de «Comprobar».
+ */
+export function reachedTargetInExplore(activity: FractionCompositionActivity, board: Board, mode: EngineMode): boolean {
+  return mode === 'explore' && fractionCompositionModel.evaluate(activity, board).correct
 }

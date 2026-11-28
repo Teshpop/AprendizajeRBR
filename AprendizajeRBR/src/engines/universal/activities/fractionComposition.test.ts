@@ -7,6 +7,7 @@ import {
   fractionOf,
   pieceLabels,
   placedFractions,
+  reachedTargetInExplore,
   scaleUnits,
 } from './fractionComposition'
 
@@ -84,6 +85,33 @@ describe('evaluate', () => {
       const { ready, correct } = evaluate(bar(...ids.filter((_, index) => (mask & (1 << index)) !== 0)))
       expect(correct && !ready).toBe(false)
     }
+  })
+})
+
+describe('aviso de meta igualada', () => {
+  const reached = (ids: string[], mode: 'explore' | 'challenge') => reachedTargetInExplore(quarters, bar(...ids), mode)
+
+  it('aparece al explorar con cualquier combinación equivalente', () => {
+    expect(reached(['p0', 'p1'], 'explore')).toBe(true)
+    expect(reached(['p1', 'p2', 'p3'], 'explore')).toBe(true)
+  })
+
+  it('desaparece cuando deja de cumplirse', () => {
+    expect(reached([], 'explore')).toBe(false)
+    expect(reached(['p0'], 'explore')).toBe(false)
+    expect(reached(['p0', 'p1', 'p4'], 'explore')).toBe(false)
+  })
+
+  it('nunca aparece en un reto', () => {
+    const ids = quarters.elements.map((element) => element.id)
+    for (let mask = 0; mask < 2 ** ids.length; mask++) {
+      expect(reached(ids.filter((_, index) => (mask & (1 << index)) !== 0), 'challenge')).toBe(false)
+    }
+  })
+
+  it('el teclado usa arriba y abajo con una sola barra', () => {
+    expect(fractionCompositionModel.orientation(quarters)).toBe('horizontal')
+    expect(fractionCompositionModel.instructions(quarters)).toContain('flecha arriba')
   })
 })
 

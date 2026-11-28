@@ -5,7 +5,7 @@
 // Diferencias deliberadas del diseño, que esta prueba no compara:
 // - Cada pieza declara su id; los motores originales lo derivan de la posición.
 // - Textos de anuncios, restauración del foco y detección de colisiones.
-// - La composición no muestra «¡Igualaste la meta!» al explorar.
+// - Las listas apiladas se recorren con ↑ y ↓ (el original solo tiene ranuras en fila).
 import { describe, expect, it } from 'vitest'
 import { equals, sum } from '@/engines/fractions/fractionMath'
 import { checkSentence } from '@/engines/sentences/sentenceCheck'

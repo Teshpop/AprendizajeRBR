@@ -39,14 +39,30 @@ export function dragTransform(transform: { x: number; y: number } | null): strin
   return transform ? `translate3d(${transform.x}px, ${transform.y}px, 0) scale(${DRAG_SCALE})` : undefined
 }
 
+/** Cómo están dispuestas las zonas: en fila (que puede partirse) o una bajo otra. */
+export type ZoneOrientation = 'horizontal' | 'vertical'
+
 /**
- * Zona a la que lleva una flecha: ← y → recorren las zonas en orden de lectura
- * (aunque ocupen varias líneas), ↓ va a la bandeja y ↑ sube a las zonas, a la
- * primera con hueco.
+ * Zona a la que lleva una flecha. La bandeja está debajo de las zonas.
+ * - En horizontal, ← y → recorren las zonas en orden de lectura (aunque ocupen
+ *   varias líneas), ↓ va a la bandeja y ↑ sube a la primera zona con hueco.
+ * - En vertical, ↑ y ↓ recorren las zonas; ↓ desde la última lleva a la bandeja y
+ *   ↑ desde la bandeja vuelve a la última.
  */
-export function nextZone(current: ZoneRef, code: string, zoneCount: number, firstFree: number | null): ZoneRef {
+export function nextZone(
+  current: ZoneRef,
+  code: string,
+  zoneCount: number,
+  firstFree: number | null,
+  orientation: ZoneOrientation = 'horizontal',
+): ZoneRef {
   const last = zoneCount - 1
   if (last < 0) return 'tray'
+  if (orientation === 'vertical') {
+    if (code === KeyboardCode.Down) return current === 'tray' || current === last ? 'tray' : current + 1
+    if (code === KeyboardCode.Up) return current === 'tray' ? last : Math.max(current - 1, 0)
+    return current
+  }
   switch (code) {
     case KeyboardCode.Down:
       return 'tray'
@@ -70,11 +86,12 @@ export function createZoneNavigator() {
   let zone: ZoneRef = 'tray'
   let zoneCount = 0
   let firstFree: number | null = null
+  let orientation: ZoneOrientation = 'horizontal'
 
   const coordinateGetter: KeyboardCoordinateGetter = (event, { context }) => {
     if (!arrowCodes.includes(event.code)) return undefined
     event.preventDefault()
-    const next = nextZone(zone, event.code, zoneCount, firstFree)
+    const next = nextZone(zone, event.code, zoneCount, firstFree, orientation)
     const target = context.droppableRects.get(zoneId(next))
     const piece = context.collisionRect
     if (next === zone || !target || !piece) return undefined
@@ -83,7 +100,10 @@ export function createZoneNavigator() {
     // KeyboardSensor desplace la página en lugar de mover la pieza.
     const middle = target.top + target.height / 2
     const hidden = target.top < 0 || target.bottom > window.innerHeight
-    if (hidden || (event.code === KeyboardCode.Down && middle > window.innerHeight / 2)) {
+    const beyondMiddle =
+      (event.code === KeyboardCode.Down && middle > window.innerHeight / 2) ||
+      (event.code === KeyboardCode.Up && middle < window.innerHeight / 2)
+    if (hidden || beyondMiddle) {
       window.scrollBy({ top: middle - window.innerHeight / 2, behavior: 'instant' })
     }
     // Centra la pieza sobre la zona (`target` ya refleja el desplazamiento) sin que
@@ -102,7 +122,8 @@ export function createZoneNavigator() {
 
   return {
     /** Se llama al empezar cada arrastre. */
-    start(pieceId: string, board: Board, specs: readonly ZoneSpec[]) {
+    start(pieceId: string, board: Board, specs: readonly ZoneSpec[], zoneOrientation: ZoneOrientation = 'horizontal') {
+      orientation = zoneOrientation
       zone = locate(board, pieceId)
       zoneCount = specs.length
       firstFree = firstZoneWithRoom(board, specs)
