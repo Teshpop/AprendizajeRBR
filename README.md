@@ -4,7 +4,7 @@ Aplicación web educativa, interactiva y gamificada que enseña conceptos comple
 
 > **Conceptia** es el nombre del producto. **AprendizajeRBR** es el nombre del repositorio.
 
-> **Estado:** configuración inicial. Las funcionalidades del MVP están **planificadas y todavía no implementadas**. Consulta [Estado actual del proyecto](#estado-actual-del-proyecto).
+> **Estado:** base técnica preparada. Las funcionalidades del MVP están **planificadas y todavía no implementadas**; hay componentes provisionales. Consulta [Estado actual del proyecto](#estado-actual-del-proyecto).
 
 ## Contenido
 
@@ -14,6 +14,7 @@ Aplicación web educativa, interactiva y gamificada que enseña conceptos comple
 - [Alcance del MVP](#alcance-del-mvp)
 - [Funcionalidades previstas](#funcionalidades-previstas)
 - [Tecnologías](#tecnologías)
+- [Arquitectura y contratos](#arquitectura-y-contratos)
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Instalación y ejecución](#instalación-y-ejecución)
 - [Estrategia de Git Flow](#estrategia-de-git-flow)
@@ -58,7 +59,7 @@ Desarrollar un MVP de una aplicación web educativa que facilite la comprensión
 | Matemáticas | Fracciones equivalentes | `fraction-bars` |
 | Inglés | First Conditional | `sentence-builder` |
 
-- Pantallas de inicio, lección y resumen.
+- Pantallas de inicio y de lección; el resumen es el último paso de la lección.
 - Contenido de las lecciones definido en archivos JSON.
 - Seguimiento del progreso en el navegador mediante `localStorage`.
 - Diseño responsive para escritorio y móvil.
@@ -76,43 +77,70 @@ Desarrollar un MVP de una aplicación web educativa que facilite la comprensión
 
 | Funcionalidad | Descripción | Rama | Estado |
 |---|---|---|---|
-| Preparación del proyecto | Estrategia de ramas, documentación y base de trabajo | `feature/setup-proyecto` | En curso: documentación inicial |
+| Preparación del proyecto | Estrategia de ramas, documentación y base técnica | `feature/setup-proyecto` | Implementada; pendiente de integrar |
 | Interfaz reutilizable de lecciones | Pasos Gancho, Explorar, Retos y Resumen, con barra de progreso y retroalimentación | `feature/lesson-shell` | Planificada |
 | Motor de barras de fracciones | Arrastre de piezas y validación de equivalencias sin decimales flotantes | `feature/engine-fraction-bars` | Planificada |
 | Lecciones de fracciones | Contenido JSON de fracciones equivalentes | `content/lesson-fractions` | Planificada |
 | Motor de construcción de oraciones | Ordenamiento de cláusulas en ranuras, con piezas distractoras | `feature/engine-sentence-builder` | Planificada |
 | Lecciones de First Conditional | Contenido JSON de First Conditional | `content/lesson-first-conditional` | Planificada |
-| Inicio, resumen y progreso | Pantalla principal, resumen y persistencia del avance | `feature/home-summary-progress` | Planificada |
+| Inicio, resumen y progreso | Pantalla principal, persistencia del avance y su conexión con el resumen | `feature/home-summary-progress` | Planificada |
 | Diseño responsive | Ajustes visuales para móvil y escritorio, y accesibilidad | `style/polish-responsive` | Planificada |
 | Despliegue | Publicación del MVP | `chore/deploy` | Planificada |
 
 ## Tecnologías
-
-### Declaradas actualmente en el repositorio
 
 Fuente: [package.json](AprendizajeRBR/package.json). Las versiones corresponden a las fijadas en [package-lock.json](AprendizajeRBR/package-lock.json).
 
 | Tecnología | Versión | Uso |
 |---|---|---|
 | React y React DOM | 19.3.1 | Interfaz de usuario |
-| TypeScript | 6.0.3 | Tipado estático |
+| TypeScript | 6.0.3 | Tipado estático en modo estricto |
 | Vite | 8.4.0 | Servidor de desarrollo y compilación |
 | @vitejs/plugin-react | 6.3.0 | Integración de React con Vite |
+| CSS Modules y CSS global | Incluidos en Vite | Estilos, sin frameworks ni librerías adicionales |
+| @dnd-kit/core | 6.3.1 | *Drag and drop* (instalado; lo usarán los motores) |
+| Vitest | 5.1.2 | Pruebas de lógica pura, sin jsdom |
 | ESLint | 10.16.0 | Análisis estático |
 | typescript-eslint | 8.74.0 | Reglas de ESLint para TypeScript |
 | npm | No fijada | Gestor de paquetes |
 
-### Planificadas, todavía no incorporadas
+### Decisiones aprobadas
 
-| Tecnología | Uso previsto | Situación |
-|---|---|---|
-| `@dnd-kit/core` | *Drag and drop* accesible | Prevista; no instalada |
-| CSS Modules, CSS global y variables CSS | Estilos, sin frameworks ni librerías adicionales | Aprobado; responsive con media queries |
-| Estado en `App.tsx` o `react-router` | Navegación | Decisión pendiente |
-| `localStorage` | Persistencia del progreso | API del navegador; uso no implementado |
-| Vercel o Netlify | Despliegue | Proveedor pendiente |
-| Herramienta de pruebas automatizadas | Pruebas | Pendiente de definir |
-| Integración y entrega continuas | Verificaciones automáticas | Pendiente de definir |
+- Navegación mediante estado en `App.tsx`, sin React Router.
+- Estilos con CSS Modules, CSS global y variables CSS. Esta decisión sustituye a la anterior de usar Tailwind CSS.
+- Contenido educativo en JSON y progreso en `localStorage`, sin reanudar lecciones a medias.
+- El Resumen es el cuarto paso de la interfaz de lecciones, sin página independiente.
+- Tres retos por lección definitiva; se pueden reducir a dos si falta tiempo.
+- Sin backend, base de datos ni autenticación.
+
+### Pendiente de definir
+
+| Tema | Situación |
+|---|---|
+| Proveedor de despliegue | Vercel o Netlify |
+| Integración y entrega continuas | Pospuestas |
+
+## Arquitectura y contratos
+
+```text
+App (navegación por estado)
+├── pages/Home    → lista de lecciones
+└── pages/Lesson  → LessonShell (planificado) → engines/EngineView → motor según lesson.engine
+```
+
+- Los motores muestran la interacción y validan; el flujo de la lección corresponde a `LessonShell`.
+- Solo `useProgress` (planificado) accede a `localStorage`.
+- Los contratos están en [types/lesson.ts](AprendizajeRBR/src/types/lesson.ts) y [types/progress.ts](AprendizajeRBR/src/types/progress.ts).
+- Las reglas de cada contrato, los imports con `@/`, los *barrels* y las convenciones de estilos se explican en [CLAUDE.md](AprendizajeRBR/CLAUDE.md).
+
+### Estilos
+
+| Archivo | Contenido |
+|---|---|
+| `src/index.css` | Variables CSS, base y clases compartidas `.page` y `.button` |
+| `Nombre.module.css` | Estilos de un componente o página, junto a su `.tsx` |
+
+El diseño es *mobile-first*: se amplía con `@media (min-width: 48rem)`.
 
 ## Estructura del repositorio
 
@@ -120,6 +148,7 @@ La aplicación se encuentra en la subcarpeta `AprendizajeRBR/`. **Los comandos d
 
 ```text
 .                        # Raíz del repositorio
+├── .gitignore           # Excluye archivos de entorno privados
 ├── README.md            # Este documento
 ├── LICENSE              # CC0 1.0 Universal
 └── AprendizajeRBR/      # Aplicación web
@@ -129,16 +158,23 @@ La aplicación se encuentra en la subcarpeta `AprendizajeRBR/`. **Los comandos d
     ├── index.html
     ├── public/
     └── src/
+        ├── components/  # Interfaz compartida (todavía sin componentes)
+        ├── engines/     # EngineView y motores provisionales
+        ├── hooks/       # Hooks (todavía sin hooks)
+        ├── lessons/     # JSON semilla, lista de lecciones y pruebas
+        ├── pages/       # Home y Lesson mínimas, con sus *.module.css
+        ├── types/       # Contratos compartidos
+        ├── App.tsx
+        ├── index.css
+        └── main.tsx
 ```
 
 ## Instalación y ejecución
 
-> Estos pasos se obtuvieron de `package.json` y `package-lock.json`. **No se ejecutaron durante la configuración inicial**, por lo que falta verificarlos.
-
 ### Requisitos
 
 - Git.
-- Node.js `^20.19.0`, `^22.13.0` o `>=24`, según los requisitos de las dependencias fijadas.
+- Node.js `^22.13.0`, `^24.0.0` o `>=26.0.0` (intersección de los requisitos de las dependencias fijadas; Node 20, 23 y 25 quedan fuera).
 - npm.
 
 ### Instalación
@@ -151,16 +187,19 @@ npm ci
 
 `npm ci` instala exactamente las versiones registradas en `package-lock.json`.
 
-### Ejecución
+### Comandos
 
 | Comando | Acción |
 |---|---|
 | `npm run dev` | Inicia el servidor de desarrollo; la terminal muestra la URL local |
 | `npm run lint` | Ejecuta ESLint |
+| `npm test` | Ejecuta las pruebas una vez |
 | `npm run build` | Comprueba los tipos y genera la compilación de producción |
-| `npm run preview` | Sirve localmente la compilación generada |
+| `npm run preview` | Sirve localmente la compilación generada (requiere `npm run build`) |
 
-No existe todavía un comando de pruebas automatizadas.
+Estos comandos se verificaron en Windows con Node 22.14.0 y npm 11.7.0.
+
+> **Windows:** si `npm test` falla con `Cannot read properties of undefined (reading 'config')`, la terminal está en una ruta con la unidad en minúscula (`c:\...`). Cambia a la mayúscula (`cd /d C:\...` en CMD) y repite el comando.
 
 ## Estrategia de Git Flow
 
@@ -212,7 +251,7 @@ Las nueve ramas de trabajo iniciales se crearon desde `develop` antes de integra
 
 > **Importante:** estas reglas son acuerdos de equipo. GitHub todavía no las impone; consulta [Protección de ramas en GitHub](#protección-de-ramas-en-github).
 
-> **Archivos de entorno:** el archivo `.gitignore` actual excluye `*.local`, pero **no excluye `.env`**. Revisa `git status` y `git diff --staged` antes de cada commit. Ajustar `.gitignore` está pendiente.
+> **Archivos de entorno:** `.gitignore` (en la raíz y en la aplicación) excluye `.env` y `.env.*`. Solo se versiona `.env.example`, que no debe contener credenciales. Revisa `git status` y `git diff --staged` antes de cada commit.
 
 ## Convenciones de ramas
 
@@ -259,8 +298,6 @@ chore: configura entorno de despliegue
 ```
 
 Los mensajes deben ser claros, breves y descriptivos. Los commits de merge pueden conservar el mensaje que genera Git o GitHub.
-
-> **Pendiente:** [AprendizajeRBR/CLAUDE.md](AprendizajeRBR/CLAUDE.md) no incluye los tipos `content`, `test`, `build` ni `ci`. Mientras se alinea, la referencia es la tabla de esta sección.
 
 ## Flujo de trabajo con Trello
 
@@ -309,13 +346,14 @@ Edita solo lo relacionado con la tarjeta y prueba desde la carpeta de la aplicac
 ```bash
 cd AprendizajeRBR
 npm run lint
+npm test
 npm run build
 cd ..
 ```
 
 ### 5. Preparar archivos específicos
 
-La ruta siguiente es un ejemplo; ese archivo todavía no existe.
+La ruta siguiente es un ejemplo.
 
 ```bash
 git status
@@ -390,6 +428,7 @@ git log --oneline origin/main..origin/develop
 cd AprendizajeRBR
 npm ci
 npm run lint
+npm test
 npm run build
 npm run preview
 ```
@@ -410,7 +449,7 @@ Después de las pruebas, abre el Pull Request con base `main` y origen `develop`
 | 4 | `content/lesson-fractions` | Motor de fracciones |
 | 5 | `feature/engine-sentence-builder` | Lesson shell |
 | 6 | `content/lesson-first-conditional` | Motor de oraciones |
-| 7 | `feature/home-summary-progress` | Contratos de lecciones, motores y progreso |
+| 7 | `feature/home-summary-progress` | Lesson shell, motores y contrato de progreso |
 | 8 | `style/polish-responsive` | Funcionalidades principales integradas |
 | 9 | `chore/deploy` | MVP integrado y probado |
 
@@ -418,35 +457,52 @@ El orden es una recomendación de integración; no impide desarrollar en paralel
 
 ## Trabajo en paralelo
 
-Una vez integrado `feature/lesson-shell`:
+El setup deja preparados los contratos, los registros y las dependencias. Los motores solo dependen del contrato, así que pueden empezar sin esperar a `feature/lesson-shell`; para probar el modo reto dentro de la aplicación necesitan el shell.
 
-| Persona | Primera tarea | Segunda tarea |
+| Fase | Desarrollador A | Desarrollador B |
 |---|---|---|
-| Desarrollador A | Motor de fracciones | Contenido de fracciones |
-| Desarrollador B | Motor de construcción de oraciones | Contenido de First Conditional |
+| 1 | Setup del proyecto | Revisar los contratos y redactar los retos de ambas lecciones |
+| 2 | `feature/lesson-shell` | `feature/engine-sentence-builder` |
+| 3 | `feature/engine-fraction-bars` | `content/lesson-first-conditional` |
+| 4 | `content/lesson-fractions` | `feature/home-summary-progress` |
+| 5 | `style/polish-responsive` (repartido por pantallas) | `chore/deploy` (quien tenga la cuenta) |
 
-- Cada motor se mantiene desacoplado, en sus propios archivos o módulos.
-- Los motores solo muestran la interacción y validan respuestas; el flujo de la lección corresponde a la interfaz reutilizable.
-- El contenido puede desarrollarse en paralelo cuando exista un contrato JSON compartido y acordado. [AprendizajeRBR/CLAUDE.md](AprendizajeRBR/CLAUDE.md) describe el contrato previsto, que todavía no está implementado.
+### Archivos por rama
 
-Trabajar en archivos distintos **no elimina el riesgo de conflictos**. Coordinen especialmente:
+Rutas relativas a `AprendizajeRBR/src/`.
 
-| Punto compartido (previsto o actual) | Riesgo |
+| Rama | Archivos principales |
+|---|---|
+| `feature/lesson-shell` | `components/LessonShell.tsx` y sus piezas, `components/index.ts`, `pages/Lesson.tsx` |
+| `feature/engine-fraction-bars` | `engines/FractionBarsEngine.tsx` y su `.module.css`, `engines/fractionMath.ts` y su prueba |
+| `feature/engine-sentence-builder` | `engines/SentenceBuilderEngine.tsx` y su `.module.css`, `engines/sentenceCheck.ts` y su prueba |
+| `content/lesson-fractions` | `lessons/fractions.json` y las pruebas de su contenido en un archivo propio |
+| `content/lesson-first-conditional` | `lessons/first-conditional.json` y las pruebas de su contenido en un archivo propio |
+| `feature/home-summary-progress` | `hooks/useProgress.ts` y su prueba, `hooks/index.ts`, `pages/Home.tsx`, `pages/Lesson.tsx` (progreso), `components/LessonCard.tsx` |
+| `style/polish-responsive` | Archivos `*.module.css` e `index.css` |
+| `chore/deploy` | Configuración del proveedor elegido |
+
+Cada motor se mantiene desacoplado, en sus propios archivos.
+
+Trabajar en archivos distintos **no elimina el riesgo de conflictos**. Coordinen con un Pull Request pequeño cualquier cambio en estos puntos:
+
+| Punto compartido | Riesgo |
 |---|---|
 | `package.json` y `package-lock.json` | Dependencias añadidas en ramas diferentes |
-| `src/engines/index.ts` | Registro de motores |
-| `src/lessons/index.ts` | Registro de lecciones |
-| `src/types/lesson.ts` | Interfaces y contrato JSON |
-| `src/App.tsx` y rutas | Navegación |
-| Componentes y estilos comunes | Comportamiento y apariencia compartidos |
-| `localStorage` y `useProgress.ts` | Formato del progreso |
+| `src/engines/EngineView.tsx` y `src/engines/index.ts` | Registro de motores |
+| `src/lessons/index.ts` y `src/lessons/lessons.test.ts` | Registro e integridad de lecciones |
+| `src/types/` | Contratos compartidos |
+| `src/components/index.ts` | Lo amplían `lesson-shell` y `home-summary-progress` |
+| `src/pages/Lesson.tsx` | Lo cambian `lesson-shell` y `home-summary-progress` |
+| `src/App.tsx` | Navegación |
+| `src/index.css` | Estilos globales y colores |
 
-Las rutas de `src/` son relativas a `AprendizajeRBR/`. Integren cambios pequeños con frecuencia y sincronicen las ramas después de cada merge en `develop`.
+Integren cambios pequeños con frecuencia y sincronicen las ramas después de cada merge en `develop`.
 
 ## Criterios de tarea terminada
 
 - [ ] Cumple el alcance de su tarjeta de Trello, sin cambios ajenos.
-- [ ] `npm run lint` y `npm run build` finalizan sin errores.
+- [ ] `npm run lint`, `npm test` y `npm run build` finalizan sin errores.
 - [ ] Funciona en escritorio y móvil.
 - [ ] No rompe otras pantallas.
 - [ ] No produce errores ni advertencias en la consola.
@@ -462,7 +518,7 @@ Las rutas de `src/` son relativas a `AprendizajeRBR/`. Integren cambios pequeño
 - [ ] Las dos lecciones se completan de inicio a fin.
 - [ ] El progreso persiste al recargar la página.
 - [ ] Agregar una lección con un motor existente solo requiere crear su JSON y registrarlo.
-- [ ] La instalación, el análisis estático y la compilación finalizan correctamente sobre `develop`.
+- [ ] La instalación, el análisis estático, las pruebas y la compilación finalizan correctamente sobre `develop`.
 - [ ] Se completaron las pruebas de integración en escritorio y móvil.
 - [ ] No quedan errores bloqueantes conocidos.
 - [ ] La integración se realiza mediante un Pull Request aprobado.
@@ -506,21 +562,28 @@ La opción **Settings → General → Pull Requests → Automatically delete hea
 
 ## Estado actual del proyecto
 
-### Disponible
+### Implementado
 
-- Proyecto base generado con la plantilla de Vite para React y TypeScript; la pantalla actual es la de demostración de la plantilla.
-- Configuración de ESLint y TypeScript.
+- TypeScript estricto, imports con `@/`, ESLint, CSS Modules y Vitest.
+- Contratos compartidos de lecciones, motores, interfaz de lecciones y progreso (solo tipos).
+- Registro de motores y lista de lecciones.
+- Navegación entre la lista de lecciones y cada lección.
+- Pruebas de integridad del contenido.
 - Ramas `main`, `develop` y las nueve ramas de trabajo iniciales.
-- Documentación del flujo de trabajo (este documento, sujeto a revisión).
+
+### Provisional
+
+- Motores `fraction-bars` y `sentence-builder`: muestran sus datos y, en modo reto, simulan respuestas. No arrastran ni validan.
+- `fractions.json` y `first-conditional.json`: semillas con un reto cada una.
+- `Home` y `Lesson`: vistas mínimas.
 
 ### No implementado
 
 - Motores de barras de fracciones y de construcción de oraciones.
-- Lecciones de fracciones y de First Conditional.
-- Interfaz reutilizable de lecciones.
-- Pantalla principal, resumen y seguimiento del progreso.
-- Adaptación responsive del producto.
-- Pruebas automatizadas, integración continua y despliegue.
+- Contenido definitivo de las dos lecciones.
+- Interfaz reutilizable de lecciones, resumen y seguimiento del progreso.
+- Pantalla principal definitiva y diseño visual final.
+- Integración continua y despliegue.
 
 ## Pendientes
 
@@ -528,14 +591,10 @@ La opción **Settings → General → Pull Requests → Automatically delete hea
 |---|---|
 | Proteger `main` y `develop` | `Teshpop` |
 | Evaluar la eliminación automática de ramas, después de proteger ambas | `Teshpop` |
+| Confirmar que su versión de Node.js cumple los requisitos y que `npm ci`, `npm test` y `npm run build` funcionan en su equipo | `Teshpop` |
 | Revisar e integrar `feature/setup-proyecto` en `develop` | Equipo |
-| Alinear los tipos de commit de `CLAUDE.md` | Equipo |
-| Excluir los archivos `.env` privados en `.gitignore` | Equipo |
 | Definir el tablero de Trello y sus columnas | Equipo |
-| Decidir navegación | Equipo |
-| Elegir la herramienta de pruebas y la integración continua | Equipo |
 | Elegir el proveedor de despliegue | Equipo |
-| Verificar los pasos de instalación y ejecución | Equipo |
 
 ## Licencia
 

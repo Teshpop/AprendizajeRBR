@@ -1,0 +1,25 @@
+import type { ReactElement } from 'react'
+import type { EngineViewProps } from '@/types'
+import FractionBarsEngine from './FractionBarsEngine'
+import SentenceBuilderEngine from './SentenceBuilderEngine'
+
+/**
+ * Registro de engines. El tipo de retorno obliga a cubrir todos los engines
+ * declarados en `Lesson`.
+ */
+function EngineView({ lesson, mode, challengeIndex, locked, onChange }: EngineViewProps): ReactElement {
+  const shared = { mode, locked, onChange }
+
+  switch (lesson.engine) {
+    case 'fraction-bars': {
+      const { data } = mode === 'explore' ? lesson.explore : lesson.challenges[challengeIndex]
+      return <FractionBarsEngine {...shared} data={data} />
+    }
+    case 'sentence-builder': {
+      const { data } = mode === 'explore' ? lesson.explore : lesson.challenges[challengeIndex]
+      return <SentenceBuilderEngine {...shared} data={data} />
+    }
+  }
+}
+
+export default EngineView

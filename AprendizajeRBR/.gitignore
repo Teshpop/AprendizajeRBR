@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Variables de entorno privadas (.env.example sí se versiona, sin secretos)
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

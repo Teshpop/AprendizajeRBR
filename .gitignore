@@ -1,0 +1,5 @@
+# Variables de entorno privadas (.env.example sí se versiona, sin secretos)
+.env
+.env.*
+!.env.example
+*.local

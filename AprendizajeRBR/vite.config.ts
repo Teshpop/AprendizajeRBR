@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -7,5 +8,10 @@ export default defineConfig({
   resolve: {
     // Lee los alias de "paths" en tsconfig.app.json (@/* → src/*)
     tsconfigPaths: true,
+  },
+  test: {
+    // Solo lógica pura: sin DOM.
+    environment: 'node',
+    include: ['src/**/*.test.ts'],
   },
 })
