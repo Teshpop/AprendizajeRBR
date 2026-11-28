@@ -33,6 +33,8 @@ const subjects: Record<Subject, true> = {
 const engineData: Record<EngineName, (data: JsonObject) => boolean> = {
   'fraction-bars': (data) => isFraction(data.target) && isListOf(data.pieces, isFraction),
   'sentence-builder': (data) => isListOf(data.pieces, isText) && isListOf(data.answer, isText),
+  // El motor universal valida su actividad y muestra el error sin afectar al resto.
+  universal: () => true,
 }
 
 const challengeTexts = ['id', 'prompt', 'hint', 'feedback_correct', 'feedback_wrong'] as const

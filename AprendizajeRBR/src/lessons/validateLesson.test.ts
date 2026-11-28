@@ -26,6 +26,9 @@ const lesson = (fields: Record<string, unknown> = {}) => ({
   ...fields,
 })
 
+const universalLesson = (data: unknown) =>
+  lesson({ engine: 'universal', explore: { instructions: 'Explora', data }, challenges: [challenge('c1', data)] })
+
 const fractionLesson = (fields: Record<string, unknown> = {}) =>
   lesson({
     id: 'fracciones',
@@ -40,6 +43,12 @@ describe('getInvalidReason', () => {
   it('acepta lecciones completas de cada engine', () => {
     expect(getInvalidReason(lesson())).toBeNull()
     expect(getInvalidReason(fractionLesson())).toBeNull()
+  })
+
+  it('del engine universal solo exige que los datos sean un objeto: el motor los valida', () => {
+    expect(getInvalidReason(universalLesson({}))).toBeNull()
+    expect(getInvalidReason(universalLesson(null))).toContain('explore.data')
+    expect(getInvalidReason(universalLesson([]))).toContain('explore.data')
   })
 
   it.each(['matematicas', 'ingles', 'ciencias', 'programacion'])('reconoce la materia %s', (subject) => {
