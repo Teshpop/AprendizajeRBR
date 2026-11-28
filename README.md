@@ -107,7 +107,7 @@ Fuente: [package.json](AprendizajeRBR/package.json). Las versiones corresponden 
 | Tecnología | Uso previsto | Situación |
 |---|---|---|
 | `@dnd-kit/core` | *Drag and drop* accesible | Prevista; no instalada |
-| Tailwind CSS o CSS Modules | Estilos | Decisión pendiente |
+| CSS Modules, CSS global y variables CSS | Estilos, sin frameworks ni librerías adicionales | Aprobado; responsive con media queries |
 | Estado en `App.tsx` o `react-router` | Navegación | Decisión pendiente |
 | `localStorage` | Persistencia del progreso | API del navegador; uso no implementado |
 | Vercel o Netlify | Despliegue | Proveedor pendiente |
@@ -532,7 +532,7 @@ La opción **Settings → General → Pull Requests → Automatically delete hea
 | Alinear los tipos de commit de `CLAUDE.md` | Equipo |
 | Excluir los archivos `.env` privados en `.gitignore` | Equipo |
 | Definir el tablero de Trello y sus columnas | Equipo |
-| Decidir estilos y navegación | Equipo |
+| Decidir navegación | Equipo |
 | Elegir la herramienta de pruebas y la integración continua | Equipo |
 | Elegir el proveedor de despliegue | Equipo |
 | Verificar los pasos de instalación y ejecución | Equipo |
