@@ -1,0 +1,59 @@
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+}
+
+.intro {
+  margin-top: var(--space-2);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+  padding: var(--space-4);
+  border: 2px solid var(--subject-color);
+  border-radius: var(--radius-lg);
+  background: var(--subject-background);
+  color: var(--subject-color);
+  text-align: left;
+}
+
+/* Variantes por materia */
+.math {
+  --subject-color: var(--color-math);
+  --subject-background: var(--color-math-soft);
+}
+
+.english {
+  --subject-color: var(--color-english);
+  --subject-background: var(--color-english-soft);
+}
+
+.subject {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.lessonTitle {
+  display: block;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+@media (min-width: 48rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

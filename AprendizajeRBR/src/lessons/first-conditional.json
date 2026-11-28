@@ -1,0 +1,34 @@
+{
+  "id": "first-conditional",
+  "subject": "ingles",
+  "title": "First conditional",
+  "engine": "sentence-builder",
+  "hook": "Si mañana llueve, ¿qué harás? Aprende a expresar planes y promesas posibles.",
+  "explore": {
+    "instructions": "Arrastra las cláusulas y mira cómo cambia el significado.",
+    "data": {
+      "pieces": ["If it rains,", "we will stay home", "we stayed home"],
+      "answer": ["If it rains,", "we will stay home"]
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Arma: si llueve → nos quedamos en casa",
+      "hint": "Después de 'if' + presente, usa 'will' + verbo.",
+      "feedback_correct": "¡Exacto! If + presente, will + verbo.",
+      "feedback_wrong": "Revisa el tiempo verbal: tras 'if' va presente y después 'will'.",
+      "data": {
+        "pieces": ["If it rains,", "we will stay home", "we stayed home"],
+        "answer": ["If it rains,", "we will stay home"]
+      }
+    }
+  ],
+  "summary": {
+    "rule": "If + presente simple, will + verbo.",
+    "tomorrow": [
+      "Haz una promesa o plan con 'If... will' hoy.",
+      "Úsalo para negociar: 'If you help me, I will help you'."
+    ]
+  }
+}

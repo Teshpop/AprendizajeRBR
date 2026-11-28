@@ -1,6 +1,7 @@
 # Conceptia — Contexto del proyecto para la IA
 
 > Lee este archivo completo antes de escribir código. Si algo no está aquí, pregunta antes de asumir.
+> Las reglas de ramas, Pull Requests y comandos están en el [README de la raíz](../README.md).
 
 ## 1. Qué es
 **Conceptia** es una app web educativa que enseña conceptos abstractos o difíciles mediante **interacción visual** (drag & drop), no lectura. Cada lección es una escena con un solo concepto y una aplicación cotidiana.
@@ -13,7 +14,7 @@
 - 2 materias, **1 lección por materia**:
   1. **Matemáticas — Fracciones equivalentes** (engine `fraction-bars`)
   2. **Inglés — First conditional** (engine `sentence-builder`)
-- Pantallas: Home, Lección (4 pasos), Resumen.
+- Pantallas: Home y Lección (4 pasos; el cuarto es el Resumen).
 - Contenido 100% en archivos JSON.
 - Progreso guardado en `localStorage`.
 - Responsive (escritorio y móvil).
@@ -31,74 +32,120 @@ Si una tarea te lleva a algo de esta lista, detente y avisa.
 ## 4. Stack
 | Pieza | Tecnología |
 |---|---|
-| Framework | React + Vite + TypeScript |
+| Framework | React 19 + Vite 8 + TypeScript 6 (estricto) |
 | Drag & drop | `@dnd-kit/core` |
-| Estilos | CSS Modules (`Componente.module.css`) y CSS global con variables en `src/index.css`; responsive con media queries. Sin frameworks ni librerías de estilos |
-| Enrutado | Estado simple en `App.tsx` o `react-router` si hace falta |
+| Estilos | CSS Modules por componente o página y CSS global con variables en `src/index.css`; responsive con media queries. Sin frameworks ni librerías de estilos |
+| Enrutado | Estado en `App.tsx`. Sin `react-router` |
 | Persistencia | `localStorage` |
-| Deploy | Vercel o Netlify |
+| Pruebas | Vitest 5, solo lógica pura (sin jsdom ni React Testing Library) |
+| Gestor de paquetes | npm. Node `^22.13.0 \|\| ^24.0.0 \|\| >=26.0.0` |
+| Deploy | Proveedor pendiente (Vercel o Netlify) |
+
+La integración continua queda pospuesta.
 
 ## 5. Estructura de carpetas
+Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no existe.
 ```
 /src
-  /components    → LessonShell, Stepper, Feedback, ProgressBar, LessonCard, index.ts (barrel)
-  /engines       → FractionBarsEngine.tsx, SentenceBuilderEngine.tsx, index.ts (barrel + registro)
-  /lessons       → fractions.json, first-conditional.json, index.ts (barrel + lista de lecciones)
-  /hooks         → useProgress.ts, index.ts (barrel)
-  /types         → lesson.ts, index.ts (barrel)
-  /pages         → Home.tsx, Lesson.tsx, Summary.tsx, index.ts (barrel)
+  /components    → LessonShell, Feedback, ProgressBar, LessonSummary   (feature/lesson-shell)
+                   LessonCard                                          (feature/home-summary-progress)
+                   index.ts (barrel)
+  /engines       → EngineView.tsx (registro), FractionBarsEngine.tsx, SentenceBuilderEngine.tsx, index.ts (barrel)
+                   fractionMath.ts (+ .test.ts)                        (feature/engine-fraction-bars)
+                   sentenceCheck.ts (+ .test.ts)                       (feature/engine-sentence-builder)
+  /lessons       → fractions.json, first-conditional.json, index.ts (barrel + cargador con import.meta.glob), lessons.test.ts
+  /hooks         → useProgress.ts (+ .test.ts)                         (feature/home-summary-progress)
+                   index.ts (barrel)
+  /types         → lesson.ts, progress.ts, index.ts (barrel)
+  /pages         → Home.tsx, Lesson.tsx, index.ts (barrel)
   App.tsx
   main.tsx
+  index.css
 ```
+No hay página `Summary`: el Resumen es el paso 4 del `LessonShell`.
+Cada componente o página con estilos propios lleva su `Nombre.module.css` al lado.
+
+**Estado actual:** los dos engines son **provisionales** (simulan respuestas), las dos lecciones JSON son **semillas** de 1 reto y `Home` y `Lesson` son vistas mínimas. `LessonShell` y `useProgress` solo tienen su contrato en `types/`.
 
 ## 6. Flujo de una lección (4 pasos)
 1. **Gancho:** problema cotidiano en 1–2 líneas + botón "Empezar".
 2. **Explorar:** sandbox libre sin evaluación; el alumno juega con las piezas.
-3. **Retos:** 3 retos de dificultad creciente con botón "Comprobar", pista y feedback.
+3. **Retos:** 3 retos de dificultad creciente (2 si hay que recortar) con botón "Comprobar", pista y feedback.
 4. **Resumen:** regla en una frase + "cómo lo uso mañana" + botones "Repetir" / "Inicio".
 
-El `LessonShell` controla los pasos, la barra de progreso y el feedback. **Los engines solo renderizan la interacción y validan; no conocen el flujo.**
+El `LessonShell` controla los cuatro pasos, la barra de progreso, "Comprobar", "Pista", el feedback, "Siguiente" y "Reiniciar", y admite cualquier número de retos ≥ 1. **Los engines solo renderizan la interacción y validan; no conocen el flujo.**
+
+Reglas del flujo de retos:
+- "Comprobar" se habilita cuando el engine informa `ready: true`.
+- Muestra `feedback_correct` o `feedback_wrong` en una región `aria-live="polite"`.
+- Si es incorrecto, se reintenta sin límite: las piezas se quedan donde están y cualquier cambio borra el feedback.
+- Si es correcto, `locked` pasa a `true` y aparece "Siguiente"; tras el último reto viene el Resumen.
 
 ## 7. Arquitectura de engines
-Cada lección declara en su JSON un campo `engine`. `engines/index.ts` mapea ese nombre a un componente React.
+Cada lección declara en su JSON un campo `engine`. `engines/EngineView.tsx` es el registro: elige el componente según ese nombre y le pasa los datos del paso o reto actual.
 
-Contrato que todo engine debe cumplir:
+Contrato que todo engine debe cumplir (fuente: `src/types/lesson.ts`):
 
 ```ts
-interface EngineProps {
-  challenge: Challenge;          // datos del reto actual
-  mode: "explore" | "challenge"; // explore = sin validar
-  onResult: (result: { correct: boolean; feedback: string }) => void;
+interface EngineState {
+  ready: boolean;    // hay una respuesta completa
+  correct: boolean;  // resultado de la validación del engine
+}
+
+interface EngineProps<TData> {
+  data: TData;                    // explore.data o challenges[i].data
+  mode: "explore" | "challenge";  // explore = sin evaluar; el shell ignora onChange
+  locked: boolean;                // true tras acertar: no se mueven las piezas
+  onChange: (state: EngineState) => void;
 }
 ```
 
-Agregar un tema nuevo con un engine existente = **solo crear un JSON** y registrarlo en `lessons/index.ts`. Agregar una interacción nueva = crear un engine nuevo y registrarlo.
+- El engine guarda su propio estado, valida con funciones puras y llama a `onChange` en cada cambio del usuario, desde el manejador del evento (no al montarse).
+- No muestra "Comprobar", pista ni feedback, y no avanza de reto.
+- Respuesta completa (`ready`): en fracciones, al menos una pieza colocada; en oraciones, todas las ranuras ocupadas.
+- Cada pieza se identifica por su posición en `data.pieces` (`p0`, `p1`, …), así las repetidas son distintas.
+- **Reinicio:** el shell monta `EngineView` con una `key` formada por lección, paso, reto y contador de reinicios. Al cambiar la `key` se pierde el estado del engine y el shell vuelve el suyo a `{ ready: false, correct: false }`.
+- **Interacción:** cada pieza es un `<button>`. Arrastre con `PointerSensor` (`activationConstraint: { distance: 6 }`) y `KeyboardSensor`. Un clic o toque lleva la pieza a la zona de suelta o a la primera ranura libre, y sobre una pieza colocada la devuelve a la bandeja. Las piezas arrastrables usan `touch-none`.
+
+`LessonShell` recibe (`LessonShellProps`): `lesson`, `onChallengePassed(passed)`, `onComplete()` y `onExit()`.
+
+Agregar un tema nuevo con un engine existente = **solo crear un JSON** en `src/lessons/` (el cargador lo detecta con `import.meta.glob`). Agregar una interacción nueva = declarar su tipo en `types/lesson.ts`, crear el engine, añadir su caso en `EngineView` y su validador en `lessons.test.ts`.
 
 ## 8. Esquema JSON de lección
+Resumen de `src/types/lesson.ts`. `Lesson` es una unión discriminada por `engine`:
+
 ```ts
-interface Lesson {
-  id: string;
+interface LessonOf<TEngine, TData> {
+  id: string;                    // único; también es la clave del progreso
   subject: "matematicas" | "ingles";
   title: string;
-  engine: "fraction-bars" | "sentence-builder";
+  engine: TEngine;
   hook: string;                  // gancho cotidiano
-  explore: { instructions: string; data: unknown };
-  challenges: Challenge[];       // exactamente 3 en el MVP
+  explore: { instructions: string; data: TData };
+  challenges: Challenge<TData>[];  // 3 en el contenido definitivo (mínimo 2 si se recorta)
   summary: { rule: string; tomorrow: string[] };
 }
 
-interface Challenge {
-  id: string;
+type Lesson =
+  | LessonOf<"fraction-bars", FractionBarsData>
+  | LessonOf<"sentence-builder", SentenceBuilderData>;
+
+interface Challenge<TData> {
+  id: string;                    // único dentro de la lección
   prompt: string;
   hint: string;
   feedback_correct: string;
   feedback_wrong: string;
-  data: unknown;                 // depende del engine (ver abajo)
+  data: TData;                   // depende del engine (ver abajo)
 }
 ```
 
+`explore.data` tiene la misma forma que el `data` de un reto, pero no se evalúa.
+
+`lessons.test.ts` comprueba la integridad mínima de todas las lecciones. Cada rama `content/` añade las pruebas de su contenido definitivo: número de retos y que todos se puedan resolver.
+
 ### 8.1 Engine `fraction-bars`
-`data` de cada reto:
+`data` (`FractionBarsData`; `num` y `den` enteros mayores que 0):
 ```json
 {
   "target": { "num": 1, "den": 2 },
@@ -111,9 +158,10 @@ interface Challenge {
 - La barra meta muestra el valor `target`.
 - El alumno arrastra piezas a la zona de suelta.
 - **Validación:** la suma de las piezas colocadas debe ser igual al valor de `target` (comparar con fracciones, **no con decimales flotantes**; usar MCD o multiplicación cruzada).
+- Como puede haber varias combinaciones correctas, `feedback_correct` debe valer para todas.
 
 ### 8.2 Engine `sentence-builder`
-`data` de cada reto:
+`data` (`SentenceBuilderData`; `answer.length` es el número de ranuras, también en `explore`):
 ```json
 {
   "pieces": ["If it rains,", "we will stay home", "we stayed home"],
@@ -123,6 +171,8 @@ interface Challenge {
 - El alumno arrastra cláusulas a ranuras ordenadas.
 - **Validación:** el orden y contenido de las ranuras debe coincidir con `answer`.
 - Las piezas distractoras (incorrectas) están incluidas en `pieces` pero no en `answer`.
+- Si un texto se usa varias veces en `answer`, debe aparecer al menos esas veces en `pieces`.
+- Cada reto debe tener un único orden válido.
 
 ## 9. Persistencia (localStorage)
 Clave: `conceptia:progress`
@@ -132,8 +182,15 @@ Clave: `conceptia:progress`
 ```
 Todo acceso a `localStorage` va dentro de `try/catch` y vive solo en `useProgress.ts`.
 
+Contrato en `src/types/progress.ts` (`UseProgressResult`):
+- `bestChallenge`: máximo de retos superados en un mismo intento. `recordChallenge(id, passed)` guarda `max(anterior, passed)`.
+- `completed`: lo marca `completeLesson(id)` al llegar al Resumen y no se revierte.
+- No se reanuda una lección a medias. "Repetir" no borra el progreso.
+- Los datos corruptos se descartan sin errores; sin `localStorage`, funciona en memoria.
+- La lectura de datos guardados va en una función pura (`parseProgress`) con pruebas.
+
 ## 10. Diseño y UX
-- **Mobile-first**: una columna en móvil, dos paneles (enunciado | escena) en escritorio.
+- **Mobile-first**: una columna en móvil, dos paneles (enunciado | escena) en escritorio (desde `48rem`).
 - Zonas de suelta claramente visibles; resaltar al arrastrar encima.
 - Feedback inmediato, amable y **explicativo** (nunca solo "incorrecto"; di por qué).
 - Botón "Pista" disponible en cada reto.
@@ -155,7 +212,17 @@ Todo acceso a `localStorage` va dentro de `try/catch` y vive solo en `useProgres
   - Al crear un componente/hook/página nuevo, agrégalo al `index.ts` de su carpeta (`export { default as Foo } from './Foo'`).
   - **Dentro de la misma carpeta** importa con ruta relativa al archivo (`./Feedback`), nunca desde su propio barrel, para evitar dependencias circulares.
   - Tipos con `import type` / `export type` (el proyecto usa `verbatimModuleSyntax`).
-- Commits con **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `style:`, `refactor:`).
+- **Estilos** (sin Tailwind ni otras librerías de estilos):
+  - **Global** en `src/index.css`: variables en `:root` (colores, tipografía, espacios, radios, tamaño táctil), base mínima y las clases compartidas `.page` y `.button`.
+  - **Por componente o página** en `Nombre.module.css`, junto a su `.tsx`: `import styles from './Nombre.module.css'`.
+  - Clases de los módulos en `camelCase` (`styles.lessonTitle`). Las variantes se eligen con un mapa tipado (por ejemplo, por materia), sin construir nombres de clase por concatenación.
+  - Usa las variables en lugar de repetir colores o medidas. Una variable global nueva solo si la usan varios archivos.
+  - **Responsive** mobile-first: los estilos base son los de móvil y se amplían con `@media (min-width: 48rem)`. Las variables CSS no funcionan dentro de la condición de una media query.
+  - Controles con `min-height: var(--touch-target)` (44 px). No quites el foco visible.
+- **Pruebas** junto al archivo (`*.test.ts`), solo lógica pura. La lógica de validación va en archivos `.ts` separados del componente.
+- **Dependencias entre carpetas** en un solo sentido, sin ciclos: `types` ← `lessons` y `engines` ← `components` ← `pages` ← `App`.
+- Cambios en archivos compartidos (`package.json` y lockfile, `App.tsx`, `types/`, `engines/EngineView.tsx`, `lessons/index.ts`, `index.css`): Pull Request pequeño y avisando a la otra persona.
+- Commits con **Conventional Commits** (`feat:`, `fix:`, `content:`, `docs:`, `style:`, `refactor:`, `test:`, `chore:`, `build:`, `ci:`). Detalle en el [README](../README.md#convenciones-de-commits).
 
 ## 12. Cómo debe trabajar la IA
 1. Antes de programar, confirma qué tarea del tablero se está resolviendo.
@@ -166,6 +233,8 @@ Todo acceso a `localStorage` va dentro de `try/catch` y vive solo en `useProgres
 6. Si hay ambigüedad, pregunta una sola cosa concreta.
 
 ## 13. Definición de terminado (por tarea)
+- [ ] `npm run lint`, `npm test` y `npm run build` sin errores.
+- [ ] Pull Request hacia `develop` revisado.
 - [ ] Funciona en escritorio y móvil.
 - [ ] No rompe las otras pantallas.
 - [ ] Sin errores ni warnings en consola.
@@ -179,6 +248,8 @@ Todo acceso a `localStorage` va dentro de `try/catch` y vive solo en `useProgres
 - [ ] Desplegado con URL pública.
 
 ## 15. Ejemplo de lección (referencia)
+El ejemplo muestra la forma de los datos con un solo reto; la lección definitiva tiene 3.
+
 ```json
 {
   "id": "first-conditional",
@@ -188,7 +259,10 @@ Todo acceso a `localStorage` va dentro de `try/catch` y vive solo en `useProgres
   "hook": "Si mañana llueve, ¿qué harás? Aprende a expresar planes y promesas posibles.",
   "explore": {
     "instructions": "Arrastra las cláusulas y mira cómo cambia el significado.",
-    "data": { "pieces": ["If it rains,", "we will stay home", "we stayed home"] }
+    "data": {
+      "pieces": ["If it rains,", "we will stay home", "we stayed home"],
+      "answer": ["If it rains,", "we will stay home"]
+    }
   },
   "challenges": [
     {
