@@ -1,0 +1,151 @@
+/* Móvil: cuatro pasos compactos en una fila. */
+.root {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding-block: var(--space-2);
+  border-bottom: 3px solid var(--color-selected);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-weight: 700;
+}
+
+.label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* En móvil el estado solo se anuncia a lectores de pantalla. */
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Variantes por estado: además del color cambian el marcador y el grosor del texto. */
+.completed {
+  border-bottom-color: var(--subject-color);
+}
+
+.completed .marker {
+  border-color: var(--subject-color);
+  color: var(--subject-color);
+}
+
+.current {
+  border-bottom-color: var(--subject-color);
+  background: var(--subject-background);
+  font-weight: 700;
+}
+
+.current .marker {
+  border-color: var(--subject-color);
+  background: var(--subject-color);
+  color: var(--color-surface);
+}
+
+.pending {
+  border-bottom-style: dotted;
+}
+
+.challenges {
+  display: grid;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.bar {
+  appearance: none;
+  width: 100%;
+  height: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.bar::-webkit-progress-bar {
+  background: var(--color-surface);
+}
+
+.bar::-webkit-progress-value {
+  background: var(--subject-color);
+}
+
+.bar::-moz-progress-bar {
+  background: var(--subject-color);
+}
+
+/* Escritorio: panel lateral. */
+@media (min-width: 48rem) {
+  .root {
+    position: sticky;
+    top: var(--space-4);
+    gap: var(--space-6);
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-4);
+    padding: var(--space-2);
+    border-bottom: 0;
+    border-left: 3px solid var(--color-selected);
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .marker {
+    grid-row: span 2;
+    align-self: center;
+  }
+
+  .status {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .completed,
+  .current {
+    border-left-color: var(--subject-color);
+  }
+
+  .pending {
+    border-left-style: dotted;
+  }
+}
