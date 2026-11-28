@@ -77,13 +77,13 @@ export function getInvalidReason(value: unknown): string | null {
 }
 
 /**
- * Lecciones utilizables de un conjunto de archivos (`ruta → contenido`). Los archivos
- * se recorren por orden de ruta; si dos lecciones válidas comparten `id`, se conserva
- * la primera. Cada archivo omitido se comunica con `warn`.
+ * Lecciones utilizables de un conjunto de archivos (`ruta → contenido`), por orden de
+ * ruta. Un `id` repetido entre lecciones válidas es ambiguo: se omiten todas las que
+ * lo usan, así ningún archivo sustituye a otro sin que se note. Las lecciones
+ * inválidas no cuentan. Cada archivo omitido se comunica con `warn`.
  */
 export function selectLessons(files: Record<string, unknown>, warn: (message: string) => void): Lesson[] {
-  const pathById = new Map<string, string>()
-  return Object.keys(files)
+  const valid = Object.keys(files)
     .sort()
     .flatMap((path) => {
       const value = files[path]
@@ -92,13 +92,20 @@ export function selectLessons(files: Record<string, unknown>, warn: (message: st
         warn(`[lessons] Se ignoró ${path}: ${invalid}`)
         return []
       }
-      const lesson = value as Lesson
-      const first = pathById.get(lesson.id)
-      if (first !== undefined) {
-        warn(`[lessons] Se ignoró ${path}: el id "${lesson.id}" ya lo usa ${first}`)
-        return []
-      }
-      pathById.set(lesson.id, path)
-      return [lesson]
+      return [{ path, lesson: value as Lesson }]
     })
+
+  const pathsById = new Map<string, string[]>()
+  for (const { path, lesson } of valid) {
+    pathsById.set(lesson.id, [...(pathsById.get(lesson.id) ?? []), path])
+  }
+
+  return valid.flatMap(({ path, lesson }) => {
+    const paths = pathsById.get(lesson.id) ?? []
+    if (paths.length > 1) {
+      warn(`[lessons] Se ignoró ${path}: el id "${lesson.id}" está repetido en ${paths.join(', ')}`)
+      return []
+    }
+    return [lesson]
+  })
 }

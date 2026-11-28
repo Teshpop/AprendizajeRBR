@@ -101,15 +101,42 @@ describe('selectLessons', () => {
     expect(warn.mock.calls[0][0]).toContain('./b.json')
   })
 
-  it('con ids repetidos conserva la primera ruta, sin depender del orden de entrada', () => {
+  it('omite todas las lecciones que comparten un id y conserva las demás', () => {
     const warn = vi.fn()
-    const files = { './z.json': lesson({ title: 'Z' }), './m.json': lesson({ title: 'M' }) }
-    expect(selectLessons(files, warn).map(({ title }) => title)).toEqual(['M'])
-    expect(warn.mock.calls[0][0]).toContain('./z.json')
-    expect(warn.mock.calls[0][0]).toContain('./m.json')
+    const files = {
+      './a.json': lesson({ id: 'a' }),
+      './m.json': lesson({ title: 'M' }),
+      './z.json': lesson({ title: 'Z' }),
+    }
+    expect(selectLessons(files, warn).map(({ id }) => id)).toEqual(['a'])
+    expect(warn).toHaveBeenCalledTimes(2)
+    for (const [message] of warn.mock.calls) {
+      expect(message).toContain('"prueba"')
+      expect(message).toContain('./m.json, ./z.json')
+    }
   })
 
-  it('una lección inválida no reserva su id', () => {
+  it('un archivo nuevo anterior en orden alfabético no sustituye a una lección existente', () => {
+    const original = { './fractions.json': fractionLesson({ id: 'fractions' }) }
+    const withCopy = { './a-copia.json': fractionLesson({ id: 'fractions', title: 'Copia' }), ...original }
+    expect(selectLessons(original, vi.fn())).toHaveLength(1)
+    expect(selectLessons(withCopy, vi.fn())).toEqual([])
+  })
+
+  it('el resultado no depende del orden de entrada', () => {
+    const entries: [string, unknown][] = [
+      ['./c.json', lesson({ id: 'c' })],
+      ['./a.json', lesson({ id: 'repetido' })],
+      ['./b.json', lesson({ id: 'b' })],
+      ['./d.json', lesson({ id: 'repetido' })],
+    ]
+    const ids = (list: [string, unknown][]) =>
+      selectLessons(Object.fromEntries(list), vi.fn()).map(({ id }) => id)
+    expect(ids(entries)).toEqual(['b', 'c'])
+    expect(ids([...entries].reverse())).toEqual(['b', 'c'])
+  })
+
+  it('una lección inválida no vuelve ambiguo su id', () => {
     const files = { './a.json': lesson({ title: '' }), './b.json': lesson() }
     expect(selectLessons(files, vi.fn())).toHaveLength(1)
   })
