@@ -97,7 +97,7 @@ Fuente: [package.json](AprendizajeRBR/package.json). Las versiones corresponden 
 | TypeScript | 6.0.3 | Tipado estático en modo estricto |
 | Vite | 8.4.0 | Servidor de desarrollo y compilación |
 | @vitejs/plugin-react | 6.3.0 | Integración de React con Vite |
-| Tailwind CSS y @tailwindcss/vite | 4.3.5 | Estilos |
+| CSS Modules y CSS global | Incluidos en Vite | Estilos, sin frameworks ni librerías adicionales |
 | @dnd-kit/core | 6.3.1 | *Drag and drop* (instalado; lo usarán los motores) |
 | Vitest | 5.1.2 | Pruebas de lógica pura, sin jsdom |
 | ESLint | 10.16.0 | Análisis estático |
@@ -107,6 +107,7 @@ Fuente: [package.json](AprendizajeRBR/package.json). Las versiones corresponden 
 ### Decisiones aprobadas
 
 - Navegación mediante estado en `App.tsx`, sin React Router.
+- Estilos con CSS Modules, CSS global y variables CSS. Esta decisión sustituye a la anterior de usar Tailwind CSS.
 - Contenido educativo en JSON y progreso en `localStorage`, sin reanudar lecciones a medias.
 - El Resumen es el cuarto paso de la interfaz de lecciones, sin página independiente.
 - Tres retos por lección definitiva; se pueden reducir a dos si falta tiempo.
@@ -130,7 +131,16 @@ App (navegación por estado)
 - Los motores muestran la interacción y validan; el flujo de la lección corresponde a `LessonShell`.
 - Solo `useProgress` (planificado) accede a `localStorage`.
 - Los contratos están en [types/lesson.ts](AprendizajeRBR/src/types/lesson.ts) y [types/progress.ts](AprendizajeRBR/src/types/progress.ts).
-- Las reglas de cada contrato, los imports con `@/` y los *barrels* se explican en [CLAUDE.md](AprendizajeRBR/CLAUDE.md).
+- Las reglas de cada contrato, los imports con `@/`, los *barrels* y las convenciones de estilos se explican en [CLAUDE.md](AprendizajeRBR/CLAUDE.md).
+
+### Estilos
+
+| Archivo | Contenido |
+|---|---|
+| `src/index.css` | Variables CSS, base y clases compartidas `.page` y `.button` |
+| `Nombre.module.css` | Estilos de un componente o página, junto a su `.tsx` |
+
+El diseño es *mobile-first*: se amplía con `@media (min-width: 48rem)`.
 
 ## Estructura del repositorio
 
@@ -152,7 +162,7 @@ La aplicación se encuentra en la subcarpeta `AprendizajeRBR/`. **Los comandos d
         ├── engines/     # EngineView y motores provisionales
         ├── hooks/       # Hooks (todavía sin hooks)
         ├── lessons/     # JSON semilla, lista de lecciones y pruebas
-        ├── pages/       # Home y Lesson mínimas
+        ├── pages/       # Home y Lesson mínimas, con sus *.module.css
         ├── types/       # Contratos compartidos
         ├── App.tsx
         ├── index.css
@@ -464,12 +474,12 @@ Rutas relativas a `AprendizajeRBR/src/`.
 | Rama | Archivos principales |
 |---|---|
 | `feature/lesson-shell` | `components/LessonShell.tsx` y sus piezas, `components/index.ts`, `pages/Lesson.tsx` |
-| `feature/engine-fraction-bars` | `engines/FractionBarsEngine.tsx`, `engines/fractionMath.ts` y su prueba |
-| `feature/engine-sentence-builder` | `engines/SentenceBuilderEngine.tsx`, `engines/sentenceCheck.ts` y su prueba |
+| `feature/engine-fraction-bars` | `engines/FractionBarsEngine.tsx` y su `.module.css`, `engines/fractionMath.ts` y su prueba |
+| `feature/engine-sentence-builder` | `engines/SentenceBuilderEngine.tsx` y su `.module.css`, `engines/sentenceCheck.ts` y su prueba |
 | `content/lesson-fractions` | `lessons/fractions.json` y las pruebas de su contenido en un archivo propio |
 | `content/lesson-first-conditional` | `lessons/first-conditional.json` y las pruebas de su contenido en un archivo propio |
 | `feature/home-summary-progress` | `hooks/useProgress.ts` y su prueba, `hooks/index.ts`, `pages/Home.tsx`, `pages/Lesson.tsx` (progreso), `components/LessonCard.tsx` |
-| `style/polish-responsive` | Estilos de componentes y páginas, `index.css` |
+| `style/polish-responsive` | Archivos `*.module.css` e `index.css` |
 | `chore/deploy` | Configuración del proveedor elegido |
 
 Cada motor se mantiene desacoplado, en sus propios archivos.
@@ -554,7 +564,7 @@ La opción **Settings → General → Pull Requests → Automatically delete hea
 
 ### Implementado
 
-- TypeScript estricto, imports con `@/`, ESLint, Tailwind CSS y Vitest.
+- TypeScript estricto, imports con `@/`, ESLint, CSS Modules y Vitest.
 - Contratos compartidos de lecciones, motores, interfaz de lecciones y progreso (solo tipos).
 - Registro de motores y lista de lecciones.
 - Navegación entre la lista de lecciones y cada lección.

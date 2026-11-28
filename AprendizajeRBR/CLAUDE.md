@@ -34,7 +34,7 @@ Si una tarea te lleva a algo de esta lista, detente y avisa.
 |---|---|
 | Framework | React 19 + Vite 8 + TypeScript 6 (estricto) |
 | Drag & drop | `@dnd-kit/core` |
-| Estilos | Tailwind CSS v4 (`@tailwindcss/vite`); colores por materia en `src/index.css` |
+| Estilos | CSS Modules por componente o página y CSS global con variables en `src/index.css`; responsive con media queries. Sin frameworks ni librerías de estilos |
 | Enrutado | Estado en `App.tsx`. Sin `react-router` |
 | Persistencia | `localStorage` |
 | Pruebas | Vitest 5, solo lógica pura (sin jsdom ni React Testing Library) |
@@ -63,6 +63,7 @@ Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no
   index.css
 ```
 No hay página `Summary`: el Resumen es el paso 4 del `LessonShell`.
+Cada componente o página con estilos propios lleva su `Nombre.module.css` al lado.
 
 **Estado actual:** los dos engines son **provisionales** (simulan respuestas), las dos lecciones JSON son **semillas** de 1 reto y `Home` y `Lesson` son vistas mínimas. `LessonShell` y `useProgress` solo tienen su contrato en `types/`.
 
@@ -189,7 +190,7 @@ Contrato en `src/types/progress.ts` (`UseProgressResult`):
 - La lectura de datos guardados va en una función pura (`parseProgress`) con pruebas.
 
 ## 10. Diseño y UX
-- **Mobile-first**: una columna en móvil, dos paneles (enunciado | escena) en escritorio.
+- **Mobile-first**: una columna en móvil, dos paneles (enunciado | escena) en escritorio (desde `48rem`).
 - Zonas de suelta claramente visibles; resaltar al arrastrar encima.
 - Feedback inmediato, amable y **explicativo** (nunca solo "incorrecto"; di por qué).
 - Botón "Pista" disponible en cada reto.
@@ -211,7 +212,13 @@ Contrato en `src/types/progress.ts` (`UseProgressResult`):
   - Al crear un componente/hook/página nuevo, agrégalo al `index.ts` de su carpeta (`export { default as Foo } from './Foo'`).
   - **Dentro de la misma carpeta** importa con ruta relativa al archivo (`./Feedback`), nunca desde su propio barrel, para evitar dependencias circulares.
   - Tipos con `import type` / `export type` (el proyecto usa `verbatimModuleSyntax`).
-- **Estilos** con clases de Tailwind en cada componente; en `index.css` solo lo global. Las clases deben escribirse completas (no concatenar fragmentos).
+- **Estilos** (sin Tailwind ni otras librerías de estilos):
+  - **Global** en `src/index.css`: variables en `:root` (colores, tipografía, espacios, radios, tamaño táctil), base mínima y las clases compartidas `.page` y `.button`.
+  - **Por componente o página** en `Nombre.module.css`, junto a su `.tsx`: `import styles from './Nombre.module.css'`.
+  - Clases de los módulos en `camelCase` (`styles.lessonTitle`). Las variantes se eligen con un mapa tipado (por ejemplo, por materia), sin construir nombres de clase por concatenación.
+  - Usa las variables en lugar de repetir colores o medidas. Una variable global nueva solo si la usan varios archivos.
+  - **Responsive** mobile-first: los estilos base son los de móvil y se amplían con `@media (min-width: 48rem)`. Las variables CSS no funcionan dentro de la condición de una media query.
+  - Controles con `min-height: var(--touch-target)` (44 px). No quites el foco visible.
 - **Pruebas** junto al archivo (`*.test.ts`), solo lógica pura. La lógica de validación va en archivos `.ts` separados del componente.
 - **Dependencias entre carpetas** en un solo sentido, sin ciclos: `types` ← `lessons` y `engines` ← `components` ← `pages` ← `App`.
 - Cambios en archivos compartidos (`package.json` y lockfile, `App.tsx`, `types/`, `engines/EngineView.tsx`, `lessons/index.ts`, `index.css`): Pull Request pequeño y avisando a la otra persona.
