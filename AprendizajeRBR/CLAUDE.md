@@ -41,12 +41,12 @@ Si una tarea te lleva a algo de esta lista, detente y avisa.
 ## 5. Estructura de carpetas
 ```
 /src
-  /components    → LessonShell, Stepper, Feedback, ProgressBar, LessonCard
-  /engines       → FractionBarsEngine.tsx, SentenceBuilderEngine.tsx, index.ts (registro)
-  /lessons       → fractions.json, first-conditional.json, index.ts (lista de lecciones)
-  /hooks         → useProgress.ts
-  /types         → lesson.ts
-  /pages         → Home.tsx, Lesson.tsx, Summary.tsx
+  /components    → LessonShell, Stepper, Feedback, ProgressBar, LessonCard, index.ts (barrel)
+  /engines       → FractionBarsEngine.tsx, SentenceBuilderEngine.tsx, index.ts (barrel + registro)
+  /lessons       → fractions.json, first-conditional.json, index.ts (barrel + lista de lecciones)
+  /hooks         → useProgress.ts, index.ts (barrel)
+  /types         → lesson.ts, index.ts (barrel)
+  /pages         → Home.tsx, Lesson.tsx, Summary.tsx, index.ts (barrel)
   App.tsx
   main.tsx
 ```
@@ -146,6 +146,15 @@ Todo acceso a `localStorage` va dentro de `try/catch` y vive solo en `useProgres
 - Nombres: componentes `PascalCase`, funciones/variables `camelCase`, archivos JSON `kebab-case`.
 - Sin lógica de contenido hardcodeada: textos de lecciones solo en JSON.
 - Comentarios solo donde la lógica no sea obvia (ej. comparación de fracciones).
+- **Imports absolutos** con el alias `@/` → `src/` (definido en `paths` de `tsconfig.app.json`; Vite lo lee con `resolve.tsconfigPaths`). No usar rutas relativas tipo `../../`.
+- **Barrels**: cada carpeta de `/src` tiene un `index.ts` que re-exporta sus módulos públicos. Importar siempre desde la carpeta, no desde el archivo:
+  ```ts
+  import { LessonShell, Feedback } from '@/components'
+  import type { Lesson, EngineProps } from '@/types'
+  ```
+  - Al crear un componente/hook/página nuevo, agrégalo al `index.ts` de su carpeta (`export { default as Foo } from './Foo'`).
+  - **Dentro de la misma carpeta** importa con ruta relativa al archivo (`./Feedback`), nunca desde su propio barrel, para evitar dependencias circulares.
+  - Tipos con `import type` / `export type` (el proyecto usa `verbatimModuleSyntax`).
 - Commits con **Conventional Commits** (`feat:`, `fix:`, `chore:`, `docs:`, `style:`, `refactor:`).
 
 ## 12. Cómo debe trabajar la IA
