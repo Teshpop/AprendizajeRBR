@@ -33,7 +33,7 @@ Si una tarea te lleva a algo de esta lista, detente y avisa.
 |---|---|
 | Framework | React + Vite + TypeScript |
 | Drag & drop | `@dnd-kit/core` |
-| Estilos | Tailwind CSS (o CSS modules si es más rápido) |
+| Estilos | CSS Modules (`Componente.module.css`) y CSS global con variables en `src/index.css`; responsive con media queries. Sin frameworks ni librerías de estilos |
 | Enrutado | Estado simple en `App.tsx` o `react-router` si hace falta |
 | Persistencia | `localStorage` |
 | Deploy | Vercel o Netlify |
