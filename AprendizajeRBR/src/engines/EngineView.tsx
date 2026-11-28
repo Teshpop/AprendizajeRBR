@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import type { EngineViewProps } from '@/types'
-import FractionBarsEngine from './FractionBarsEngine'
-import SentenceBuilderEngine from './SentenceBuilderEngine'
+import FractionBarsEngine from './fractions/FractionBarsEngine'
+import SentenceBuilderEngine from './sentences/SentenceBuilderEngine'
 
 /**
  * Registro de engines. El tipo de retorno obliga a cubrir todos los engines

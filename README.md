@@ -4,7 +4,7 @@ Aplicación web educativa, interactiva y gamificada que enseña conceptos comple
 
 > **Conceptia** es el nombre del producto. **AprendizajeRBR** es el nombre del repositorio.
 
-> **Estado:** base técnica preparada. Las funcionalidades del MVP están **planificadas y todavía no implementadas**; hay componentes provisionales. Consulta [Estado actual del proyecto](#estado-actual-del-proyecto).
+> **Estado:** núcleo funcional implementado (interfaz de lecciones y los dos motores interactivos). Quedan **pendientes** el contenido definitivo, el progreso guardado, el diseño final y el despliegue. Consulta [Estado actual del proyecto](#estado-actual-del-proyecto).
 
 ## Contenido
 
@@ -77,11 +77,11 @@ Desarrollar un MVP de una aplicación web educativa que facilite la comprensión
 
 | Funcionalidad | Descripción | Rama | Estado |
 |---|---|---|---|
-| Preparación del proyecto | Estrategia de ramas, documentación y base técnica | `feature/setup-proyecto` | Implementada; pendiente de integrar |
-| Interfaz reutilizable de lecciones | Pasos Gancho, Explorar, Retos y Resumen, con barra de progreso y retroalimentación | `feature/lesson-shell` | Planificada |
-| Motor de barras de fracciones | Arrastre de piezas y validación de equivalencias sin decimales flotantes | `feature/engine-fraction-bars` | Planificada |
+| Preparación del proyecto | Estrategia de ramas, documentación y base técnica | `feature/setup-proyecto` | Implementada |
+| Interfaz reutilizable de lecciones | Pasos Gancho, Explorar, Retos y Resumen, con barra de progreso y retroalimentación | `feature/lesson-shell` | Implementada |
+| Motor de barras de fracciones | Arrastre de piezas y validación de equivalencias sin decimales flotantes | `feature/engine-fraction-bars` | Implementada |
 | Lecciones de fracciones | Contenido JSON de fracciones equivalentes | `content/lesson-fractions` | Planificada |
-| Motor de construcción de oraciones | Ordenamiento de cláusulas en ranuras, con piezas distractoras | `feature/engine-sentence-builder` | Planificada |
+| Motor de construcción de oraciones | Ordenamiento de cláusulas en ranuras, con piezas distractoras | `feature/engine-sentence-builder` | Implementada |
 | Lecciones de First Conditional | Contenido JSON de First Conditional | `content/lesson-first-conditional` | Planificada |
 | Inicio, resumen y progreso | Pantalla principal, persistencia del avance y su conexión con el resumen | `feature/home-summary-progress` | Planificada |
 | Diseño responsive | Ajustes visuales para móvil y escritorio, y accesibilidad | `style/polish-responsive` | Planificada |
@@ -98,7 +98,7 @@ Fuente: [package.json](AprendizajeRBR/package.json). Las versiones corresponden 
 | Vite | 8.4.0 | Servidor de desarrollo y compilación |
 | @vitejs/plugin-react | 6.3.0 | Integración de React con Vite |
 | CSS Modules y CSS global | Incluidos en Vite | Estilos, sin frameworks ni librerías adicionales |
-| @dnd-kit/core | 6.3.1 | *Drag and drop* (instalado; lo usarán los motores) |
+| @dnd-kit/core | 6.3.1 | *Drag and drop* en los motores |
 | Vitest | 5.1.2 | Pruebas de lógica pura, sin jsdom |
 | ESLint | 10.16.0 | Análisis estático |
 | typescript-eslint | 8.74.0 | Reglas de ESLint para TypeScript |
@@ -125,10 +125,14 @@ Fuente: [package.json](AprendizajeRBR/package.json). Las versiones corresponden 
 ```text
 App (navegación por estado)
 ├── pages/Home    → lista de lecciones
-└── pages/Lesson  → LessonShell (planificado) → engines/EngineView → motor según lesson.engine
+└── pages/Lesson  → components/LessonShell → engines/EngineView → motor según lesson.engine
+                                                                  ├── engines/fractions
+                                                                  └── engines/sentences
 ```
 
 - Los motores muestran la interacción y validan; el flujo de la lección corresponde a `LessonShell`.
+- Cada motor informa su estado con `onChange({ ready, correct })`.
+- Las lecciones se cargan automáticamente: cada `*.json` de `src/lessons/` se detecta con `import.meta.glob`.
 - Solo `useProgress` (planificado) accede a `localStorage`.
 - Los contratos están en [types/lesson.ts](AprendizajeRBR/src/types/lesson.ts) y [types/progress.ts](AprendizajeRBR/src/types/progress.ts).
 - Las reglas de cada contrato, los imports con `@/`, los *barrels* y las convenciones de estilos se explican en [CLAUDE.md](AprendizajeRBR/CLAUDE.md).
@@ -158,10 +162,10 @@ La aplicación se encuentra en la subcarpeta `AprendizajeRBR/`. **Los comandos d
     ├── index.html
     ├── public/
     └── src/
-        ├── components/  # Interfaz compartida (todavía sin componentes)
-        ├── engines/     # EngineView y motores provisionales
+        ├── components/  # LessonShell, ProgressBar, Feedback, LessonSummary y la lógica del flujo
+        ├── engines/     # EngineView y los motores en fractions/ y sentences/
         ├── hooks/       # Hooks (todavía sin hooks)
-        ├── lessons/     # JSON semilla, lista de lecciones y pruebas
+        ├── lessons/     # JSON semilla, cargador de lecciones y pruebas
         ├── pages/       # Home y Lesson mínimas, con sus *.module.css
         ├── types/       # Contratos compartidos
         ├── App.tsx
@@ -474,8 +478,8 @@ Rutas relativas a `AprendizajeRBR/src/`.
 | Rama | Archivos principales |
 |---|---|
 | `feature/lesson-shell` | `components/LessonShell.tsx` y sus piezas, `components/index.ts`, `pages/Lesson.tsx` |
-| `feature/engine-fraction-bars` | `engines/FractionBarsEngine.tsx` y su `.module.css`, `engines/fractionMath.ts` y su prueba |
-| `feature/engine-sentence-builder` | `engines/SentenceBuilderEngine.tsx` y su `.module.css`, `engines/sentenceCheck.ts` y su prueba |
+| `feature/engine-fraction-bars` | `engines/fractions/`: `FractionBarsEngine.tsx` y su `.module.css`, `fractionMath.ts` y su prueba |
+| `feature/engine-sentence-builder` | `engines/sentences/`: `SentenceBuilderEngine.tsx` y su `.module.css`, `sentenceCheck.ts` y su prueba |
 | `content/lesson-fractions` | `lessons/fractions.json` y las pruebas de su contenido en un archivo propio |
 | `content/lesson-first-conditional` | `lessons/first-conditional.json` y las pruebas de su contenido en un archivo propio |
 | `feature/home-summary-progress` | `hooks/useProgress.ts` y su prueba, `hooks/index.ts`, `pages/Home.tsx`, `pages/Lesson.tsx` (progreso), `components/LessonCard.tsx` |
@@ -517,7 +521,7 @@ Integren cambios pequeños con frecuencia y sincronicen las ramas después de ca
 - [ ] Las tareas incluidas en la release cumplen los criterios anteriores.
 - [ ] Las dos lecciones se completan de inicio a fin.
 - [ ] El progreso persiste al recargar la página.
-- [ ] Agregar una lección con un motor existente solo requiere crear su JSON y registrarlo.
+- [ ] Agregar una lección con un motor existente solo requiere crear su JSON.
 - [ ] La instalación, el análisis estático, las pruebas y la compilación finalizan correctamente sobre `develop`.
 - [ ] Se completaron las pruebas de integración en escritorio y móvil.
 - [ ] No quedan errores bloqueantes conocidos.
@@ -566,22 +570,23 @@ La opción **Settings → General → Pull Requests → Automatically delete hea
 
 - TypeScript estricto, imports con `@/`, ESLint, CSS Modules y Vitest.
 - Contratos compartidos de lecciones, motores, interfaz de lecciones y progreso (solo tipos).
-- Registro de motores y lista de lecciones.
+- Registro de motores y carga automática de lecciones.
 - Navegación entre la lista de lecciones y cada lección.
-- Pruebas de integridad del contenido.
+- Interfaz de lecciones (`LessonShell`): Gancho, Exploración, Retos y Resumen, con progreso del intento, pistas, retroalimentación y reinicio.
+- Motores `fraction-bars` y `sentence-builder`: arrastre, clic y teclado, con validación.
+- Pruebas de lógica pura: contenido, flujo de la lección y motores.
 - Ramas `main`, `develop` y las nueve ramas de trabajo iniciales.
 
 ### Provisional
 
-- Motores `fraction-bars` y `sentence-builder`: muestran sus datos y, en modo reto, simulan respuestas. No arrastran ni validan.
 - `fractions.json` y `first-conditional.json`: semillas con un reto cada una.
-- `Home` y `Lesson`: vistas mínimas.
+- `Home`: vista mínima.
+- `Lesson`: los callbacks de progreso de `LessonShell` no guardan nada.
 
 ### No implementado
 
-- Motores de barras de fracciones y de construcción de oraciones.
 - Contenido definitivo de las dos lecciones.
-- Interfaz reutilizable de lecciones, resumen y seguimiento del progreso.
+- Seguimiento del progreso entre sesiones (`useProgress` y `localStorage`).
 - Pantalla principal definitiva y diseño visual final.
 - Integración continua y despliegue.
 
@@ -592,7 +597,6 @@ La opción **Settings → General → Pull Requests → Automatically delete hea
 | Proteger `main` y `develop` | `Teshpop` |
 | Evaluar la eliminación automática de ramas, después de proteger ambas | `Teshpop` |
 | Confirmar que su versión de Node.js cumple los requisitos y que `npm ci`, `npm test` y `npm run build` funcionan en su equipo | `Teshpop` |
-| Revisar e integrar `feature/setup-proyecto` en `develop` | Equipo |
 | Definir el tablero de Trello y sus columnas | Equipo |
 | Elegir el proveedor de despliegue | Equipo |
 

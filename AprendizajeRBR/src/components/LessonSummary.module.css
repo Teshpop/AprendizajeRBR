@@ -1,0 +1,57 @@
+.card {
+  composes: card from './LessonShell.module.css';
+}
+
+.title {
+  composes: stepTitle from './LessonShell.module.css';
+}
+
+.controls {
+  composes: controls from './LessonShell.module.css';
+}
+
+.primary {
+  composes: primary from './LessonShell.module.css';
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.result {
+  padding: var(--space-4);
+  border: 1px solid var(--color-selected);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.heading {
+  margin-bottom: var(--space-2);
+  font-size: 1rem;
+}
+
+.rule {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--subject-background);
+}
+
+.ruleText {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-6);
+  list-style: disc;
+}

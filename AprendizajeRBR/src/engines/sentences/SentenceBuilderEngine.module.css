@@ -1,0 +1,159 @@
+/* Engine sentence-builder. Mobile-first: la base es móvil y se amplía desde 48rem. */
+
+.engine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.caption {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Ranuras en orden de lectura; pasan a la línea siguiente cuando no caben. */
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.slotItem {
+  display: flex;
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+/* Vacía: borde discontinuo y número. Ocupada: borde continuo. */
+.slot {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: calc(var(--touch-target) + 2 * var(--space-2) + 4px);
+  padding: var(--space-2);
+  border: 2px dashed var(--color-english);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color 120ms,
+    outline-color 120ms;
+}
+
+.slotFilled {
+  border-style: solid;
+}
+
+.slotOver {
+  background: var(--color-english-soft);
+  outline-color: var(--color-english);
+}
+
+.slotNumber {
+  color: var(--color-english);
+  font-weight: 700;
+}
+
+.status {
+  margin-block: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  font-size: 0.875rem;
+}
+
+/* Bandeja */
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: calc(var(--touch-target) + 2 * var(--space-2));
+  padding: var(--space-2);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+
+.trayOver {
+  background: var(--color-selected);
+  border-color: var(--color-text);
+}
+
+.trayEmpty {
+  align-self: center;
+  font-size: 0.875rem;
+}
+
+/* Piezas: botones táctiles (≥ 44 px) que no desplazan la página al arrastrar. */
+.piece {
+  min-width: var(--touch-target);
+  max-width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-english);
+  border-radius: var(--radius-md);
+  background: var(--color-english-soft);
+  box-shadow: 0 3px 0 var(--color-english);
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  user-select: none;
+  touch-action: none;
+  transition: box-shadow 120ms;
+}
+
+.piece:not(:disabled) {
+  cursor: grab;
+}
+
+.piece:focus-visible {
+  outline: 3px solid var(--color-english);
+  outline-offset: 3px;
+}
+
+.pieceDragging {
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 6px 16px color-mix(in oklch, var(--color-text) 30%, transparent);
+}
+
+.piece.pieceDragging {
+  cursor: grabbing;
+}
+
+/* Bloqueada: pierde el relieve, además del cursor. */
+.piece:disabled {
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Solo para lectores de pantalla. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .engine {
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .tray {
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+}

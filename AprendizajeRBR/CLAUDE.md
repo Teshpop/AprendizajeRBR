@@ -47,12 +47,14 @@ La integración continua queda pospuesta.
 Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no existe.
 ```
 /src
-  /components    → LessonShell, Feedback, ProgressBar, LessonSummary   (feature/lesson-shell)
+  /components    → LessonShell, Feedback, ProgressBar, LessonSummary (+ .module.css), lessonFlow.ts (+ .test.ts)
                    LessonCard                                          (feature/home-summary-progress)
                    index.ts (barrel)
-  /engines       → EngineView.tsx (registro), FractionBarsEngine.tsx, SentenceBuilderEngine.tsx, index.ts (barrel)
-                   fractionMath.ts (+ .test.ts)                        (feature/engine-fraction-bars)
-                   sentenceCheck.ts (+ .test.ts)                       (feature/engine-sentence-builder)
+  /engines       → EngineView.tsx (registro), index.ts (barrel)
+    /fractions   → FractionBarsEngine.tsx (+ .module.css), FractionShape.tsx, TargetBar.tsx,
+                   FractionPiece.tsx, DropArea.tsx, fractionMath.ts (+ .test.ts)
+    /sentences   → SentenceBuilderEngine.tsx (+ .module.css), SentencePiece.tsx, DropArea.tsx,
+                   sentenceCheck.ts, sentenceSlots.ts, sentenceDrag.ts (+ .test.ts de cada uno)
   /lessons       → fractions.json, first-conditional.json, index.ts (barrel + cargador con import.meta.glob), lessons.test.ts
   /hooks         → useProgress.ts (+ .test.ts)                         (feature/home-summary-progress)
                    index.ts (barrel)
@@ -65,7 +67,7 @@ Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no
 No hay página `Summary`: el Resumen es el paso 4 del `LessonShell`.
 Cada componente o página con estilos propios lleva su `Nombre.module.css` al lado.
 
-**Estado actual:** los dos engines son **provisionales** (simulan respuestas), las dos lecciones JSON son **semillas** de 1 reto y `Home` y `Lesson` son vistas mínimas. `LessonShell` y `useProgress` solo tienen su contrato en `types/`.
+**Estado actual:** `LessonShell` y los dos engines están implementados e integrados. Las dos lecciones JSON son **semillas** de 1 reto, `Home` es una vista mínima y los callbacks de progreso de `pages/Lesson.tsx` son provisionales (no guardan nada). `useProgress` solo tiene su contrato en `types/`.
 
 ## 6. Flujo de una lección (4 pasos)
 1. **Gancho:** problema cotidiano en 1–2 líneas + botón "Empezar".
