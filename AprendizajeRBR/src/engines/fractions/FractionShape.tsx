@@ -47,7 +47,7 @@ function FractionShape({ fraction, widthPerUnit, height, label = true }: Fractio
         y={STROKE / 2}
         width={Math.max(width - STROKE, 0)}
         height={height - STROKE}
-        rx={Math.min(6, width / 4)}
+        rx={Math.min(10, width / 4)}
         strokeWidth={STROKE}
         className={`${styles.shapeRect} ${fillByDenominator[fraction.den] ?? styles.fracFallback}`}
       />

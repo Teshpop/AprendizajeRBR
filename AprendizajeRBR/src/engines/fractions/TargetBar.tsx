@@ -34,12 +34,12 @@ function TargetBar({ target, widthPerUnit, width, height }: TargetBarProps) {
       aria-label={`Meta: ${text}`}
       className={styles.shape}
     >
-      <rect x={1} y={1} width={wholeWidth - 2} height={height - 2} rx={6} className={styles.targetWhole} />
-      <rect x={1} y={1} width={targetWidth - 2} height={height - 2} rx={6} className={styles.targetSegment} />
+      <rect x={1.5} y={1.5} width={wholeWidth - 3} height={height - 3} rx={14} className={styles.targetWhole} />
+      <rect x={1.5} y={1.5} width={targetWidth - 3} height={height - 3} rx={14} className={styles.targetSegment} />
       {ticks.map((x) => (
         <line key={x} x1={x} x2={x} y1={4} y2={height - 4} className={styles.targetTick} />
       ))}
-      <text x={targetWidth / 2} y={height / 2} className={styles.shapeLabel}>
+      <text x={targetWidth / 2} y={height / 2} className={`${styles.shapeLabel} ${styles.targetLabel}`}>
         {text}
       </text>
     </svg>

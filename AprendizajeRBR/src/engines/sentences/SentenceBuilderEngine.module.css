@@ -1,17 +1,24 @@
 /* Engine sentence-builder. Mobile-first: la base es móvil y se amplía desde 48rem. */
 
+/* Crece dentro de la escena del shell; la bandeja ocupa el alto sobrante. */
 .engine {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
 }
 
 .caption {
-  font-size: 0.875rem;
-  font-weight: 600;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Separa cada etiqueta del bloque anterior. */
+.caption:not(:first-child) {
+  margin-top: var(--space-2);
 }
 
 /* Ranuras en orden de lectura; pasan a la línea siguiente cuando no caben. */
@@ -27,7 +34,7 @@
   min-width: 0;
 }
 
-/* Vacía: borde discontinuo y número. Ocupada: borde continuo. */
+/* Vacía: hueco hundido con borde discontinuo y número. Ocupada: sin borde. */
 .slot {
   display: flex;
   flex: 1;
@@ -36,79 +43,83 @@
   min-width: 0;
   min-height: calc(var(--touch-target) + 2 * var(--space-2) + 4px);
   padding: var(--space-2);
-  border: 2px dashed var(--color-english);
   border-radius: var(--radius-md);
-  background: var(--color-background);
-  outline: 3px solid transparent;
-  outline-offset: 2px;
+  background: var(--color-english-soft);
+  box-shadow: var(--shadow-well);
+  outline: 3px dashed color-mix(in oklch, var(--color-english) 70%, transparent);
+  outline-offset: 3px;
   transition:
-    background-color 120ms,
-    outline-color 120ms;
+    background-color 150ms,
+    outline-color 150ms;
 }
 
 .slotFilled {
-  border-style: solid;
+  outline-color: transparent;
 }
 
 .slotOver {
-  background: var(--color-english-soft);
+  background: color-mix(in oklch, var(--color-english) 30%, var(--color-english-soft));
   outline-color: var(--color-english);
 }
 
 .slotNumber {
-  color: var(--color-english);
-  font-weight: 700;
+  color: var(--color-muted);
+  font-weight: 900;
 }
 
 .status {
   margin-block: var(--space-2);
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .note {
+  color: var(--color-muted);
   font-size: 0.875rem;
 }
 
 /* Bandeja */
 .tray {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: var(--space-2);
   min-height: calc(var(--touch-target) + 2 * var(--space-2));
   padding: var(--space-2);
-  border: 2px dashed var(--color-border);
   border-radius: var(--radius-md);
-  transition:
-    background-color 120ms,
-    border-color 120ms;
+  background: var(--color-background);
+  box-shadow: var(--shadow-well);
+  transition: background-color 150ms;
 }
 
 .trayOver {
   background: var(--color-selected);
-  border-color: var(--color-text);
 }
 
 .trayEmpty {
   align-self: center;
+  color: var(--color-muted);
   font-size: 0.875rem;
+  font-weight: 700;
 }
 
-/* Piezas: botones táctiles (≥ 44 px) que no desplazan la página al arrastrar. */
+/* Piezas: píldoras de arcilla (≥ 44 px) que no desplazan la página al arrastrar. */
 .piece {
   min-width: var(--touch-target);
   max-width: 100%;
   min-height: var(--touch-target);
   padding: var(--space-2) var(--space-4);
-  border: 2px solid var(--color-english);
-  border-radius: var(--radius-md);
-  background: var(--color-english-soft);
-  box-shadow: 0 3px 0 var(--color-english);
-  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: var(--color-english);
+  box-shadow: var(--shadow-clay-sm);
+  color: var(--color-english-on);
+  font-weight: 800;
   line-height: 1.3;
   overflow-wrap: anywhere;
   user-select: none;
   touch-action: none;
-  transition: box-shadow 120ms;
+  transition: box-shadow 150ms;
 }
 
 .piece:not(:disabled) {
@@ -116,14 +127,14 @@
 }
 
 .piece:focus-visible {
-  outline: 3px solid var(--color-english);
+  outline: 3px solid var(--color-text);
   outline-offset: 3px;
 }
 
 .pieceDragging {
   position: relative;
   z-index: 10;
-  box-shadow: 0 6px 16px color-mix(in oklch, var(--color-text) 30%, transparent);
+  box-shadow: 0 20px 28px -10px rgb(46 30 120 / 55%);
 }
 
 .piece.pieceDragging {
@@ -149,7 +160,6 @@
 @media (min-width: 48rem) {
   .engine {
     gap: var(--space-4);
-    padding: var(--space-6);
   }
 
   .tray {
