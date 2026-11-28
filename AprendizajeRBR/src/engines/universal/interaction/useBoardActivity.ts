@@ -90,11 +90,14 @@ export function useBoardActivity<TActivity extends UniversalActivity>({
   /** Único punto que cambia el tablero y avisa al componente padre. */
   function apply(move: Move, id: string, fromKeyboard: boolean) {
     if (locked || move.kind === 'none') return
+    // Se evalúa antes de mover: si fallara, el tablero no cambia y no diverge de
+    // lo que el padre cree (un error boundary no captura errores de eventos).
+    const state = model.evaluate(activity, move.board)
     boardRef.current = move.board
     // Con ratón o toque el foco también sigue a la pieza, pero sin desplazar la página.
     pendingFocusRef.current = { id, preventScroll: !fromKeyboard }
     setBoard(move.board)
-    onChange(model.evaluate(activity, move.board))
+    onChange(state)
   }
 
   /** Clic, toque o Enter sobre una pieza. */

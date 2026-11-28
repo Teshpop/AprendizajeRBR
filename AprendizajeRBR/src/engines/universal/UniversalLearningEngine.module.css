@@ -15,6 +15,23 @@
   font-weight: 600;
 }
 
+/* Actividad que no se puede mostrar */
+.error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.errorList {
+  font-family: monospace;
+  font-size: 0.875rem;
+}
+
 /* Indicadores neutrales de estado */
 .status {
   margin-block: var(--space-2);
