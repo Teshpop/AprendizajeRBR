@@ -1,36 +1,120 @@
-import { lessons } from '@/lessons'
-import type { Subject } from '@/types'
+import { useEffect, useId, useRef } from 'react'
+import { Icon, Illustration, LessonCard, SubjectCard, subjectInfo, subjectOrder } from '@/components'
+import { useReveal } from '@/hooks'
+import { getLessonsBySubject, lessons } from '@/lessons'
+import type { Lesson, ProgressMap, Subject } from '@/types'
 import styles from './Home.module.css'
 
-// Vista mínima del setup: la pantalla definitiva se hace en feature/home-summary-progress.
-const subjects: Record<Subject, { label: string; className: string }> = {
-  matematicas: { label: 'Matemáticas', className: styles.math },
-  ingles: { label: 'Inglés', className: styles.english },
+const subjectClasses: Record<Subject, string> = {
+  matematicas: styles.math,
+  ingles: styles.english,
 }
 
+const countCompleted = (list: Lesson[], progress: ProgressMap) =>
+  list.filter((lesson) => progress[lesson.id]?.completed).length
+
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
+
 interface HomeProps {
+  progress: ProgressMap
+  /** Materia abierta; `null` muestra la lista de materias. */
+  subject: Subject | null
+  onSelectSubject: (subject: Subject | null) => void
   onSelectLesson: (lessonId: string) => void
 }
 
-function Home({ onSelectLesson }: HomeProps) {
+function Home({ progress, subject, onSelectSubject, onSelectLesson }: HomeProps) {
+  const homeRef = useRef<HTMLElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  // `undefined` hasta el primer efecto: distingue el montaje inicial de un cambio de vista.
+  const previousSubjectRef = useRef<Subject | null | undefined>(undefined)
+  const progressId = useId()
+
+  const completed = countCompleted(lessons, progress)
+  const subjects = subjectOrder.filter((item) => getLessonsBySubject(item).length > 0)
+
+  useReveal(homeRef, [subject])
+
+  // Al cambiar de vista, el botón pulsado desaparece: el foco pasa al nuevo título.
+  useEffect(() => {
+    const previous = previousSubjectRef.current
+    previousSubjectRef.current = subject
+    if (previous === subject || (previous === undefined && subject === null)) return
+    headingRef.current?.focus()
+  }, [subject])
+
   return (
-    <main className="page">
-      <h1 className={styles.title}>Conceptia</h1>
-      <p className={styles.intro}>Elige una lección.</p>
-      <ul className={styles.list}>
-        {lessons.map((lesson) => (
-          <li key={lesson.id}>
-            <button
-              type="button"
-              onClick={() => onSelectLesson(lesson.id)}
-              className={`${styles.card} ${subjects[lesson.subject].className}`}
-            >
-              <span className={styles.subject}>{subjects[lesson.subject].label}</span>
-              <span className={styles.lessonTitle}>{lesson.title}</span>
+    <main ref={homeRef} className={`page ${styles.home}`}>
+      <header className={styles.header}>
+        <div className={styles.brand}>
+          <span aria-hidden="true" className={styles.brandMark}>
+            <Icon name="book" size={26} />
+          </span>
+          <div>
+            <h1 className={styles.title}>Conceptia</h1>
+            <p className={styles.intro}>Aprende tocando, no leyendo.</p>
+          </div>
+        </div>
+        <div className={styles.overall}>
+          <label htmlFor={progressId} className={styles.overallLabel}>
+            {completed} de {plural(lessons.length, 'lección completada', 'lecciones completadas')}
+          </label>
+          <progress id={progressId} value={completed} max={lessons.length} className={styles.bar} />
+        </div>
+      </header>
+
+      {subject === null ? (
+        <section className={styles.section}>
+          <h2 ref={headingRef} tabIndex={-1} className={styles.sectionTitle}>
+            Elige una materia
+          </h2>
+          <ul className={styles.subjectList}>
+            {subjects.map((item) => {
+              const subjectLessons = getLessonsBySubject(item)
+              return (
+                <li key={item} data-reveal className={styles.item}>
+                  <SubjectCard
+                    subject={item}
+                    lessonCount={subjectLessons.length}
+                    completedCount={countCompleted(subjectLessons, progress)}
+                    onSelect={() => onSelectSubject(item)}
+                  />
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      ) : (
+        <section className={`${styles.section} ${styles.subjectView} ${subjectClasses[subject]}`}>
+          <div data-reveal className={styles.banner}>
+            <button type="button" onClick={() => onSelectSubject(null)} className={`button ${styles.back}`}>
+              <Icon name="arrowLeft" />
+              Materias
             </button>
-          </li>
-        ))}
-      </ul>
+            <Illustration name={subjectInfo[subject].illustration} className={styles.bannerArt} />
+            <div className={styles.bannerText}>
+              <h2 ref={headingRef} tabIndex={-1} className={styles.bannerTitle}>
+                {subjectInfo[subject].label}
+              </h2>
+              <p className={styles.bannerTagline}>{subjectInfo[subject].tagline}</p>
+              <p className={styles.chip}>
+                {plural(getLessonsBySubject(subject).length, 'lección disponible', 'lecciones disponibles')}
+              </p>
+            </div>
+          </div>
+          <ul aria-label={`Lecciones de ${subjectInfo[subject].label}`} className={styles.lessonList}>
+            {getLessonsBySubject(subject).map((lesson) => (
+              <li key={lesson.id} data-reveal className={styles.item}>
+                <LessonCard lesson={lesson} progress={progress[lesson.id]} onSelect={() => onSelectLesson(lesson.id)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <p className={styles.soon}>
+        Próximamente: más materias y lecciones
+      </p>
     </main>
   )
 }

@@ -34,6 +34,7 @@ Si una tarea te lleva a algo de esta lista, detente y avisa.
 |---|---|
 | Framework | React 19 + Vite 8 + TypeScript 6 (estricto) |
 | Drag & drop | `@dnd-kit/core` |
+| Animaciones | `gsap` + `@gsap/react` (`useGSAP`, limpia las animaciones al desmontar). Respetan `prefers-reduced-motion` |
 | Estilos | CSS Modules por componente o página y CSS global con variables en `src/index.css`; responsive con media queries. Sin frameworks ni librerías de estilos |
 | Enrutado | Estado en `App.tsx`. Sin `react-router` |
 | Persistencia | `localStorage` |
@@ -48,7 +49,8 @@ Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no
 ```
 /src
   /components    → LessonShell, Feedback, ProgressBar, LessonSummary (+ .module.css), lessonFlow.ts (+ .test.ts)
-                   LessonCard                                          (feature/home-summary-progress)
+                   LessonCard, SubjectCard, LessonRoadmap (+ .module.css)
+                   Icon.tsx e Illustration.tsx (SVG propios), subjectInfo.ts (nombre, icono e ilustración por materia)
                    index.ts (barrel)
   /engines       → EngineView.tsx (registro), index.ts (barrel)
     /fractions   → FractionBarsEngine.tsx (+ .module.css), FractionShape.tsx, TargetBar.tsx,
@@ -56,7 +58,7 @@ Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no
     /sentences   → SentenceBuilderEngine.tsx (+ .module.css), SentencePiece.tsx, DropArea.tsx,
                    sentenceCheck.ts, sentenceSlots.ts, sentenceDrag.ts (+ .test.ts de cada uno)
   /lessons       → fractions.json, first-conditional.json, index.ts (barrel + cargador con import.meta.glob), lessons.test.ts
-  /hooks         → useProgress.ts (+ .test.ts)                         (feature/home-summary-progress)
+  /hooks         → useProgress.ts (+ .test.ts), useReveal.ts (entrada escalonada con GSAP)
                    index.ts (barrel)
   /types         → lesson.ts, progress.ts, index.ts (barrel)
   /pages         → Home.tsx, Lesson.tsx, index.ts (barrel)
@@ -67,7 +69,7 @@ Estructura objetivo. La columna derecha indica qué rama crea lo que todavía no
 No hay página `Summary`: el Resumen es el paso 4 del `LessonShell`.
 Cada componente o página con estilos propios lleva su `Nombre.module.css` al lado.
 
-**Estado actual:** `LessonShell` y los dos engines están implementados e integrados. Las dos lecciones JSON son **semillas** de 1 reto, `Home` es una vista mínima y los callbacks de progreso de `pages/Lesson.tsx` son provisionales (no guardan nada). `useProgress` solo tiene su contrato en `types/`.
+**Estado actual:** `LessonShell`, los dos engines, la Home por materias y `useProgress` están implementados con el diseño claymorphism (tokens en `index.css`). `App.tsx` usa `useProgress` y recuerda la materia abierta al volver de una lección. Las dos lecciones JSON siguen siendo **semillas** de 1 reto.
 
 ## 6. Flujo de una lección (4 pasos)
 1. **Gancho:** problema cotidiano en 1–2 líneas + botón "Empezar".
@@ -192,6 +194,11 @@ Contrato en `src/types/progress.ts` (`UseProgressResult`):
 - La lectura de datos guardados va en una función pura (`parseProgress`) con pruebas.
 
 ## 10. Diseño y UX
+- **Estética claymorphism**: superficies muy redondeadas con sombra exterior suave y dos sombras interiores (`--shadow-clay`, `--shadow-clay-sm`, `--shadow-clay-pressed`; huecos con `--shadow-well`). Paleta intensa: fondo lila, naranja para la acción principal, azul eléctrico (matemáticas) y verde (inglés).
+- **Sin emojis**: iconos e ilustraciones son SVG propios (`Icon`, `Illustration`).
+- **Sin huecos en pantalla**: el bloque principal de cada paso crece (`flex: 1` / filas `1fr`) para llenar el alto disponible.
+- **Home**: primero las materias (`SubjectCard`); al elegir una se muestran sus lecciones (`LessonCard`).
+- **Progreso de la lección**: segmentos horizontales en móvil; lista vertical en la barra lateral en escritorio.
 - **Mobile-first**: una columna en móvil, dos paneles (enunciado | escena) en escritorio (desde `48rem`).
 - Zonas de suelta claramente visibles; resaltar al arrastrar encima.
 - Feedback inmediato, amable y **explicativo** (nunca solo "incorrecto"; di por qué).
@@ -222,7 +229,7 @@ Contrato en `src/types/progress.ts` (`UseProgressResult`):
   - **Responsive** mobile-first: los estilos base son los de móvil y se amplían con `@media (min-width: 48rem)`. Las variables CSS no funcionan dentro de la condición de una media query.
   - Controles con `min-height: var(--touch-target)` (44 px). No quites el foco visible.
 - **Pruebas** junto al archivo (`*.test.ts`), solo lógica pura. La lógica de validación va en archivos `.ts` separados del componente.
-- **Dependencias entre carpetas** en un solo sentido, sin ciclos: `types` ← `lessons` y `engines` ← `components` ← `pages` ← `App`.
+- **Dependencias entre carpetas** en un solo sentido, sin ciclos: `types` ← `lessons`, `engines` y `hooks` ← `components` ← `pages` ← `App`.
 - Cambios en archivos compartidos (`package.json` y lockfile, `App.tsx`, `types/`, `engines/EngineView.tsx`, `lessons/index.ts`, `index.css`): Pull Request pequeño y avisando a la otra persona.
 - Commits con **Conventional Commits** (`feat:`, `fix:`, `content:`, `docs:`, `style:`, `refactor:`, `test:`, `chore:`, `build:`, `ci:`). Detalle en el [README](../README.md#convenciones-de-commits).
 

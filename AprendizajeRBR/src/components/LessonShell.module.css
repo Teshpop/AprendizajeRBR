@@ -1,157 +1,357 @@
+/*
+ * Móvil: barra superior (salir + progreso) y una columna que llena la pantalla:
+ * el bloque principal de cada paso crece para no dejar huecos.
+ * Escritorio: barra lateral con el progreso vertical y el paso en dos columnas.
+ */
 .shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
   min-height: 100vh;
   min-height: 100dvh;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: var(--space-4);
 }
 
 /* Variantes por materia */
 .math {
   --subject-color: var(--color-math);
-  --subject-background: var(--color-math-soft);
+  --subject-soft: var(--color-math-soft);
+  --subject-on: var(--color-math-on);
 }
 
 .english {
   --subject-color: var(--color-english);
-  --subject-background: var(--color-english-soft);
+  --subject-soft: var(--color-english-soft);
+  --subject-on: var(--color-english-on);
 }
 
-/* `:where` deja que un engine defina su propio foco. */
-.shell :where(:focus-visible) {
-  outline: 3px solid var(--subject-color);
-  outline-offset: 2px;
-}
-
-.topBar {
-  display: flex;
+.sidebar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--color-selected);
-  background: var(--color-surface);
 }
 
 .brand {
-  color: var(--subject-color);
-  font-size: 1.25rem;
-  font-weight: 800;
+  display: none;
 }
 
-.body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  max-width: 72rem;
-  margin-inline: auto;
-  padding: var(--space-4);
+.exit {
+  width: var(--touch-target);
+  padding: 0;
+}
+
+.exitText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .activity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
   min-width: 0;
   overflow-wrap: break-word;
 }
 
-.subject {
-  color: var(--subject-color);
-  font-size: 0.875rem;
-  font-weight: 700;
+.backdrop {
+  display: none;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.eyebrow {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.tag {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.375rem;
+  margin-block: 0.25rem;
+  padding: 0.25rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--subject-color);
+  box-shadow: var(--shadow-clay-sm);
+  color: var(--subject-on);
+  font-size: 0.8125rem;
+  font-weight: 800;
 }
 
 .title {
-  font-size: 1.5rem;
-  line-height: 1.25;
-}
-
-.card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  margin-top: var(--space-4);
-  padding: var(--space-4);
-  border: 1px solid var(--color-selected);
-  border-top: 4px solid var(--subject-color);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .stepTitle {
-  font-size: 1.25rem;
-  line-height: 1.3;
+  font-size: 1.375rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.challengeHeading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .hook {
-  padding: var(--space-6) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--subject-background);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
+  line-height: 1.45;
+}
+
+.roadmap {
+  margin-top: var(--space-2);
 }
 
 .prompt {
-  font-size: 1.125rem;
+  color: var(--color-muted);
   font-weight: 600;
 }
 
-.note {
-  font-size: 0.875rem;
+/* Ilustración del Gancho: crece para ocupar el alto libre. */
+.art {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 12rem;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--subject-soft);
+  box-shadow: var(--shadow-clay);
 }
 
+.artImage {
+  width: min(100%, 16rem);
+  height: auto;
+  filter: drop-shadow(0 12px 14px rgb(46 30 120 / 25%));
+}
+
+/* Escena del engine: tarjeta de arcilla que crece en móvil. */
 .stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-clay);
+}
+
+.messages {
+  display: grid;
+  gap: var(--space-4);
 }
 
 .hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
   padding: var(--space-4);
-  border: 2px dashed var(--subject-color);
   border-radius: var(--radius-md);
-  background: var(--subject-background);
+  background: var(--color-hint-soft);
+  box-shadow: var(--shadow-clay-sm);
+  line-height: 1.4;
 }
 
-/* Móvil: botones apilables, con la acción principal a todo el ancho. */
+.hintIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-hint);
+  box-shadow: var(--shadow-clay-sm);
+}
+
+/* Si la principal no cabe junto a los secundarios, pasa a su propia fila a todo el ancho. */
 .controls {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-.controls > * {
-  flex: 1 1 8rem;
+.primary {
+  flex: 1 0 auto;
 }
 
-.primary {
-  flex-basis: 100%;
-  min-height: 3rem;
-  border-color: var(--subject-color);
-  background: var(--subject-color);
-  color: var(--color-surface);
-  font-weight: 700;
+.iconButton {
+  width: 3.25rem;
+  padding: 0;
+}
+
+/* Distribuciones por paso: solo cambian en escritorio. */
+.hookLayout,
+.splitLayout,
+.summaryLayout {
+  min-height: 0;
 }
 
 @media (min-width: 48rem) {
-  .topBar {
-    padding-inline: var(--space-8);
+  .shell {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--space-6);
+    padding: var(--space-6);
   }
 
-  .body {
-    grid-template-columns: 14rem minmax(0, 1fr);
-    align-items: start;
+  /* Barra lateral fija con marca, progreso vertical y salida abajo. */
+  .sidebar {
+    position: sticky;
+    top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: var(--space-8);
-    padding: var(--space-8);
+    height: calc(100dvh - 2 * var(--space-6));
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-clay);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 1.25rem;
+    font-weight: 900;
+  }
+
+  .brandMark {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.75rem;
+    background: var(--color-accent);
+    box-shadow: var(--shadow-clay-sm);
+  }
+
+  .sidebar nav {
+    flex: 1;
+  }
+
+  .exit {
+    order: 3;
+    width: auto;
+    padding-inline: var(--space-4);
+  }
+
+  .exitText {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .activity {
+    display: grid;
+    gap: var(--space-6);
   }
 
   .title {
-    font-size: 1.875rem;
+    font-size: 2.75rem;
   }
 
-  .card {
-    padding: var(--space-8);
+  .stepTitle {
+    font-size: 1.75rem;
   }
 
+  /* Columna izquierda dentro de una tarjeta (el `backdrop`), escena a la derecha. */
+  .backdrop {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-clay);
+  }
+
+  .intro,
+  .messages,
   .controls {
-    justify-content: flex-end;
+    grid-column: 1;
+    margin-inline: var(--space-6);
   }
 
-  .controls > * {
-    flex: 0 0 auto;
-    min-width: 9rem;
+  .intro {
+    grid-row: 1;
+    margin-top: var(--space-6);
+  }
+
+  .messages {
+    grid-row: 2;
+  }
+
+  /* Siempre en la última fila (la elástica), pegados al pie de la tarjeta. */
+  .controls {
+    grid-row: -2 / -1;
+    align-self: end;
+    margin-bottom: var(--space-6);
+  }
+
+  .hookLayout,
+  .splitLayout {
+    grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr);
+    column-gap: var(--space-6);
+    row-gap: var(--space-4);
+  }
+
+  .hookLayout {
+    grid-template-rows: auto 1fr;
+  }
+
+  .splitLayout {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .art,
+  .stage {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  .stage {
+    padding: var(--space-6);
+  }
+
+  .artImage {
+    width: min(80%, 22rem);
+  }
+
+  .summaryLayout {
+    grid-template-rows: auto 1fr;
+    gap: var(--space-4);
   }
 }

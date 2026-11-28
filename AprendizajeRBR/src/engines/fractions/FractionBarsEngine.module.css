@@ -1,12 +1,11 @@
 /* Engine fraction-bars. Mobile-first: la base es móvil y se amplía desde 48rem. */
 
+/* Crece dentro de la escena del shell; la bandeja ocupa el alto sobrante. */
 .engine {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
 }
 
 .scene {
@@ -17,8 +16,16 @@
 }
 
 .caption {
-  font-size: 0.875rem;
-  font-weight: 600;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Separa cada etiqueta del bloque anterior. */
+.caption:not(:first-child) {
+  margin-top: var(--space-2);
 }
 
 /* SVG: ocupa todo el ancho y no deja hueco de línea debajo. */
@@ -27,20 +34,22 @@
   overflow: visible;
 }
 
+/* Borde claro: simula el brillo del canto de una pieza de arcilla. */
 .shapeRect {
-  stroke: var(--color-text);
+  stroke: rgb(255 255 255 / 70%);
 }
 
 .shapeDivider {
   stroke: var(--color-text);
+  stroke-width: 2;
   stroke-dasharray: 3 3;
-  stroke-opacity: 0.6;
+  stroke-opacity: 0.45;
 }
 
 .shapeLabel {
   fill: var(--color-text);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 900;
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
@@ -79,38 +88,45 @@
 /* Barra meta */
 .targetWhole {
   fill: var(--color-selected);
-  stroke: var(--color-border);
-  stroke-width: 2;
+  stroke: rgb(255 255 255 / 80%);
+  stroke-width: 3;
 }
 
 .targetSegment {
-  fill: color-mix(in oklch, var(--color-math) 30%, transparent);
-  stroke: var(--color-math);
-  stroke-width: 2;
+  fill: var(--color-math);
+  stroke: rgb(255 255 255 / 60%);
+  stroke-width: 3;
+  filter: drop-shadow(0 6px 6px rgb(46 30 120 / 30%));
+}
+
+/* Blanco sobre el azul de la meta para mantener el contraste. */
+.targetLabel {
+  fill: var(--color-math-on);
 }
 
 .targetTick {
   stroke: var(--color-text);
-  stroke-opacity: 0.4;
-  stroke-width: 1.5;
+  stroke-opacity: 0.25;
+  stroke-width: 2;
 }
 
-/* Zona de suelta: sin padding horizontal para que las piezas empiecen en x = 0,
-   alineadas con la barra meta. */
+/* Zona de suelta: hueco hundido. Sin padding horizontal para que las piezas empiecen
+   en x = 0, alineadas con la barra meta. */
 .zone {
   position: relative;
   padding-block: var(--space-2);
   border-radius: var(--radius-md);
-  background: var(--color-background);
-  outline: 2px dashed transparent;
-  outline-offset: 2px;
+  background: var(--color-math-soft);
+  box-shadow: var(--shadow-well);
+  outline: 3px dashed color-mix(in oklch, var(--color-math) 55%, transparent);
+  outline-offset: 3px;
   transition:
-    background-color 120ms,
-    outline-color 120ms;
+    background-color 150ms,
+    outline-color 150ms;
 }
 
 .zoneOver {
-  background: var(--color-math-soft);
+  background: color-mix(in oklch, var(--color-math) 25%, var(--color-math-soft));
   outline-color: var(--color-math);
 }
 
@@ -123,13 +139,14 @@
 
 .guideWhole {
   fill: none;
-  stroke: var(--color-border);
+  stroke: var(--color-text);
+  stroke-opacity: 0.2;
   stroke-width: 2;
   stroke-dasharray: 6 4;
 }
 
 .guideTarget {
-  stroke: var(--color-math);
+  stroke: var(--color-text);
   stroke-width: 3;
   stroke-dasharray: 6 4;
 }
@@ -146,75 +163,100 @@
   display: flex;
   align-items: center;
   padding-inline: var(--space-4);
+  color: var(--color-muted);
   font-size: 0.875rem;
+  font-weight: 800;
   pointer-events: none;
 }
 
 .status {
   margin-top: var(--space-2);
+  font-weight: 800;
+}
+
+.status strong {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0.125rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-clay-sm);
+  font-weight: 900;
 }
 
 .statusMatch {
-  color: var(--color-math);
-  font-weight: 700;
+  margin-left: var(--space-2);
+  color: var(--color-text);
+  font-weight: 900;
 }
 
 /* Bandeja */
 .tray {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: var(--space-2);
   min-height: calc(var(--touch-target) + 2 * var(--space-2));
   padding: var(--space-2);
-  border: 2px dashed var(--color-border);
   border-radius: var(--radius-md);
-  transition:
-    background-color 120ms,
-    border-color 120ms;
+  background: var(--color-background);
+  box-shadow: var(--shadow-well);
+  transition: background-color 150ms;
 }
 
 .trayOver {
   background: var(--color-selected);
-  border-color: var(--color-text);
 }
 
 .trayEmpty {
   align-self: center;
+  color: var(--color-muted);
   font-size: 0.875rem;
+  font-weight: 700;
 }
 
-/* Piezas: botones táctiles (≥ 44 px de alto) que no desplazan la página al arrastrar. */
+/* Piezas: botones de arcilla (≥ 44 px de alto) que no desplazan la página al arrastrar. */
 .piece {
   flex: none;
   min-height: var(--touch-target);
-  border-radius: var(--radius-md);
+  border-radius: 10px;
+  box-shadow: var(--shadow-clay-sm);
   touch-action: none;
   transition:
-    scale 120ms,
-    box-shadow 120ms;
+    scale 150ms,
+    box-shadow 150ms;
+}
+
+.piece:not(:disabled) {
+  cursor: grab;
 }
 
 .piece:focus-visible {
-  outline: 3px solid var(--color-math);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
 }
 
 .pieceDragging {
   position: relative;
   z-index: 10;
-  scale: 1.05;
-  box-shadow: 0 6px 16px color-mix(in oklch, var(--color-text) 30%, transparent);
+  scale: 1.08;
+  box-shadow: 0 20px 28px -10px rgb(46 30 120 / 55%);
+}
+
+.piece.pieceDragging {
   cursor: grabbing;
 }
 
+/* Bloqueada: pierde el relieve, además del cursor. */
 .piece:disabled {
+  box-shadow: none;
   cursor: default;
 }
 
 @media (min-width: 48rem) {
   .engine {
     gap: var(--space-4);
-    padding: var(--space-6);
   }
 
   .tray {

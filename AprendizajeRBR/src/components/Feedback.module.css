@@ -1,36 +1,37 @@
 .box {
   display: flex;
+  align-items: flex-start;
   gap: var(--space-4);
   padding: var(--space-4);
-  border: 2px solid var(--feedback-color);
   border-radius: var(--radius-md);
   background: var(--feedback-background);
+  box-shadow: var(--shadow-clay-sm);
+  line-height: 1.4;
 }
 
-/* Variantes: además del color cambian el icono, el título y el borde. */
+/* Variantes: además del color cambian el icono y el título. */
 .correct {
-  --feedback-color: #15803d;
-  --feedback-background: #f0fdf4;
+  --feedback-color: var(--color-success);
+  --feedback-background: var(--color-success-soft);
 }
 
 .wrong {
-  --feedback-color: #b45309;
-  --feedback-background: #fffbeb;
-  border-style: dashed;
+  --feedback-color: var(--color-error);
+  --feedback-background: var(--color-error-soft);
 }
 
 .icon {
-  flex: none;
   display: grid;
+  flex: none;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   background: var(--feedback-color);
-  color: var(--color-surface);
-  font-weight: 700;
+  box-shadow: var(--shadow-clay-sm);
+  color: var(--color-text);
 }
 
 .title {
-  font-weight: 700;
+  font-weight: 900;
 }

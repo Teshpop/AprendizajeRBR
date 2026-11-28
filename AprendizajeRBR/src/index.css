@@ -1,31 +1,51 @@
 /*
  * Estilos globales: variables, base y clases compartidas.
  * Lo específico de un componente o página va en su archivo *.module.css.
+ *
+ * Estética "claymorphism": superficies redondeadas y abultadas. Cada superficie lleva
+ * una sombra exterior suave y dos sombras interiores (luz arriba a la izquierda,
+ * sombra abajo a la derecha). Las sombras usan blanco y negro translúcidos, así
+ * funcionan sobre cualquier color de fondo.
  */
 :root {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
-    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: 'Nunito', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
 
-  --color-background: oklch(98.4% 0.003 247.858);
-  --color-surface: #fff;
-  --color-text: oklch(20.8% 0.042 265.755);
-  --color-border: oklch(70.4% 0.04 256.788);
-  --color-selected: oklch(92.9% 0.013 255.508);
+  /* Paleta base */
+  --color-background: #ece6ff;
+  --color-surface: #fbf9ff;
+  --color-text: #1e1b3a;
+  --color-muted: #57527c;
+  --color-border: #1e1b3a;
+  --color-selected: #e2dbff;
 
-  /* Colores por materia: azul para matemáticas y verde para inglés. */
-  --color-math: #1d4ed8;
-  --color-math-soft: #eff6ff;
-  --color-english: #15803d;
-  --color-english-soft: #f0fdf4;
+  /* Acción principal: naranja intenso con texto oscuro (contraste ≥ 7:1). */
+  --color-accent: #ff8a1f;
+
+  /* Colores por materia. `-on` es el color del texto sobre el color intenso. */
+  --color-math: #4f5bff;
+  --color-math-soft: #dcdfff;
+  --color-math-on: #fff;
+  --color-english: #12c48b;
+  --color-english-soft: #c6f6e3;
+  --color-english-on: #0b2a20;
+
+  /* Estados de feedback */
+  --color-success: #22c55e;
+  --color-success-soft: #cff9de;
+  --color-error: #ff4d6d;
+  --color-error-soft: #ffe0e7;
+  --color-hint: #ffc531;
+  --color-hint-soft: #fff1c2;
 
   /* Piezas de fracción: un color fijo por denominador, para que piezas del mismo
      tamaño siempre coincidan. */
-  --frac-2: #93c5fd;
-  --frac-3: #fca5a5;
-  --frac-4: #86efac;
-  --frac-6: #fcd34d;
-  --frac-8: #c4b5fd;
-  --frac-12: #f9a8d4;
+  --frac-2: #6ea8ff;
+  --frac-3: #ff8a8a;
+  --frac-4: #4ade80;
+  --frac-6: #ffc531;
+  --frac-8: #b794ff;
+  --frac-12: #ff8fd0;
   --frac-fallback: #cbd5e1;
 
   --space-2: 0.5rem;
@@ -33,10 +53,24 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
 
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
 
-  --content-width: 48rem;
+  /* Sombras de arcilla */
+  --shadow-clay:
+    0 18px 30px -14px rgb(46 30 120 / 45%), inset -6px -8px 16px rgb(30 20 80 / 16%),
+    inset 6px 8px 14px rgb(255 255 255 / 75%);
+  --shadow-clay-sm:
+    0 8px 16px -8px rgb(46 30 120 / 50%), inset -3px -4px 8px rgb(30 20 80 / 18%),
+    inset 3px 4px 8px rgb(255 255 255 / 70%);
+  --shadow-clay-pressed:
+    0 2px 6px -2px rgb(46 30 120 / 40%), inset -2px -3px 6px rgb(30 20 80 / 12%),
+    inset 4px 5px 10px rgb(30 20 80 / 22%);
+  /* Hueco hundido: barras de progreso, zonas de suelta y ranuras. */
+  --shadow-well: inset 4px 6px 12px rgb(46 30 120 / 18%), inset -4px -6px 12px rgb(255 255 255 / 85%);
+
+  --content-width: 72rem;
   /* Tamaño mínimo de un objetivo táctil (44 px). */
   --touch-target: 2.75rem;
 }
@@ -57,7 +91,13 @@ html {
 }
 
 body {
-  background: var(--color-background);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 10% 0%, rgb(255 138 31 / 18%), transparent 40%),
+    radial-gradient(circle at 100% 30%, rgb(79 91 255 / 18%), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgb(18 196 139 / 16%), transparent 40%), var(--color-background);
+  background-attachment: fixed;
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -81,6 +121,15 @@ button:not(:disabled) {
   cursor: pointer;
 }
 
+svg {
+  flex: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
 /* Clases compartidas */
 .page {
   max-width: var(--content-width);
@@ -88,24 +137,72 @@ button:not(:disabled) {
   padding: var(--space-4);
 }
 
+/* Botón de arcilla. `.buttonPrimary` lo vuelve naranja. */
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
   min-height: var(--touch-target);
-  padding-inline: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  padding-inline: var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-clay-sm);
+  font-weight: 800;
+  white-space: nowrap;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.buttonPrimary {
+  min-height: 3.5rem;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-clay);
+  font-size: 1.0625rem;
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Al pulsar, la arcilla se hunde. */
+.button:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: var(--shadow-clay-pressed);
 }
 
 .button[aria-pressed='true'] {
-  background: var(--color-selected);
+  box-shadow: var(--shadow-clay-pressed);
 }
 
 .button:disabled {
   opacity: 0.5;
+  box-shadow: var(--shadow-well);
 }
 
-/* Pantallas anchas */
+/* Solo para lectores de pantalla. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (min-width: 48rem) {
   .page {
-    padding: var(--space-8);
+    padding: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

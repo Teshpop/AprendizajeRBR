@@ -1,5 +1,11 @@
 // Barrel: re-exporta los módulos públicos de esta carpeta.
 export { default as Feedback } from './Feedback'
+export { default as Icon } from './Icon'
+export { default as Illustration } from './Illustration'
+export { default as LessonCard } from './LessonCard'
+export { default as LessonRoadmap } from './LessonRoadmap'
 export { default as LessonShell } from './LessonShell'
 export { default as LessonSummary } from './LessonSummary'
 export { default as ProgressBar } from './ProgressBar'
+export { default as SubjectCard } from './SubjectCard'
+export { subjectInfo, subjectOrder } from './subjectInfo'
