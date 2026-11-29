@@ -153,7 +153,7 @@ describe('lecciones del repositorio', () => {
     expect(lessons).toHaveLength(Object.keys(files).length)
   })
 
-  it('las dos lecciones originales siguen disponibles', () => {
-    expect(lessons.map(({ id }) => id)).toEqual(expect.arrayContaining(['fractions', 'first-conditional']))
+  it('todas usan el motor universal', () => {
+    expect(lessons.filter(({ engine }) => engine !== 'universal').map(({ id }) => id)).toEqual([])
   })
 })

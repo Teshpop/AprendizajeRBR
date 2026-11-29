@@ -21,8 +21,8 @@ import {
   type Slots,
   type Zone,
 } from '@/engines/sentences/sentenceSlots'
-import fractionsLesson from '@/lessons/fractions.json'
-import sentencesLesson from '@/lessons/first-conditional.json'
+import fractionsLesson from '@/engines/fixtures/legacy-fractions.json'
+import sentencesLesson from '@/engines/fixtures/legacy-first-conditional.json'
 import type {
   EngineState,
   FractionBarsData,

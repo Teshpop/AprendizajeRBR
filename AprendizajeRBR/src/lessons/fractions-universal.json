@@ -1,7 +1,7 @@
 {
   "id": "fractions-universal",
   "subject": "matematicas",
-  "title": "Fracciones equivalentes (universal)",
+  "title": "Fracciones equivalentes",
   "engine": "universal",
   "hook": "Tienes media pizza cortada en cuartos y octavos. ¿Cuántos trozos hacen lo mismo?",
   "explore": {

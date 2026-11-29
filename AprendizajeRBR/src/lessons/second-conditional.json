@@ -1,0 +1,93 @@
+{
+  "id": "second-conditional",
+  "subject": "ingles",
+  "title": "Second conditional",
+  "engine": "universal",
+  "hook": "Si ganaras la lotería, ¿qué harías? En inglés, las situaciones imaginarias tienen su propia fórmula.",
+  "explore": {
+    "instructions": "Arma una situación imaginaria y compara cómo suena con 'would' y con 'will'.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "lang": "en",
+      "elements": [
+        { "id": "will-learn", "kind": "text", "text": "I will learn to cook" },
+        { "id": "if-had-time", "kind": "text", "text": "If I had more time," },
+        { "id": "would-learn", "kind": "text", "text": "I would learn to cook" }
+      ],
+      "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+      "validation": { "rule": "ordered-match", "answer": ["if-had-time", "would-learn"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Arma: si tuviera un perro → lo sacaría a pasear todos los días.",
+      "hint": "Situación imaginaria: if + pasado, después would + verbo.",
+      "feedback_correct": "¡Exacto! If + pasado (had), would + verbo (walk).",
+      "feedback_wrong": "Es una situación imaginaria: después de la condición en pasado va 'would', no 'will'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "would-walk", "kind": "text", "text": "I would walk it every day" },
+          { "id": "will-walk", "kind": "text", "text": "I will walk it every day" },
+          { "id": "if-had-dog", "kind": "text", "text": "If I had a dog," }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+        "validation": { "rule": "ordered-match", "answer": ["if-had-dog", "would-walk"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Arma: si ella viviera cerca de la playa → surfearía.",
+      "hint": "El verbo de la condición va en pasado: live → lived.",
+      "feedback_correct": "¡Muy bien! If she lived near the beach, she would surf: pasado en la condición y would en el resultado.",
+      "feedback_wrong": "Revisa los dos verbos: la condición usa pasado (lived) y el resultado usa would + verbo (would surf).",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "near-beach", "kind": "text", "text": "near the beach," },
+          { "id": "lives", "kind": "text", "text": "lives" },
+          { "id": "would-surf", "kind": "text", "text": "she would surf" },
+          { "id": "if-she", "kind": "text", "text": "If she" },
+          { "id": "will-surf", "kind": "text", "text": "she will surf" },
+          { "id": "lived", "kind": "text", "text": "lived" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+        "validation": { "rule": "ordered-match", "answer": ["if-she", "lived", "near-beach", "would-surf"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Ahora el resultado va primero: compraría una bici si tuviera suficiente dinero.",
+      "hint": "Cuando el resultado va primero, empieza con 'would' y no lleva coma.",
+      "feedback_correct": "¡Excelente! I would buy a bike if I had enough money. El orden cambia, la fórmula no.",
+      "feedback_wrong": "Empieza por el resultado con 'would' y después pon la condición en pasado: 'if I had'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "if-have", "kind": "text", "text": "if I have" },
+          { "id": "money", "kind": "text", "text": "enough money" },
+          { "id": "will-buy", "kind": "text", "text": "I will buy a bike" },
+          { "id": "if-had", "kind": "text", "text": "if I had" },
+          { "id": "would-buy", "kind": "text", "text": "I would buy a bike" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+        "validation": { "rule": "ordered-match", "answer": ["would-buy", "if-had", "money"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Para imaginar situaciones: If + pasado simple, would + verbo.",
+    "tomorrow": [
+      "Sueña en voz alta: 'If I had a free day, I would…'.",
+      "Da consejos: 'If I were you, I would study tonight'."
+    ]
+  }
+}
