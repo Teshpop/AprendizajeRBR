@@ -1,41 +1,40 @@
-import { EngineView } from '@/engines'
+import { Icon, LessonShell } from '@/components'
 import { getLessonById } from '@/lessons'
+import type { UseProgressResult } from '@/types'
 import styles from './Lesson.module.css'
 
-// Vista mínima del setup: muestra el engine en modo exploración.
-// feature/lesson-shell la sustituye por LessonShell y feature/home-summary-progress
-// conecta el progreso.
 interface LessonProps {
   lessonId: string
+  onChallengePassed: UseProgressResult['recordChallenge']
+  onComplete: UseProgressResult['completeLesson']
   onExit: () => void
 }
 
-function Lesson({ lessonId, onExit }: LessonProps) {
+function Lesson({ lessonId, onChallengePassed, onComplete, onExit }: LessonProps) {
   const lesson = getLessonById(lessonId)
 
+  if (!lesson) {
+    return (
+      <main className={`page ${styles.notFound}`}>
+        <span className={styles.icon}>
+          <Icon name="question" size={48} />
+        </span>
+        <h1 className={styles.title}>No encontramos esa lección</h1>
+        <button type="button" onClick={onExit} className="button buttonPrimary">
+          Volver al inicio
+        </button>
+      </main>
+    )
+  }
+
   return (
-    <main className="page">
-      <button type="button" onClick={onExit} className={`button ${styles.back}`}>
-        ← Inicio
-      </button>
-      {lesson ? (
-        <>
-          <h1 className={styles.title}>{lesson.title}</h1>
-          <p className={styles.hook}>{lesson.hook}</p>
-          <p className={styles.instructions}>{lesson.explore.instructions}</p>
-          <EngineView
-            key={lesson.id}
-            lesson={lesson}
-            mode="explore"
-            challengeIndex={0}
-            locked={false}
-            onChange={() => {}}
-          />
-        </>
-      ) : (
-        <p className={styles.notFound}>No encontramos esa lección.</p>
-      )}
-    </main>
+    <LessonShell
+      key={lesson.id}
+      lesson={lesson}
+      onChallengePassed={(passed) => onChallengePassed(lesson.id, passed)}
+      onComplete={() => onComplete(lesson.id)}
+      onExit={onExit}
+    />
   )
 }
 

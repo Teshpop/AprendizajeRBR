@@ -1,0 +1,106 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-clay);
+}
+
+/* Variantes por materia */
+.math {
+  --subject-color: var(--color-math);
+  --subject-soft: var(--color-math-soft);
+  --subject-on: var(--color-math-on);
+}
+
+.english {
+  --subject-color: var(--color-english);
+  --subject-soft: var(--color-english-soft);
+  --subject-on: var(--color-english-on);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.125rem;
+  background: var(--subject-color);
+  box-shadow: var(--shadow-clay-sm);
+  color: var(--subject-on);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--badge-color);
+  box-shadow: var(--shadow-clay-sm);
+  font-size: 0.8125rem;
+  font-weight: 900;
+}
+
+/* Variantes por estado: cambia el color del badge. */
+.completed {
+  --badge-color: var(--color-success);
+}
+
+.started {
+  --badge-color: var(--color-hint);
+}
+
+.new {
+  --badge-color: var(--color-selected);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.hook {
+  color: var(--color-muted);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.meter {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: auto;
+}
+
+.meterLabel {
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.meterTrack {
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-selected);
+  box-shadow: var(--shadow-well);
+}
+
+.meterFill {
+  display: block;
+  border-radius: inherit;
+  background: var(--subject-color);
+}
+
+.action {
+  align-self: stretch;
+}

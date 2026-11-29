@@ -1,0 +1,169 @@
+/* Engine sentence-builder. Mobile-first: la base es móvil y se amplía desde 48rem. */
+
+/* Crece dentro de la escena del shell; la bandeja ocupa el alto sobrante. */
+.engine {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.caption {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Separa cada etiqueta del bloque anterior. */
+.caption:not(:first-child) {
+  margin-top: var(--space-2);
+}
+
+/* Ranuras en orden de lectura; pasan a la línea siguiente cuando no caben. */
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.slotItem {
+  display: flex;
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+/* Vacía: hueco hundido con borde discontinuo y número. Ocupada: sin borde. */
+.slot {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: calc(var(--touch-target) + 2 * var(--space-2) + 4px);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-english-soft);
+  box-shadow: var(--shadow-well);
+  outline: 3px dashed color-mix(in oklch, var(--color-english) 70%, transparent);
+  outline-offset: 3px;
+  transition:
+    background-color 150ms,
+    outline-color 150ms;
+}
+
+.slotFilled {
+  outline-color: transparent;
+}
+
+.slotOver {
+  background: color-mix(in oklch, var(--color-english) 30%, var(--color-english-soft));
+  outline-color: var(--color-english);
+}
+
+.slotNumber {
+  color: var(--color-muted);
+  font-weight: 900;
+}
+
+.status {
+  margin-block: var(--space-2);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* Bandeja */
+.tray {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--space-2);
+  min-height: calc(var(--touch-target) + 2 * var(--space-2));
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  box-shadow: var(--shadow-well);
+  transition: background-color 150ms;
+}
+
+.trayOver {
+  background: var(--color-selected);
+}
+
+.trayEmpty {
+  align-self: center;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Piezas: píldoras de arcilla (≥ 44 px) que no desplazan la página al arrastrar. */
+.piece {
+  min-width: var(--touch-target);
+  max-width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-english);
+  box-shadow: var(--shadow-clay-sm);
+  color: var(--color-english-on);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  user-select: none;
+  touch-action: none;
+  transition: box-shadow 150ms;
+}
+
+.piece:not(:disabled) {
+  cursor: grab;
+}
+
+.piece:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.pieceDragging {
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 20px 28px -10px rgb(46 30 120 / 55%);
+}
+
+.piece.pieceDragging {
+  cursor: grabbing;
+}
+
+/* Bloqueada: pierde el relieve, además del cursor. */
+.piece:disabled {
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Solo para lectores de pantalla. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .engine {
+    gap: var(--space-4);
+  }
+
+  .tray {
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+}

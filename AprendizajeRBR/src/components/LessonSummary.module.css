@@ -1,0 +1,186 @@
+/* Móvil: tarjetas apiladas; la del resultado crece para llenar la pantalla. */
+.summary {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.card {
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-clay);
+}
+
+.result {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 9rem;
+  padding: var(--space-4);
+  background: var(--subject-soft);
+  box-shadow: inset 0 -6px 12px rgb(30 20 80 / 8%);
+}
+
+.medal {
+  width: min(60%, 10rem);
+  height: auto;
+  filter: drop-shadow(0 12px 14px rgb(46 30 120 / 28%));
+}
+
+.body {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.375rem;
+  padding: 0.25rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+  box-shadow: var(--shadow-clay-sm);
+  font-size: 0.8125rem;
+  font-weight: 900;
+}
+
+.title {
+  font-size: 1.625rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.stat {
+  padding: var(--space-2) 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  box-shadow: var(--shadow-well);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+
+.value {
+  color: var(--color-text);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rule {
+  padding-top: var(--space-6);
+}
+
+.ruleText {
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.tomorrow {
+  padding-top: var(--space-6);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.list li {
+  display: flex;
+  gap: var(--space-2);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.bullet {
+  margin-top: 0.0625rem;
+  color: var(--subject-color);
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.action {
+  flex: 1;
+  min-height: 3.5rem;
+}
+
+/* Escritorio: resultado y botones a la izquierda; regla y aplicación a la derecha. */
+@media (min-width: 48rem) {
+  .summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr auto;
+    grid-template-areas:
+      'result rule'
+      'result tomorrow'
+      'controls tomorrow';
+    gap: var(--space-6);
+  }
+
+  .result {
+    grid-area: result;
+  }
+
+  .rule,
+  .tomorrow {
+    align-content: center;
+    padding: var(--space-8);
+  }
+
+  .rule {
+    grid-area: rule;
+  }
+
+  .tomorrow {
+    grid-area: tomorrow;
+  }
+
+  .list {
+    font-size: 1.125rem;
+  }
+
+  .controls {
+    grid-area: controls;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .ruleText {
+    font-size: 1.375rem;
+  }
+}
