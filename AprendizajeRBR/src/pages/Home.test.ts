@@ -14,7 +14,7 @@ const render = (subject: Subject | null, progress: ProgressMap = {}) =>
   )
 
 const count = (html: string, pattern: RegExp) => html.match(pattern)?.length ?? 0
-const titleOf = (title: string) => `>${title}</h3>`
+const titleOf = (title: string) => `>${title}</span>`
 
 describe('Home: materias', () => {
   const html = render(null)
@@ -49,7 +49,9 @@ describe('Home: lecciones de una materia', () => {
   it.each(subjectOrder)('%s: un botón por lección y otro para volver', (subject) => {
     const html = render(subject)
     const list = getLessonsBySubject(subject)
-    expect(count(html, /<button/g)).toBe(list.length + 1)
+    // Cada tarjeta: el botón que la despliega y el de empezar (oculto mientras está cerrada).
+    expect(count(html, /<button/g)).toBe(list.length * 2 + 1)
+    expect(count(html, /aria-expanded="false"/g)).toBe(list.length)
     expect(count(html, /<article/g)).toBe(list.length)
     expect(html).toContain(`aria-label="Lecciones de ${subjectInfo[subject].label}"`)
     expect(html).toContain('Materias')

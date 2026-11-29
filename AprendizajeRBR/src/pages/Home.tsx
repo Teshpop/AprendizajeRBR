@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Icon, Illustration, LessonCard, SubjectCard, subjectInfo, subjectOrder } from '@/components'
 import { useReveal } from '@/hooks'
 import { getLessonsBySubject, lessons } from '@/lessons'
@@ -31,6 +31,10 @@ function Home({ progress, subject, onSelectSubject, onSelectLesson }: HomeProps)
   // `undefined` hasta el primer efecto: distingue el montaje inicial de un cambio de vista.
   const previousSubjectRef = useRef<Subject | null | undefined>(undefined)
   const progressId = useId()
+  // Una lección abierta a la vez. Se guarda con su materia para que al cambiar de
+  // materia todas aparezcan cerradas.
+  const [openLesson, setOpenLesson] = useState<{ subject: Subject; id: string } | null>(null)
+  const openLessonId = openLesson?.subject === subject ? openLesson.id : null
 
   const completed = countCompleted(lessons, progress)
   const subjects = subjectOrder.filter((item) => getLessonsBySubject(item).length > 0)
@@ -104,13 +108,23 @@ function Home({ progress, subject, onSelectSubject, onSelectLesson }: HomeProps)
               </p>
             </div>
           </div>
-          <ul aria-label={`Lecciones de ${subjectInfo[subject].label}`} className={styles.lessonList}>
-            {getLessonsBySubject(subject).map((lesson) => (
-              <li key={lesson.id} data-reveal className={styles.item}>
-                <LessonCard lesson={lesson} progress={progress[lesson.id]} onSelect={() => onSelectLesson(lesson.id)} />
-              </li>
-            ))}
-          </ul>
+          {/* En escritorio la lista se desplaza dentro de su contenedor: así no alarga
+              la página ni estira el banner de la izquierda. */}
+          <div className={styles.lessonPanel}>
+            <ul aria-label={`Lecciones de ${subjectInfo[subject].label}`} className={styles.lessonList}>
+              {getLessonsBySubject(subject).map((lesson) => (
+                <li key={lesson.id} data-reveal className={styles.item}>
+                  <LessonCard
+                    lesson={lesson}
+                    progress={progress[lesson.id]}
+                    expanded={openLessonId === lesson.id}
+                    onToggle={() => setOpenLesson(openLessonId === lesson.id ? null : { subject, id: lesson.id })}
+                    onSelect={() => onSelectLesson(lesson.id)}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 
