@@ -1,0 +1,88 @@
+{
+  "id": "variables",
+  "subject": "programacion",
+  "title": "Variables",
+  "engine": "universal",
+  "hook": "En un videojuego tus puntos suben cada vez que atrapas una moneda. ¿Dónde los guarda el programa? En una variable.",
+  "explore": {
+    "instructions": "Arma un programa que guarde, cambie y muestre tus puntos. La flecha ← significa «guarda en».",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "muestra", "kind": "text", "text": "muestra puntos" },
+        { "id": "crea", "kind": "text", "text": "puntos ← 0" },
+        { "id": "suma", "kind": "text", "text": "puntos ← puntos + 10" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+      "validation": { "rule": "ordered-match", "answer": ["crea", "suma", "muestra"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Guarda tu edad en una variable, súmale un año y muéstrala.",
+      "hint": "Una variable debe tener un valor antes de poder cambiarla o mostrarla.",
+      "feedback_correct": "¡Correcto! Primero se guarda el valor, luego se actualiza y al final se muestra: 16.",
+      "feedback_wrong": "No puedes sumarle a una variable que todavía no existe: primero guárdale un valor.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "suma", "kind": "text", "text": "edad ← edad + 1" },
+          { "id": "muestra", "kind": "text", "text": "muestra edad" },
+          { "id": "crea", "kind": "text", "text": "edad ← 15" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["crea", "suma", "muestra"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Las variables a y b ya tienen valores. Intercámbialos usando la variable auxiliar temp. Sobra una pieza.",
+      "hint": "Si haces a ← b primero, pierdes el valor de a. Guárdalo antes en temp.",
+      "feedback_correct": "¡Bien! temp guarda el valor de a, a recibe el de b y b recupera el valor guardado en temp.",
+      "feedback_wrong": "Al guardar algo en una variable se borra lo que tenía: respalda a en temp antes de cambiarla.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "b-temp", "kind": "text", "text": "b ← temp" },
+          { "id": "b-a", "kind": "text", "text": "b ← a" },
+          { "id": "temp-a", "kind": "text", "text": "temp ← a" },
+          { "id": "a-b", "kind": "text", "text": "a ← b" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["temp-a", "a-b", "b-temp"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Cuenta 3 vueltas: el contador empieza en 0, sube 1 en cada vuelta y al final se muestra. Sobra una pieza.",
+      "hint": "El contador se crea antes del bucle y se muestra después de FIN REPITE.",
+      "feedback_correct": "¡Excelente! El contador se crea una vez, sube en cada vuelta y al final muestra 3.",
+      "feedback_wrong": "Crea el contador antes del bucle, súmale 1 dentro y muéstralo después. Restar no sirve para contar vueltas.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "fin", "kind": "text", "text": "FIN REPITE" },
+          { "id": "resta", "kind": "text", "text": "contador ← contador − 1" },
+          { "id": "crea", "kind": "text", "text": "contador ← 0" },
+          { "id": "muestra", "kind": "text", "text": "muestra contador" },
+          { "id": "repite", "kind": "text", "text": "REPITE 3 VECES" },
+          { "id": "suma", "kind": "text", "text": "contador ← contador + 1" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["crea", "repite", "suma", "fin", "muestra"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Una variable es una caja con nombre que guarda un valor; al asignarle uno nuevo, el anterior se reemplaza.",
+    "tomorrow": [
+      "Tu celular usa variables: el nivel de batería o los mensajes sin leer cambian todo el tiempo.",
+      "Cuando anotas un marcador y lo vas actualizando, haces lo mismo que una variable."
+    ]
+  }
+}

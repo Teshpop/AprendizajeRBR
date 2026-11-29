@@ -33,7 +33,7 @@ describe('Home: materias', () => {
     expect(done).toContain(`1 de ${lessons.length} lecciones completadas`)
     expect(count(done, />1 completada</g)).toBe(1)
     expect(count(done, />0 completadas</g)).toBe(3)
-    expect(count(done, />3 lecciones</g)).toBe(4)
+    expect(count(done, />5 lecciones</g)).toBe(4)
   })
 })
 
@@ -58,11 +58,29 @@ describe('Home: lecciones de una materia', () => {
   })
 
   it.each([
-    ['matematicas', ['Fracciones equivalentes', 'Suma de fracciones con distinto denominador', 'Jerarquía de operaciones']],
-    ['ingles', ['First conditional', 'Second conditional', 'Present perfect']],
-    ['ciencias', ['Ciclo del agua', 'Cambios de estado de la materia', 'Cadenas alimentarias']],
-    ['programacion', ['Secuencia de un algoritmo', 'Condicionales', 'Bucles']],
-  ] as const)('%s muestra sus tres lecciones', (subject, titles) => {
+    [
+      'matematicas',
+      [
+        'Fracciones equivalentes',
+        'Suma de fracciones con distinto denominador',
+        'Jerarquía de operaciones',
+        'Resta de fracciones',
+        'Ecuaciones de primer grado',
+      ],
+    ],
+    ['ingles', ['First conditional', 'Second conditional', 'Present perfect', 'Simple past', 'Preguntas con Do y Does']],
+    [
+      'ciencias',
+      [
+        'Ciclo del agua',
+        'Cambios de estado de la materia',
+        'Cadenas alimentarias',
+        'El viaje de la digestión',
+        'Niveles de organización de los seres vivos',
+      ],
+    ],
+    ['programacion', ['Secuencia de un algoritmo', 'Condicionales', 'Bucles', 'Variables', 'Funciones']],
+  ] as const)('%s muestra sus cinco lecciones', (subject, titles) => {
     const html = render(subject)
     for (const title of titles) expect(html).toContain(titleOf(title))
   })
@@ -70,7 +88,7 @@ describe('Home: lecciones de una materia', () => {
   it('refleja el progreso de cada tarjeta por separado', () => {
     const html = render('matematicas', { 'fractions-universal': { completed: true, bestChallenge: 1 } })
     expect(count(html, />Completada</g)).toBe(1)
-    expect(count(html, />Sin empezar</g)).toBe(2)
+    expect(count(html, />Sin empezar</g)).toBe(4)
     expect(html).toContain('Repetir<span class="srOnly"> Fracciones equivalentes</span>')
     expect(html).toContain('Empezar<span class="srOnly"> Jerarquía de operaciones</span>')
   })
