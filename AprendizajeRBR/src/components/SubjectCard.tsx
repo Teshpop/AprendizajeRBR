@@ -7,6 +7,8 @@ import styles from './SubjectCard.module.css'
 const subjectClasses: Record<Subject, string> = {
   matematicas: styles.math,
   ingles: styles.english,
+  ciencias: styles.science,
+  programacion: styles.programming,
 }
 
 interface SubjectCardProps {

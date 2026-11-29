@@ -29,6 +29,13 @@
   --color-english: #12c48b;
   --color-english-soft: #c6f6e3;
   --color-english-on: #0b2a20;
+  --color-science: #4cc3ff;
+  --color-science-soft: #d3efff;
+  --color-science-on: #06243a;
+  /* Teja oscura: se distingue del naranja de la acción principal y del ámbar de las pistas. */
+  --color-programming: #b83d0e;
+  --color-programming-soft: #ffddcc;
+  --color-programming-on: #fff;
 
   /* Estados de feedback */
   --color-success: #22c55e;

@@ -1,0 +1,103 @@
+/* Composición de fracciones: meta, barra proporcional y piezas interactivas. */
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* Zona de suelta: sin padding horizontal para que la barra empiece en x = 0,
+   alineada con la meta. */
+.zone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  outline: 2px dashed var(--color-border);
+  outline-offset: 2px;
+  transition:
+    background-color 120ms,
+    outline-color 120ms;
+}
+
+.zoneOver {
+  background: var(--subject-soft, var(--color-selected));
+  outline-color: var(--subject-color, var(--color-text));
+}
+
+/* El texto comunica el logro; el color y el peso solo lo destacan. */
+.match {
+  color: var(--subject-color, var(--color-text));
+  font-weight: 700;
+}
+
+.bar {
+  position: relative;
+}
+
+.guide {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.guideWhole {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.guideTarget {
+  stroke: var(--subject-color, var(--color-text));
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+
+.barRow {
+  position: relative;
+  display: flex;
+  min-height: 3rem;
+}
+
+/* El ancho de cada segmento es exactamente proporcional a su fracción. */
+.segment {
+  flex: none;
+}
+
+.placed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+
+.hint {
+  min-height: calc(var(--touch-target) + 2 * var(--space-2));
+  padding: var(--space-4);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+/* Sin borde ni padding horizontal: no alteran la proporción del dibujo. El ancho
+   mínimo táctil (44 px) viene de la pieza base. */
+button.piece {
+  flex: none;
+  padding: var(--space-2) 0 0;
+  border-width: 0;
+}
+
+.pieceContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pieceShape {
+  display: block;
+  min-height: 1.75rem;
+}

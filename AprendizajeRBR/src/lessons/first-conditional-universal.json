@@ -1,0 +1,50 @@
+{
+  "id": "first-conditional-universal",
+  "subject": "ingles",
+  "title": "First conditional (universal)",
+  "engine": "universal",
+  "hook": "Si mañana llueve, ¿qué harás? Aprende a expresar planes y promesas posibles.",
+  "explore": {
+    "instructions": "Arrastra las cláusulas y mira cómo cambia el significado.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "lang": "en",
+      "elements": [
+        { "id": "if-it-rains", "kind": "text", "text": "If it rains," },
+        { "id": "we-will-stay", "kind": "text", "text": "we will stay home" },
+        { "id": "we-stayed", "kind": "text", "text": "we stayed home" }
+      ],
+      "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+      "validation": { "rule": "ordered-match", "answer": ["if-it-rains", "we-will-stay"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Arma: si llueve → nos quedamos en casa",
+      "hint": "Después de 'if' + presente, usa 'will' + verbo.",
+      "feedback_correct": "¡Exacto! If + presente, will + verbo.",
+      "feedback_wrong": "Revisa el tiempo verbal: tras 'if' va presente y después 'will'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "if-it-rains", "kind": "text", "text": "If it rains," },
+          { "id": "we-will-stay", "kind": "text", "text": "we will stay home" },
+          { "id": "we-stayed", "kind": "text", "text": "we stayed home" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+        "validation": { "rule": "ordered-match", "answer": ["if-it-rains", "we-will-stay"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "If + presente simple, will + verbo.",
+    "tomorrow": [
+      "Haz una promesa o plan con 'If... will' hoy.",
+      "Úsalo para negociar: 'If you help me, I will help you'."
+    ]
+  }
+}
