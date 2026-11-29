@@ -1,0 +1,95 @@
+{
+  "id": "order-of-operations",
+  "subject": "matematicas",
+  "title": "Jerarquía de operaciones",
+  "engine": "universal",
+  "hook": "¿Cuánto es 2 + 3 × 4? Unos dicen 20 y otros 14. Solo uno tiene razón.",
+  "explore": {
+    "instructions": "Ordena los tipos de operación del primero al último que se resuelve. Prueba distintos órdenes y lee la lista que se forma.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "sumas", "kind": "text", "text": "Sumas y restas" },
+        { "id": "parentesis", "kind": "text", "text": "Paréntesis" },
+        { "id": "multiplicaciones", "kind": "text", "text": "Multiplicaciones y divisiones" },
+        { "id": "potencias", "kind": "text", "text": "Potencias" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Orden de resolución" },
+      "validation": { "rule": "ordered-match", "answer": ["parentesis", "potencias", "multiplicaciones", "sumas"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Ordena qué se resuelve primero en una expresión, del primero al último.",
+      "hint": "Lo que está entre paréntesis siempre va antes; las sumas y restas van al final.",
+      "feedback_correct": "¡Correcto! Paréntesis, potencias, multiplicaciones y divisiones, y al final sumas y restas.",
+      "feedback_wrong": "Revisa el orden: primero lo agrupado, luego las potencias, después multiplicar o dividir y por último sumar o restar.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "potencias", "kind": "text", "text": "Potencias" },
+          { "id": "sumas", "kind": "text", "text": "Sumas y restas" },
+          { "id": "parentesis", "kind": "text", "text": "Paréntesis" },
+          { "id": "multiplicaciones", "kind": "text", "text": "Multiplicaciones y divisiones" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Orden de resolución" },
+        "validation": { "rule": "ordered-match", "answer": ["parentesis", "potencias", "multiplicaciones", "sumas"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Resuelve 2 + 3 × 4 paso a paso. Ordena los pasos y deja fuera los que siguen un orden equivocado.",
+      "hint": "Multiplica 3 × 4 antes de sumar.",
+      "feedback_correct": "¡Bien! Primero 3 × 4 = 12 y después 2 + 12 = 14.",
+      "feedback_wrong": "Si sumas primero obtienes 20, pero la multiplicación va antes que la suma: empieza por 3 × 4.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "suma-primero", "kind": "text", "text": "= 5 × 4" },
+          { "id": "resultado", "kind": "text", "text": "= 14" },
+          { "id": "expresion", "kind": "text", "text": "2 + 3 × 4" },
+          { "id": "resultado-erroneo", "kind": "text", "text": "= 20" },
+          { "id": "multiplica", "kind": "text", "text": "= 2 + 12" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu procedimiento" },
+        "validation": { "rule": "ordered-match", "answer": ["expresion", "multiplica", "resultado"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Resuelve (8 − 2) × 3 + 2² paso a paso. Sobran dos pasos.",
+      "hint": "Paréntesis, luego la potencia, después la multiplicación y al final la suma.",
+      "feedback_correct": "¡Excelente! Paréntesis (6), potencia (4), multiplicación (18) y suma: 22.",
+      "feedback_wrong": "Sigue la jerarquía: primero (8 − 2), después 2², luego 6 × 3 y por último la suma.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "multiplica", "kind": "text", "text": "= 18 + 4" },
+          { "id": "expresion", "kind": "text", "text": "(8 − 2) × 3 + 2²" },
+          { "id": "suma-antes", "kind": "text", "text": "= 6 × 7" },
+          { "id": "potencia", "kind": "text", "text": "= 6 × 3 + 4" },
+          { "id": "resultado", "kind": "text", "text": "= 22" },
+          { "id": "sin-parentesis", "kind": "text", "text": "= 8 − 6 + 4" },
+          { "id": "parentesis", "kind": "text", "text": "= 6 × 3 + 2²" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu procedimiento" },
+        "validation": {
+          "rule": "ordered-match",
+          "answer": ["expresion", "parentesis", "potencia", "multiplica", "resultado"]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Primero se resuelven los paréntesis, luego las potencias, después multiplicaciones y divisiones, y al final sumas y restas.",
+    "tomorrow": [
+      "Al pagar 3 refrescos de $15 y una botana de $20, multiplica antes de sumar: 3 × 15 + 20 = $65.",
+      "Las calculadoras científicas y las hojas de cálculo siguen esta misma jerarquía."
+    ]
+  }
+}

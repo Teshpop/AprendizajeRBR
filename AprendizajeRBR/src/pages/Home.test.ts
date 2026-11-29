@@ -33,8 +33,7 @@ describe('Home: materias', () => {
     expect(done).toContain(`1 de ${lessons.length} lecciones completadas`)
     expect(count(done, />1 completada</g)).toBe(1)
     expect(count(done, />0 completadas</g)).toBe(3)
-    expect(count(done, />2 lecciones</g)).toBe(2)
-    expect(count(done, />1 lección</g)).toBe(2)
+    expect(count(done, />3 lecciones</g)).toBe(4)
   })
 })
 
@@ -57,19 +56,20 @@ describe('Home: lecciones de una materia', () => {
   })
 
   it.each([
-    ['ingles', 'First conditional'],
-    ['matematicas', 'Fracciones equivalentes'],
-  ] as const)('%s muestra la lección original junto a su copia universal', (subject, title) => {
+    ['matematicas', ['Fracciones equivalentes', 'Suma de fracciones con distinto denominador', 'Jerarquía de operaciones']],
+    ['ingles', ['First conditional', 'Second conditional', 'Present perfect']],
+    ['ciencias', ['Ciclo del agua', 'Cambios de estado de la materia', 'Cadenas alimentarias']],
+    ['programacion', ['Secuencia de un algoritmo', 'Condicionales', 'Bucles']],
+  ] as const)('%s muestra sus tres lecciones', (subject, titles) => {
     const html = render(subject)
-    expect(html).toContain(titleOf(title))
-    expect(html).toContain(titleOf(`${title} (universal)`))
+    for (const title of titles) expect(html).toContain(titleOf(title))
   })
 
-  it('refleja el progreso de cada tarjeta sin mezclar la original con la copia', () => {
-    const html = render('matematicas', { fractions: { completed: true, bestChallenge: 1 } })
+  it('refleja el progreso de cada tarjeta por separado', () => {
+    const html = render('matematicas', { 'fractions-universal': { completed: true, bestChallenge: 1 } })
     expect(count(html, />Completada</g)).toBe(1)
-    expect(count(html, />Sin empezar</g)).toBe(1)
+    expect(count(html, />Sin empezar</g)).toBe(2)
     expect(html).toContain('Repetir<span class="srOnly"> Fracciones equivalentes</span>')
-    expect(html).toContain('Empezar<span class="srOnly"> Fracciones equivalentes (universal)</span>')
+    expect(html).toContain('Empezar<span class="srOnly"> Jerarquía de operaciones</span>')
   })
 })
