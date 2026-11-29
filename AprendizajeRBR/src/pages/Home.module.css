@@ -221,16 +221,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Materia abierta: cabecera a la izquierda, lecciones a la derecha. */
+  /* Materia abierta: cabecera a la izquierda, lecciones a la derecha. La altura de
+     la fila la fija esta regla, no la lista: el banner ya no se estira con ella. */
   .subjectView {
     display: grid;
     grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+    /* `minmax(0, 1fr)`: la fila no crece con el contenido de la lista. */
+    grid-template-rows: minmax(0, 1fr);
     gap: var(--space-6);
+    /* `.section` crece con su contenido (`flex: 1`); aquí manda la altura fija.
+       15rem ≈ cabecera + espacios + pie, para que la página quepa en la ventana. */
+    flex: none;
+    height: clamp(22rem, calc(100dvh - 15rem), 44rem);
   }
 
   .banner {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
+    /* La fila de la ilustración cede espacio: el banner cabe en la altura fija. */
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-height: 0;
     grid-template-areas:
       'back'
       'art'
@@ -239,17 +248,38 @@
     padding: var(--space-6);
   }
 
+  /* El SVG conserva su proporción dentro de la caja: se encoge si falta altura. */
   .bannerArt {
     justify-self: center;
     width: min(70%, 14rem);
+    height: 100%;
+    min-height: 0;
   }
 
   .bannerTitle {
     font-size: 2.5rem;
   }
 
+  /* Contenedor de las lecciones: hueco hundido con desplazamiento vertical propio. */
+  .lessonPanel {
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: color-mix(in oklch, var(--color-surface) 45%, transparent);
+    box-shadow: var(--shadow-well);
+  }
+
+  /* El relleno deja ver la sombra de las tarjetas dentro del área desplazable. */
   .lessonList {
-    display: grid;
-    grid-auto-rows: 1fr;
+    height: 100%;
+    padding: var(--space-4) var(--space-4) var(--space-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  /* Cada tarjeta mide lo que su contenido, abierta o cerrada. */
+  .lessonList > .item {
+    flex: none;
   }
 }
