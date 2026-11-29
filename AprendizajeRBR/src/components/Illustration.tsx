@@ -39,6 +39,42 @@ const illustrations = {
       {shine(54, 68, 10, 4)}
     </>
   ),
+  // Átomo sobre un disco claro, para que se distinga sobre cualquier fondo.
+  atom: (
+    <>
+      <circle cx="108" cy="18" r="7" style={fill('var(--color-accent)')} />
+      <circle cx="60" cy="60" r="48" fill="#fff" />
+      <g fill="none" strokeWidth={5}>
+        <ellipse cx="60" cy="60" rx="40" ry="15" style={{ stroke: 'var(--color-math)' }} />
+        <ellipse cx="60" cy="60" rx="40" ry="15" transform="rotate(60 60 60)" style={{ stroke: 'var(--color-english)' }} />
+        <ellipse cx="60" cy="60" rx="40" ry="15" transform="rotate(120 60 60)" style={{ stroke: 'var(--color-science)' }} />
+      </g>
+      <circle cx="60" cy="60" r="13" style={fill('var(--color-accent)')} />
+      <circle cx="100" cy="60" r="7" style={fill('var(--color-error)')} />
+      <circle cx="40" cy="25.4" r="7" style={fill('var(--color-hint)')} />
+      <circle cx="40" cy="94.6" r="7" style={fill('var(--frac-8)')} />
+      {shine(55, 54, 6, 3)}
+      {shine(36, 36, 12, 5)}
+      <circle cx="14" cy="102" r="6" fill="#fff" opacity={0.8} />
+    </>
+  ),
+  // Ventana de un editor: líneas de código sangradas.
+  code: (
+    <>
+      <circle cx="108" cy="16" r="7" style={fill('var(--color-accent)')} />
+      <rect x="10" y="22" width="100" height="80" rx="18" fill="#fff" />
+      <path d="M10 44 V40 A18 18 0 0 1 28 22 H92 A18 18 0 0 1 110 40 V44 Z" style={fill('var(--color-text)')} />
+      <circle cx="27" cy="33" r="4" style={fill('var(--color-error)')} />
+      <circle cx="40" cy="33" r="4" style={fill('var(--color-hint)')} />
+      <circle cx="53" cy="33" r="4" style={fill('var(--color-success)')} />
+      <rect x="23" y="53" width="38" height="8" rx="4" style={fill('var(--color-programming)')} />
+      <rect x="35" y="67" width="50" height="8" rx="4" style={fill('var(--color-math)')} />
+      <rect x="35" y="81" width="30" height="8" rx="4" style={fill('var(--color-english)')} />
+      <rect x="71" y="81" width="22" height="8" rx="4" style={fill('var(--color-hint)')} />
+      {shine(26, 56, 8, 3)}
+      <circle cx="14" cy="108" r="6" fill="#fff" opacity={0.8} />
+    </>
+  ),
   // Medalla para el Resumen.
   medal: (
     <>

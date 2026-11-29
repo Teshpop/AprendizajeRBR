@@ -13,5 +13,7 @@ export default defineConfig({
     // Solo lógica pura: sin DOM.
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    // Vitest vacía los CSS; las pruebas de colores por materia leen su texto con `?raw`.
+    css: { include: [/\.css\?raw$/] },
   },
 })

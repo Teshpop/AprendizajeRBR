@@ -8,6 +8,8 @@ import styles from './Home.module.css'
 const subjectClasses: Record<Subject, string> = {
   matematicas: styles.math,
   ingles: styles.english,
+  ciencias: styles.science,
+  programacion: styles.programming,
 }
 
 const countCompleted = (list: Lesson[], progress: ProgressMap) =>

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { EngineName, Subject } from '@/types'
+import { sum, toRatio } from '@/engines/fractions/fractionMath'
+import { validateActivity } from '@/engines/universal/schema/validateActivity'
+import type { EngineName, Fraction, Subject, UniversalActivity } from '@/types'
 import { lessons } from './index'
 
 // Integridad mínima que cumple cualquier lección, incluidas las semillas.
@@ -20,11 +22,44 @@ const isFraction = (value: unknown) =>
   isObject(value) && isPositiveInteger(value.num) && isPositiveInteger(value.den)
 
 // `Record` obliga a añadir una entrada al declarar una materia o un engine nuevos.
-const subjects: Record<Subject, true> = { matematicas: true, ingles: true }
+const subjects: Record<Subject, true> = { matematicas: true, ingles: true, ciencias: true, programacion: true }
 
 const dataValidators: Record<EngineName, (data: unknown) => boolean> = {
   'fraction-bars': (data) => isObject(data) && isFraction(data.target) && isListOf(data.pieces, isFraction),
   'sentence-builder': (data) => isObject(data) && isListOf(data.pieces, isText) && isListOf(data.answer, isText),
+  universal: (data) => validateActivity(data).ok,
+}
+
+const MAX_TEXT_LENGTH = 80
+/** Denominadores con color propio en las barras. */
+const LEGIBLE_DENOMINATORS = [1, 2, 3, 4, 6, 8, 12]
+
+/**
+ * Reglas pedagógicas de una lección universal (la aplicación no las exige).
+ * Recibe actividades ya validadas: la de exploración y las de los retos.
+ */
+function getPedagogicalIssues(activities: UniversalActivity[]): string[] {
+  const issues: string[] = []
+  if (new Set(activities.map((activity) => activity.type)).size > 1) {
+    issues.push('la exploración y los retos usan tipos de actividad distintos')
+  }
+  for (const activity of activities) {
+    if (activity.type === 'ordering') {
+      if (activity.validation.answer.length < 2) issues.push('hay menos de 2 ranuras')
+      if (activity.elements.some((element) => element.text.length > MAX_TEXT_LENGTH)) {
+        issues.push(`hay textos de más de ${MAX_TEXT_LENGTH} caracteres`)
+      }
+    } else {
+      const pieces: Fraction[] = activity.elements.map((element) => element.fraction)
+      const { target } = activity.validation
+      if (toRatio(target) > 2) issues.push('la meta vale más de 2')
+      if (toRatio(sum(pieces)) > 3) issues.push('las piezas suman más de 3')
+      if ([...pieces, target].some(({ den }) => !LEGIBLE_DENOMINATORS.includes(den))) {
+        issues.push('hay denominadores sin color propio')
+      }
+    }
+  }
+  return issues
 }
 
 /** Cada texto de `answer` debe estar en `pieces` al menos tantas veces como se usa. */
@@ -87,6 +122,51 @@ describe.each(lessons)('lección $id', (lesson) => {
       }
     })
   }
+
+  if (lesson.engine === 'universal') {
+    it('tiene retos con solución', () => {
+      for (const { data } of lesson.challenges) {
+        const result = validateActivity(data, { requireSolution: true })
+        expect(result.ok ? [] : result.issues).toEqual([])
+      }
+    })
+
+    it('cumple las reglas pedagógicas', () => {
+      expect(getPedagogicalIssues([lesson.explore, ...lesson.challenges].map(({ data }) => data))).toEqual([])
+    })
+  }
+})
+
+describe('reglas pedagógicas de las actividades universales', () => {
+  const ordering = (texts: string[]): UniversalActivity => ({
+    schemaVersion: 1,
+    type: 'ordering',
+    elements: texts.map((text, index) => ({ id: `p${index}`, kind: 'text', text })),
+    validation: { rule: 'ordered-match', answer: texts.map((_, index) => `p${index}`) },
+  })
+  const composition = (pieces: Fraction[], target: Fraction): UniversalActivity => ({
+    schemaVersion: 1,
+    type: 'fraction-composition',
+    elements: pieces.map((fraction, index) => ({ id: `p${index}`, kind: 'fraction', fraction })),
+    validation: { rule: 'fraction-sum-equals', target },
+  })
+  const half = { num: 1, den: 2 }
+
+  it('acepta contenido legible', () => {
+    expect(getPedagogicalIssues([ordering(['a', 'b'])])).toEqual([])
+    expect(getPedagogicalIssues([composition([half, half], { num: 1, den: 1 })])).toEqual([])
+  })
+
+  it.each<[string, UniversalActivity[]]>([
+    ['tipos mezclados', [ordering(['a', 'b']), composition([half], half)]],
+    ['una sola ranura', [ordering(['a'])]],
+    ['un texto demasiado largo', [ordering(['a', 'x'.repeat(81)])]],
+    ['una meta mayor que 2', [composition([half], { num: 3, den: 1 })]],
+    ['demasiadas piezas', [composition(Array.from({ length: 7 }, () => half), half)]],
+    ['un denominador sin color', [composition([{ num: 1, den: 5 }], half)]],
+  ])('detecta %s', (_, activities) => {
+    expect(getPedagogicalIssues(activities)).toHaveLength(1)
+  })
 })
 
 describe('comprobaciones de integridad', () => {

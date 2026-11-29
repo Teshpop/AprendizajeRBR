@@ -1,0 +1,96 @@
+{
+  "id": "water-cycle",
+  "subject": "ciencias",
+  "title": "Ciclo del agua",
+  "engine": "universal",
+  "hook": "La lluvia que moja tu calle pudo estar antes en el mar. ¿Cómo subió hasta las nubes?",
+  "explore": {
+    "instructions": "Este es un modelo simplificado del ciclo del agua, con cuatro etapas. Empieza por la evaporación, coloca las demás como creas que ocurren y lee la secuencia que se forma.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "condensacion", "kind": "text", "text": "Condensación" },
+        { "id": "acumulacion", "kind": "text", "text": "Acumulación" },
+        { "id": "evaporacion", "kind": "text", "text": "Evaporación" },
+        { "id": "precipitacion", "kind": "text", "text": "Precipitación" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Tu ciclo del agua" },
+      "validation": {
+        "rule": "ordered-match",
+        "answer": ["evaporacion", "condensacion", "precipitacion", "acumulacion"]
+      }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "En este modelo, la secuencia comienza con la evaporación. Ordena las cuatro etapas.",
+      "hint": "El agua primero sube como vapor. Para volver a caer, antes tiene que formar nubes.",
+      "feedback_correct": "¡Correcto! Evaporación, condensación, precipitación y acumulación. Desde el agua acumulada, el ciclo vuelve a empezar.",
+      "feedback_wrong": "Todavía no. Empieza por la evaporación y piensa: el vapor forma nubes antes de que pueda llover, y lo que llueve termina acumulándose.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "precipitacion", "kind": "text", "text": "Precipitación" },
+          { "id": "evaporacion", "kind": "text", "text": "Evaporación" },
+          { "id": "acumulacion", "kind": "text", "text": "Acumulación" },
+          { "id": "condensacion", "kind": "text", "text": "Condensación" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu ciclo del agua" },
+        "validation": {
+          "rule": "ordered-match",
+          "answer": ["evaporacion", "condensacion", "precipitacion", "acumulacion"]
+        }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "¿Qué le pasa al agua en cada etapa? Ordena las descripciones empezando por la que corresponde a la evaporación.",
+      "hint": "Evaporar es pasar de líquido a vapor; condensar es pasar de vapor a líquido.",
+      "feedback_correct": "¡Bien! El calor convierte el agua en vapor, el frío lo condensa en nubes, el agua cae y se reúne de nuevo.",
+      "feedback_wrong": "Revisa los cambios: primero el líquido se vuelve vapor, después el vapor se enfría, luego el agua cae y al final se reúne.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "cae", "kind": "text", "text": "El agua cae de las nubes como lluvia, nieve o granizo" },
+          { "id": "reune", "kind": "text", "text": "El agua se reúne en ríos, lagos, mares y bajo el suelo" },
+          { "id": "enfria", "kind": "text", "text": "El vapor se enfría y forma las gotitas de las nubes" },
+          { "id": "vapor", "kind": "text", "text": "El calor del sol convierte agua líquida en vapor" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Lo que le pasa al agua" },
+        "validation": { "rule": "ordered-match", "answer": ["vapor", "enfria", "cae", "reune"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Sigue el viaje del agua de un charco, empezando por su evaporación. Una de las piezas es una idea equivocada: déjala fuera.",
+      "hint": "Una nube no recoge agua líquida del mar: se forma cuando el vapor se enfría.",
+      "feedback_correct": "¡Excelente! El charco se evapora, el vapor se condensa en una nube, llueve y el agua se acumula en un lago.",
+      "feedback_wrong": "Comprueba que el charco se seque primero, que la nube se forme antes de llover y que quede fuera la idea de que la nube absorbe agua del mar.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "aguacero", "kind": "text", "text": "Esa nube suelta un aguacero sobre la montaña" },
+          { "id": "absorbe", "kind": "text", "text": "La nube absorbe agua líquida directamente del mar" },
+          { "id": "charco", "kind": "text", "text": "Un charco se seca poco a poco bajo el sol" },
+          { "id": "lago", "kind": "text", "text": "El agua de lluvia baja por la ladera y llena un lago" },
+          { "id": "nube", "kind": "text", "text": "En lo alto, el vapor se enfría y forma una nube" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "El viaje del agua" },
+        "validation": { "rule": "ordered-match", "answer": ["charco", "nube", "aguacero", "lago"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "En un modelo simplificado, el agua se mueve en un ciclo: evaporación, condensación, precipitación y acumulación, y vuelve a empezar.",
+    "tomorrow": [
+      "Si un vaso con bebida fría se moja por fuera, es vapor del aire que se condensa.",
+      "La ropa tendida al sol se seca porque su agua se evapora.",
+      "Después de llover, fíjate dónde se acumula el agua: charcos, coladeras o jardines."
+    ]
+  }
+}

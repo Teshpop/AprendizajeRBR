@@ -1,0 +1,75 @@
+// Home por materias con las lecciones que entrega el cargador (renderizado sin DOM:
+// no cubre los clics, el foco ni las animaciones).
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it, vi } from 'vitest'
+import { subjectInfo, subjectOrder } from '@/components'
+import { getLessonsBySubject, lessons } from '@/lessons'
+import type { ProgressMap, Subject } from '@/types'
+import Home from './Home'
+
+const render = (subject: Subject | null, progress: ProgressMap = {}) =>
+  renderToStaticMarkup(
+    createElement(Home, { subject, progress, onSelectSubject: vi.fn(), onSelectLesson: vi.fn() }),
+  )
+
+const count = (html: string, pattern: RegExp) => html.match(pattern)?.length ?? 0
+const titleOf = (title: string) => `>${title}</h3>`
+
+describe('Home: materias', () => {
+  const html = render(null)
+
+  it('ofrece un botón por cada materia con lecciones, en su orden', () => {
+    expect(count(html, /<button/g)).toBe(4)
+    const positions = subjectOrder.map((subject) => html.indexOf(`>${subjectInfo[subject].label}</span>`))
+    expect(positions.every((position) => position >= 0)).toBe(true)
+    expect(positions).toEqual([...positions].sort((a, b) => a - b))
+    for (const subject of subjectOrder) expect(html).toContain(subjectInfo[subject].tagline)
+  })
+
+  it('cuenta las lecciones y las completadas, en total y por materia', () => {
+    expect(html).toContain(`0 de ${lessons.length} lecciones completadas`)
+    const done = render(null, { 'water-cycle': { completed: true, bestChallenge: 3 } })
+    expect(done).toContain(`1 de ${lessons.length} lecciones completadas`)
+    expect(count(done, />1 completada</g)).toBe(1)
+    expect(count(done, />0 completadas</g)).toBe(3)
+    expect(count(done, />2 lecciones</g)).toBe(2)
+    expect(count(done, />1 lección</g)).toBe(2)
+  })
+})
+
+describe('Home: lecciones de una materia', () => {
+  it('cada lección cargada aparece una sola vez, en su materia', () => {
+    const views = subjectOrder.map((subject) => ({ subject, html: render(subject) }))
+    for (const lesson of lessons) {
+      const found = views.filter((view) => view.html.includes(titleOf(lesson.title)))
+      expect(found.map((view) => view.subject)).toEqual([lesson.subject])
+    }
+  })
+
+  it.each(subjectOrder)('%s: un botón por lección y otro para volver', (subject) => {
+    const html = render(subject)
+    const list = getLessonsBySubject(subject)
+    expect(count(html, /<button/g)).toBe(list.length + 1)
+    expect(count(html, /<article/g)).toBe(list.length)
+    expect(html).toContain(`aria-label="Lecciones de ${subjectInfo[subject].label}"`)
+    expect(html).toContain('Materias')
+  })
+
+  it.each([
+    ['ingles', 'First conditional'],
+    ['matematicas', 'Fracciones equivalentes'],
+  ] as const)('%s muestra la lección original junto a su copia universal', (subject, title) => {
+    const html = render(subject)
+    expect(html).toContain(titleOf(title))
+    expect(html).toContain(titleOf(`${title} (universal)`))
+  })
+
+  it('refleja el progreso de cada tarjeta sin mezclar la original con la copia', () => {
+    const html = render('matematicas', { fractions: { completed: true, bestChallenge: 1 } })
+    expect(count(html, />Completada</g)).toBe(1)
+    expect(count(html, />Sin empezar</g)).toBe(1)
+    expect(html).toContain('Repetir<span class="srOnly"> Fracciones equivalentes</span>')
+    expect(html).toContain('Empezar<span class="srOnly"> Fracciones equivalentes (universal)</span>')
+  })
+})

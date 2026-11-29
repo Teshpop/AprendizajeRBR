@@ -20,6 +20,18 @@
   --subject-on: var(--color-english-on);
 }
 
+.science {
+  --subject-color: var(--color-science);
+  --subject-soft: var(--color-science-soft);
+  --subject-on: var(--color-science-on);
+}
+
+.programming {
+  --subject-color: var(--color-programming);
+  --subject-soft: var(--color-programming-soft);
+  --subject-on: var(--color-programming-on);
+}
+
 .header {
   display: grid;
   gap: var(--space-4);
@@ -203,9 +215,10 @@
     font-size: 2.25rem;
   }
 
+  /* Dos columnas: con cuatro materias quedan 2 × 2, sin una fila suelta. */
   .subjectList {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   /* Materia abierta: cabecera a la izquierda, lecciones a la derecha. */
