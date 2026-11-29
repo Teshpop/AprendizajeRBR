@@ -21,6 +21,18 @@
   --subject-on: var(--color-english-on);
 }
 
+.science {
+  --subject-color: var(--color-science);
+  --subject-soft: var(--color-science-soft);
+  --subject-on: var(--color-science-on);
+}
+
+.programming {
+  --subject-color: var(--color-programming);
+  --subject-soft: var(--color-programming-soft);
+  --subject-on: var(--color-programming-on);
+}
+
 .top {
   display: flex;
   align-items: center;

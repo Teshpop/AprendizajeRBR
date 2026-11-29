@@ -1,7 +1,8 @@
 // Contratos compartidos entre lecciones, engines y LessonShell.
 // Cualquier cambio aquí va en un PR pequeño y avisando a la otra persona del equipo.
+import type { UniversalActivity } from './universal'
 
-export type Subject = 'matematicas' | 'ingles'
+export type Subject = 'matematicas' | 'ingles' | 'ciencias' | 'programacion'
 
 /** `explore`: sandbox sin evaluación. `challenge`: reto evaluado. */
 export type EngineMode = 'explore' | 'challenge'
@@ -54,6 +55,8 @@ interface LessonOf<TEngine extends string, TData> {
 export type Lesson =
   | LessonOf<'fraction-bars', FractionBarsData>
   | LessonOf<'sentence-builder', SentenceBuilderData>
+  /** Experimental: cada `data` es una actividad autocontenida (ver `universal.ts`). */
+  | LessonOf<'universal', UniversalActivity>
 
 export type EngineName = Lesson['engine']
 

@@ -1,0 +1,48 @@
+{
+  "id": "fractions-universal",
+  "subject": "matematicas",
+  "title": "Fracciones equivalentes (universal)",
+  "engine": "universal",
+  "hook": "Tienes media pizza cortada en cuartos y octavos. ¿Cuántos trozos hacen lo mismo?",
+  "explore": {
+    "instructions": "Arrastra piezas a la barra y compara su largo con la barra meta.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "fraction-composition",
+      "elements": [
+        { "id": "medio", "kind": "fraction", "fraction": { "num": 1, "den": 2 } },
+        { "id": "cuarto-1", "kind": "fraction", "fraction": { "num": 1, "den": 4 } },
+        { "id": "cuarto-2", "kind": "fraction", "fraction": { "num": 1, "den": 4 } },
+        { "id": "octavo-1", "kind": "fraction", "fraction": { "num": 1, "den": 8 } },
+        { "id": "octavo-2", "kind": "fraction", "fraction": { "num": 1, "den": 8 } }
+      ],
+      "validation": { "rule": "fraction-sum-equals", "target": { "num": 1, "den": 1 } }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Completa exactamente 3/4 de la barra.",
+      "hint": "1/2 ocupa lo mismo que 2/4.",
+      "feedback_correct": "¡Bien! Tus piezas suman 3/4: fracciones distintas pueden ocupar el mismo espacio.",
+      "feedback_wrong": "La suma no es 3/4. Convierte todo a cuartos u octavos y vuelve a contar.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "fraction-composition",
+        "elements": [
+          { "id": "medio", "kind": "fraction", "fraction": { "num": 1, "den": 2 } },
+          { "id": "cuarto-1", "kind": "fraction", "fraction": { "num": 1, "den": 4 } },
+          { "id": "cuarto-2", "kind": "fraction", "fraction": { "num": 1, "den": 4 } },
+          { "id": "cuarto-3", "kind": "fraction", "fraction": { "num": 1, "den": 4 } },
+          { "id": "octavo-1", "kind": "fraction", "fraction": { "num": 1, "den": 8 } },
+          { "id": "octavo-2", "kind": "fraction", "fraction": { "num": 1, "den": 8 } }
+        ],
+        "validation": { "rule": "fraction-sum-equals", "target": { "num": 3, "den": 4 } }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Dos fracciones son equivalentes si representan la misma parte del entero.",
+    "tomorrow": ["Al repartir comida, 2/4 y 1/2 son la misma porción."]
+  }
+}

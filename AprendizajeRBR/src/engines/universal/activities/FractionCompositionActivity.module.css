@@ -1,0 +1,124 @@
+/* Composición de fracciones: meta, barra proporcional y piezas interactivas. */
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* Zona de suelta: hueco hundido. Sin padding horizontal para que la barra empiece en
+   x = 0, alineada con la meta. */
+.zone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--subject-soft, var(--color-background));
+  box-shadow: var(--shadow-well);
+  outline: 3px dashed color-mix(in oklch, var(--subject-color, var(--color-text)) 65%, var(--color-text));
+  outline-offset: 3px;
+  transition:
+    background-color 150ms,
+    outline-color 150ms;
+}
+
+.zoneOver {
+  background: color-mix(
+    in oklch,
+    var(--subject-color, var(--color-text)) 25%,
+    var(--subject-soft, var(--color-background))
+  );
+  outline-color: var(--subject-color, var(--color-text));
+}
+
+/* Total actual, como píldora de arcilla. */
+.total strong {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0.125rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-clay-sm);
+  font-weight: 900;
+}
+
+/* El texto comunica el logro; el peso solo lo destaca. */
+.match {
+  margin-left: var(--space-2);
+  font-weight: 900;
+}
+
+.bar {
+  position: relative;
+}
+
+.guide {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.guideWhole {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-opacity: 0.2;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.guideTarget {
+  stroke: var(--color-text);
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+
+.barRow {
+  position: relative;
+  display: flex;
+  min-height: 3rem;
+}
+
+/* El ancho de cada segmento es exactamente proporcional a su fracción. */
+.segment {
+  flex: none;
+}
+
+.placed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+
+.hint {
+  min-height: calc(var(--touch-target) + 2 * var(--space-2));
+  padding: var(--space-4);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+/* Ficha de arcilla clara bajo la barra de color. Sin padding horizontal: no altera la
+   proporción del dibujo. El ancho mínimo táctil (44 px) viene de la pieza base. */
+button.piece {
+  flex: none;
+  padding: 0.375rem 0 0.25rem;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.pieceContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pieceShape {
+  display: block;
+  min-height: 1.75rem;
+}

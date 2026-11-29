@@ -24,7 +24,19 @@ export const subjectInfo: Record<Subject, SubjectInfo> = {
     icon: 'sentences',
     illustration: 'sentences',
   },
+  ciencias: {
+    label: 'Ciencias',
+    tagline: 'Ordena los procesos de la naturaleza.',
+    icon: 'atom',
+    illustration: 'atom',
+  },
+  programacion: {
+    label: 'Programación',
+    tagline: 'Pon cada instrucción en su lugar.',
+    icon: 'code',
+    illustration: 'code',
+  },
 }
 
 /** Orden en que se muestran las materias. */
-export const subjectOrder: Subject[] = ['matematicas', 'ingles']
+export const subjectOrder: Subject[] = ['matematicas', 'ingles', 'ciencias', 'programacion']

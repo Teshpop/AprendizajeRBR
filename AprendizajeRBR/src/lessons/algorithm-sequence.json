@@ -1,0 +1,99 @@
+{
+  "id": "algorithm-sequence",
+  "subject": "programacion",
+  "title": "Secuencia de un algoritmo",
+  "engine": "universal",
+  "hook": "Una computadora no adivina: sigue las instrucciones exactamente en el orden en que se las das.",
+  "explore": {
+    "instructions": "Un algoritmo es una secuencia de instrucciones definidas para resolver un problema. Ordena los pasos para encender una linterna que no tiene pilas puestas.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "cerrar", "kind": "text", "text": "Cierra la tapa" },
+        { "id": "encender", "kind": "text", "text": "Pulsa el botón de encendido" },
+        { "id": "abrir", "kind": "text", "text": "Abre la tapa de las pilas" },
+        { "id": "colocar", "kind": "text", "text": "Coloca las pilas" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Tu algoritmo" },
+      "validation": { "rule": "ordered-match", "answer": ["abrir", "colocar", "cerrar", "encender"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Ordena el algoritmo para lavarte las manos. El jabón se pone sobre las manos ya mojadas y el secado va al final.",
+      "hint": "Piensa en qué necesita cada paso: no puedes enjuagar un jabón que todavía no has usado.",
+      "feedback_correct": "¡Bien! Cada instrucción prepara la siguiente: mojar, enjabonar, frotar, enjuagar y secar.",
+      "feedback_wrong": "Revisa qué debe haber ocurrido antes de cada paso: primero se mojan las manos, luego el jabón, y secar es lo último.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "enjuagar", "kind": "text", "text": "Enjuaga hasta quitar todo el jabón" },
+          { "id": "mojar", "kind": "text", "text": "Moja tus manos con agua" },
+          { "id": "secar", "kind": "text", "text": "Seca tus manos con una toalla limpia" },
+          { "id": "jabon", "kind": "text", "text": "Pon jabón en las manos mojadas" },
+          { "id": "frotar", "kind": "text", "text": "Frota las manos para repartir el jabón" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu algoritmo" },
+        "validation": {
+          "rule": "ordered-match",
+          "answer": ["mojar", "jabon", "frotar", "enjuagar", "secar"]
+        }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Ordena el algoritmo que calcula el promedio de tres calificaciones. Sobra un paso.",
+      "hint": "Un promedio de tres datos se obtiene sumándolos y dividiendo entre 3. No puedes dividir lo que aún no has sumado.",
+      "feedback_correct": "¡Correcto! Primero los datos, después la suma, la división y al final el resultado.",
+      "feedback_wrong": "Cada paso usa el resultado del anterior. Revisa también que no hayas usado una multiplicación: el promedio se divide entre 3.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "dividir", "kind": "text", "text": "Divide la suma entre 3" },
+          { "id": "anotar", "kind": "text", "text": "Anota las tres calificaciones" },
+          { "id": "multiplicar", "kind": "text", "text": "Multiplica la suma por 3" },
+          { "id": "mostrar", "kind": "text", "text": "Muestra el promedio" },
+          { "id": "sumar", "kind": "text", "text": "Suma las tres calificaciones" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu algoritmo" },
+        "validation": { "rule": "ordered-match", "answer": ["anotar", "sumar", "dividir", "mostrar"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Una tienda descuenta $10 del total de la compra. Ordena: entradas (primero el precio, luego la cantidad), proceso y salida. Sobra un paso.",
+      "hint": "Primero pide los dos datos en el orden indicado. El descuento se resta del total, así que antes hay que calcular el total.",
+      "feedback_correct": "¡Excelente! Entradas (precio y cantidad), proceso (multiplicar y restar el descuento) y salida (mostrar el pago).",
+      "feedback_wrong": "Comprueba: precio y después cantidad; luego multiplica, resta $10 y muestra el pago. El descuento no se resta al precio de cada unidad.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "restar", "kind": "text", "text": "Resta $10 al total para obtener el pago" },
+          { "id": "pedir-cantidad", "kind": "text", "text": "Pide cuántas unidades se compran" },
+          { "id": "mostrar-pago", "kind": "text", "text": "Muestra el pago" },
+          { "id": "restar-precio", "kind": "text", "text": "Resta $10 al precio de cada unidad" },
+          { "id": "pedir-precio", "kind": "text", "text": "Pide el precio de una unidad" },
+          { "id": "multiplicar", "kind": "text", "text": "Multiplica precio por cantidad para obtener el total" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu algoritmo" },
+        "validation": {
+          "rule": "ordered-match",
+          "answer": ["pedir-precio", "pedir-cantidad", "multiplicar", "restar", "mostrar-pago"]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Un algoritmo es una secuencia finita de instrucciones claras para resolver un problema; muchos reciben datos de entrada, los procesan y entregan una salida.",
+    "tomorrow": [
+      "Escribe los pasos de una receta como si otra persona tuviera que seguirlos al pie de la letra.",
+      "Antes de hacer un cálculo, identifica qué datos entran, qué se hace con ellos y qué resultado sale.",
+      "Cuando un procedimiento falle, revisa primero el orden de sus pasos."
+    ]
+  }
+}
