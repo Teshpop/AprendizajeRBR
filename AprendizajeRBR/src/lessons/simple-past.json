@@ -1,0 +1,95 @@
+{
+  "id": "simple-past",
+  "subject": "ingles",
+  "title": "Simple past",
+  "engine": "universal",
+  "hook": "¿Qué hiciste ayer? Para contar lo que ya pasó, en inglés el verbo cambia… y muchos verbos cambian a su manera.",
+  "explore": {
+    "instructions": "Arma una oración en pasado y compara 'went' con 'go'. Prueba qué combinaciones suenan bien.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "lang": "en",
+      "elements": [
+        { "id": "go", "kind": "text", "text": "go" },
+        { "id": "cinema", "kind": "text", "text": "to the cinema last night" },
+        { "id": "i", "kind": "text", "text": "I" },
+        { "id": "went", "kind": "text", "text": "went" }
+      ],
+      "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+      "validation": { "rule": "ordered-match", "answer": ["i", "went", "cinema"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Arma: ella comió pizza en la cena.",
+      "hint": "'Eat' es irregular: su pasado no lleva -ed, es 'ate'.",
+      "feedback_correct": "¡Bien! She ate pizza for dinner: 'ate' es el pasado irregular de 'eat'.",
+      "feedback_wrong": "'Eated' no existe: 'eat' es irregular y su pasado es 'ate'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "pizza", "kind": "text", "text": "pizza for dinner" },
+          { "id": "eated", "kind": "text", "text": "eated" },
+          { "id": "she", "kind": "text", "text": "She" },
+          { "id": "ate", "kind": "text", "text": "ate" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+        "validation": { "rule": "ordered-match", "answer": ["she", "ate", "pizza"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Arma en negativo: ellos no fueron a la escuela ayer.",
+      "hint": "En negativo se usa 'didn't' y el verbo vuelve a su forma base: didn't go.",
+      "feedback_correct": "¡Exacto! They didn't go to school yesterday: con 'didn't' el verbo va en forma base.",
+      "feedback_wrong": "Después de 'didn't' el verbo no va en pasado: es 'didn't go', no 'didn't went'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "went", "kind": "text", "text": "went" },
+          { "id": "school", "kind": "text", "text": "to school yesterday" },
+          { "id": "didnt", "kind": "text", "text": "didn't" },
+          { "id": "they", "kind": "text", "text": "They" },
+          { "id": "go", "kind": "text", "text": "go" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+        "validation": { "rule": "ordered-match", "answer": ["they", "didnt", "go", "school"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Pregunta: ¿viste el partido anoche?",
+      "hint": "Las preguntas en pasado empiezan con 'Did' y el verbo va en forma base.",
+      "feedback_correct": "¡Excelente! Did you see the game last night? Did + sujeto + verbo base.",
+      "feedback_wrong": "La pregunta en pasado empieza con 'Did' (no 'Do') y después va 'see', no 'saw'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "saw", "kind": "text", "text": "saw" },
+          { "id": "do", "kind": "text", "text": "Do" },
+          { "id": "game", "kind": "text", "text": "the game last night?" },
+          { "id": "see", "kind": "text", "text": "see" },
+          { "id": "you", "kind": "text", "text": "you" },
+          { "id": "did", "kind": "text", "text": "Did" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu pregunta" },
+        "validation": { "rule": "ordered-match", "answer": ["did", "you", "see", "game"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "En pasado: el verbo va en pasado para afirmar (went, ate); para negar y preguntar se usa did o didn't con el verbo base.",
+    "tomorrow": [
+      "Cuenta tu fin de semana: 'I watched a movie and I went to the park'.",
+      "Pregunta a alguien: 'Did you finish your homework?'."
+    ]
+  }
+}

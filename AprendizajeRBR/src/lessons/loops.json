@@ -1,0 +1,89 @@
+{
+  "id": "loops",
+  "subject": "programacion",
+  "title": "Bucles",
+  "engine": "universal",
+  "hook": "Para dibujar un cuadrado, un robot podría recibir 8 órdenes… o solo 4. El truco se llama bucle.",
+  "explore": {
+    "instructions": "Arma un bucle que dibuje un cuadrado y piensa qué figura saldría si cambiaras cuántas veces se repite.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "gira", "kind": "text", "text": "gira 90° a la derecha" },
+        { "id": "fin", "kind": "text", "text": "FIN REPITE" },
+        { "id": "repite", "kind": "text", "text": "REPITE 4 VECES" },
+        { "id": "avanza", "kind": "text", "text": "avanza 10 pasos" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+      "validation": { "rule": "ordered-match", "answer": ["repite", "avanza", "gira", "fin"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Arma un bucle que haga aplaudir al robot 3 veces.",
+      "hint": "REPITE abre el bucle, lo que se repite va en medio y FIN REPITE lo cierra.",
+      "feedback_correct": "¡Correcto! Con tres piezas el robot aplaude tres veces… y con las mismas tres podría aplaudir cien.",
+      "feedback_wrong": "Un bucle empieza con REPITE, después va la acción que se repite y termina con FIN REPITE.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "fin", "kind": "text", "text": "FIN REPITE" },
+          { "id": "aplaude", "kind": "text", "text": "aplaude" },
+          { "id": "repite", "kind": "text", "text": "REPITE 3 VECES" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["repite", "aplaude", "fin"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Dibuja un cuadrado: en cada vuelta el robot primero avanza y luego gira. Sobra una pieza.",
+      "hint": "Un cuadrado tiene 4 lados iguales y 4 esquinas.",
+      "feedback_correct": "¡Bien! Repetir 4 veces «avanzar y girar 90°» forma un cuadrado.",
+      "feedback_wrong": "Un cuadrado tiene 4 lados: usa REPITE 4 VECES y, dentro, primero avanza y después gira.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "gira", "kind": "text", "text": "gira 90° a la derecha" },
+          { "id": "repite-3", "kind": "text", "text": "REPITE 3 VECES" },
+          { "id": "fin", "kind": "text", "text": "FIN REPITE" },
+          { "id": "avanza", "kind": "text", "text": "avanza 10 pasos" },
+          { "id": "repite-4", "kind": "text", "text": "REPITE 4 VECES" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["repite-4", "avanza", "gira", "fin"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Hay 5 macetas en fila. En cada una el robot riega y luego avanza; al final regresa a la entrada una sola vez.",
+      "hint": "Lo que ocurre una sola vez va fuera del bucle, después de FIN REPITE.",
+      "feedback_correct": "¡Excelente! Regar y avanzar se repite 5 veces; regresar va después de FIN REPITE porque ocurre una sola vez.",
+      "feedback_wrong": "Dentro del bucle van solo las acciones de cada maceta (regar y avanzar); «regresa a la entrada» va después de FIN REPITE.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "regresa", "kind": "text", "text": "regresa a la entrada" },
+          { "id": "avanza", "kind": "text", "text": "avanza a la siguiente maceta" },
+          { "id": "repite", "kind": "text", "text": "REPITE 5 VECES" },
+          { "id": "fin", "kind": "text", "text": "FIN REPITE" },
+          { "id": "riega", "kind": "text", "text": "riega la maceta" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["repite", "riega", "avanza", "fin", "regresa"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Un bucle repite las instrucciones de su interior las veces indicadas; lo que debe ocurrir una sola vez va fuera.",
+    "tomorrow": [
+      "Las recetas también tienen bucles: «bate 20 veces» o «revuelve hasta que espese».",
+      "Si copias y pegas lo mismo muchas veces, pregúntate: ¿esto podría ser un bucle?"
+    ]
+  }
+}

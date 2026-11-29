@@ -1,0 +1,93 @@
+{
+  "id": "states-of-matter",
+  "subject": "ciencias",
+  "title": "Cambios de estado de la materia",
+  "engine": "universal",
+  "hook": "Un hielo olvidado en la mesa termina como charco… y si esperas, el charco desaparece. ¿A dónde se fue?",
+  "explore": {
+    "instructions": "Ordena los tres estados del agua del más frío al más caliente y piensa qué tuvo que pasar entre uno y otro.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "vapor", "kind": "text", "text": "Gas: vapor de agua" },
+        { "id": "hielo", "kind": "text", "text": "Sólido: hielo" },
+        { "id": "liquida", "kind": "text", "text": "Líquido: agua" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Del más frío al más caliente" },
+      "validation": { "rule": "ordered-match", "answer": ["hielo", "liquida", "vapor"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Ordena los estados del agua del más frío al más caliente.",
+      "hint": "Al calentarse, el hielo se derrite; si el agua sigue calentándose, hierve y se vuelve vapor.",
+      "feedback_correct": "¡Correcto! Hielo, agua líquida y vapor: al recibir calor, el agua pasa de sólido a líquido y de líquido a gas.",
+      "feedback_wrong": "Piensa qué pasa al calentar: primero se derrite el hielo y después el agua hierve.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "liquida", "kind": "text", "text": "Agua líquida" },
+          { "id": "vapor", "kind": "text", "text": "Vapor de agua" },
+          { "id": "hielo", "kind": "text", "text": "Hielo" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Del más frío al más caliente" },
+        "validation": { "rule": "ordered-match", "answer": ["hielo", "liquida", "vapor"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Calientas un hielo hasta que todo se vuelve vapor. Ordena estados y cambios. Sobra un cambio.",
+      "hint": "Al calentar solo ocurren la fusión y la ebullición; la condensación ocurre al enfriar.",
+      "feedback_correct": "¡Muy bien! Al calentar, el hielo se funde en agua líquida y luego el agua hierve hasta convertirse en vapor.",
+      "feedback_wrong": "Alterna estado y cambio: hielo, fusión, agua, ebullición, vapor. La condensación ocurre al enfriar: déjala fuera.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "ebullicion", "kind": "text", "text": "Ebullición: el agua hierve" },
+          { "id": "hielo", "kind": "text", "text": "Hielo" },
+          { "id": "condensacion", "kind": "text", "text": "Condensación: el vapor se vuelve líquido" },
+          { "id": "vapor", "kind": "text", "text": "Vapor de agua" },
+          { "id": "fusion", "kind": "text", "text": "Fusión: el hielo se derrite" },
+          { "id": "liquida", "kind": "text", "text": "Agua líquida" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Al calentar" },
+        "validation": { "rule": "ordered-match", "answer": ["hielo", "fusion", "liquida", "ebullicion", "vapor"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Ahora al revés: el vapor se enfría hasta convertirse en hielo. Ordena estados y cambios. Sobra un cambio.",
+      "hint": "Al enfriar, el gas se condensa y después el líquido se solidifica.",
+      "feedback_correct": "¡Excelente! Al perder calor: vapor, condensación, agua líquida, solidificación y hielo.",
+      "feedback_wrong": "Al enfriar el camino se invierte: primero condensación (gas a líquido) y luego solidificación (líquido a sólido). La fusión necesita calor.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "liquida", "kind": "text", "text": "Agua líquida" },
+          { "id": "fusion", "kind": "text", "text": "Fusión: el hielo se derrite" },
+          { "id": "hielo", "kind": "text", "text": "Hielo" },
+          { "id": "condensacion", "kind": "text", "text": "Condensación: el vapor se vuelve líquido" },
+          { "id": "vapor", "kind": "text", "text": "Vapor de agua" },
+          { "id": "solidificacion", "kind": "text", "text": "Solidificación: el agua se congela" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Al enfriar" },
+        "validation": {
+          "rule": "ordered-match",
+          "answer": ["vapor", "condensacion", "liquida", "solidificacion", "hielo"]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Al ganar calor, la materia pasa de sólido a líquido (fusión) y de líquido a gas (evaporación o ebullición); al perderlo, el camino se invierte.",
+    "tomorrow": [
+      "El espejo del baño se empaña porque el vapor de la regadera se condensa al tocarlo.",
+      "Los cubos de hielo tardan en formarse porque el agua debe perder calor para solidificarse."
+    ]
+  }
+}

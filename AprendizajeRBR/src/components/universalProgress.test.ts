@@ -4,6 +4,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { equals, sum } from '@/engines/fractions/fractionMath'
 import { fractionCompositionModel } from '@/engines/universal/activities/fractionComposition'
 import { orderingModel } from '@/engines/universal/activities/ordering'
 import { createBoard, togglePiece } from '@/engines/universal/board/board'
@@ -42,7 +43,16 @@ function play(data: unknown, pieces: string[]): EngineState[] {
 function solutionOf(lesson: Lesson, challengeIndex: number): string[] {
   const { data } = lesson.challenges[challengeIndex]
   if ('validation' in data && data.type === 'ordering') return data.validation.answer
-  if (lesson.id === 'fractions-universal') return ['medio', 'cuarto-1']
+  if ('validation' in data && data.type === 'fraction-composition') {
+    // Busca una combinación de piezas que sume la meta (como máximo 2^12 subconjuntos).
+    const { elements, validation } = data
+    for (let mask = 1; mask < 1 << elements.length; mask++) {
+      const picked = elements.filter((_, index) => mask & (1 << index))
+      if (equals(sum(picked.map((element) => element.fraction)), validation.target)) {
+        return picked.map((element) => element.id)
+      }
+    }
+  }
   throw new Error(`Falta la solución de ${lesson.id}`)
 }
 
@@ -103,9 +113,9 @@ describe.each(universal.map((lesson) => [lesson.id, lesson] as const))('progreso
 describe('useProgress al abrir la aplicación', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  it('lee de conceptia:progress el progreso de originales y copias por separado', () => {
+  it('lee de conceptia:progress el progreso de cada lección por separado', () => {
     const saved: ProgressMap = {
-      fractions: { completed: true, bestChallenge: 1 },
+      'first-conditional-universal': { completed: true, bestChallenge: 1 },
       'fractions-universal': { completed: false, bestChallenge: 0 },
       'water-cycle': { completed: false, bestChallenge: 2 },
     }

@@ -14,7 +14,7 @@ const render = (subject: Subject | null, progress: ProgressMap = {}) =>
   )
 
 const count = (html: string, pattern: RegExp) => html.match(pattern)?.length ?? 0
-const titleOf = (title: string) => `>${title}</h3>`
+const titleOf = (title: string) => `>${title}</span>`
 
 describe('Home: materias', () => {
   const html = render(null)
@@ -33,8 +33,7 @@ describe('Home: materias', () => {
     expect(done).toContain(`1 de ${lessons.length} lecciones completadas`)
     expect(count(done, />1 completada</g)).toBe(1)
     expect(count(done, />0 completadas</g)).toBe(3)
-    expect(count(done, />2 lecciones</g)).toBe(2)
-    expect(count(done, />1 lección</g)).toBe(2)
+    expect(count(done, />5 lecciones</g)).toBe(4)
   })
 })
 
@@ -50,26 +49,47 @@ describe('Home: lecciones de una materia', () => {
   it.each(subjectOrder)('%s: un botón por lección y otro para volver', (subject) => {
     const html = render(subject)
     const list = getLessonsBySubject(subject)
-    expect(count(html, /<button/g)).toBe(list.length + 1)
+    // Cada tarjeta: el botón que la despliega y el de empezar (oculto mientras está cerrada).
+    expect(count(html, /<button/g)).toBe(list.length * 2 + 1)
+    expect(count(html, /aria-expanded="false"/g)).toBe(list.length)
     expect(count(html, /<article/g)).toBe(list.length)
     expect(html).toContain(`aria-label="Lecciones de ${subjectInfo[subject].label}"`)
     expect(html).toContain('Materias')
   })
 
   it.each([
-    ['ingles', 'First conditional'],
-    ['matematicas', 'Fracciones equivalentes'],
-  ] as const)('%s muestra la lección original junto a su copia universal', (subject, title) => {
+    [
+      'matematicas',
+      [
+        'Fracciones equivalentes',
+        'Suma de fracciones con distinto denominador',
+        'Jerarquía de operaciones',
+        'Resta de fracciones',
+        'Ecuaciones de primer grado',
+      ],
+    ],
+    ['ingles', ['First conditional', 'Second conditional', 'Present perfect', 'Simple past', 'Preguntas con Do y Does']],
+    [
+      'ciencias',
+      [
+        'Ciclo del agua',
+        'Cambios de estado de la materia',
+        'Cadenas alimentarias',
+        'El viaje de la digestión',
+        'Niveles de organización de los seres vivos',
+      ],
+    ],
+    ['programacion', ['Secuencia de un algoritmo', 'Condicionales', 'Bucles', 'Variables', 'Funciones']],
+  ] as const)('%s muestra sus cinco lecciones', (subject, titles) => {
     const html = render(subject)
-    expect(html).toContain(titleOf(title))
-    expect(html).toContain(titleOf(`${title} (universal)`))
+    for (const title of titles) expect(html).toContain(titleOf(title))
   })
 
-  it('refleja el progreso de cada tarjeta sin mezclar la original con la copia', () => {
-    const html = render('matematicas', { fractions: { completed: true, bestChallenge: 1 } })
+  it('refleja el progreso de cada tarjeta por separado', () => {
+    const html = render('matematicas', { 'fractions-universal': { completed: true, bestChallenge: 1 } })
     expect(count(html, />Completada</g)).toBe(1)
-    expect(count(html, />Sin empezar</g)).toBe(1)
+    expect(count(html, />Sin empezar</g)).toBe(4)
     expect(html).toContain('Repetir<span class="srOnly"> Fracciones equivalentes</span>')
-    expect(html).toContain('Empezar<span class="srOnly"> Fracciones equivalentes (universal)</span>')
+    expect(html).toContain('Empezar<span class="srOnly"> Jerarquía de operaciones</span>')
   })
 })

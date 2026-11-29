@@ -1,0 +1,102 @@
+{
+  "id": "present-perfect",
+  "subject": "ingles",
+  "title": "Present perfect",
+  "engine": "universal",
+  "hook": "¿Alguna vez has visto la nieve? En inglés, las experiencias de tu vida se cuentan con 'have' + participio.",
+  "explore": {
+    "instructions": "Arma una experiencia con 'have' o 'has' más el participio, y compara qué combinaciones suenan bien.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "lang": "en",
+      "elements": [
+        { "id": "visited", "kind": "text", "text": "visited" },
+        { "id": "i", "kind": "text", "text": "I" },
+        { "id": "has", "kind": "text", "text": "has" },
+        { "id": "mexico", "kind": "text", "text": "Mexico City" },
+        { "id": "have", "kind": "text", "text": "have" },
+        { "id": "visit", "kind": "text", "text": "visit" }
+      ],
+      "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+      "validation": { "rule": "ordered-match", "answer": ["i", "have", "visited", "mexico"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Arma: he visitado Londres.",
+      "hint": "Con I, you, we y they se usa 'have'; el verbo va en participio (visited).",
+      "feedback_correct": "¡Bien! I have visited London: have + participio.",
+      "feedback_wrong": "Revisa: con 'I' va 'have', y el verbo va en participio, 'visited', no 'visit'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "london", "kind": "text", "text": "London" },
+          { "id": "have", "kind": "text", "text": "have" },
+          { "id": "visit", "kind": "text", "text": "visit" },
+          { "id": "i", "kind": "text", "text": "I" },
+          { "id": "has", "kind": "text", "text": "has" },
+          { "id": "visited", "kind": "text", "text": "visited" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+        "validation": { "rule": "ordered-match", "answer": ["i", "have", "visited", "london"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Arma: ella nunca ha comido sushi.",
+      "hint": "Con he, she e it se usa 'has'. 'Never' va entre 'has' y el participio.",
+      "feedback_correct": "¡Exacto! She has never eaten sushi: has + never + participio (eaten).",
+      "feedback_wrong": "Con 'she' va 'has', 'never' va antes del participio, y el participio de 'eat' es 'eaten'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "eaten", "kind": "text", "text": "eaten" },
+          { "id": "she", "kind": "text", "text": "She" },
+          { "id": "sushi", "kind": "text", "text": "sushi" },
+          { "id": "have", "kind": "text", "text": "have" },
+          { "id": "never", "kind": "text", "text": "never" },
+          { "id": "ate", "kind": "text", "text": "ate" },
+          { "id": "has", "kind": "text", "text": "has" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu oración" },
+        "validation": { "rule": "ordered-match", "answer": ["she", "has", "never", "eaten", "sushi"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Pregunta: ¿alguna vez has visto la nieve?",
+      "hint": "En las preguntas, 'have' va primero; 'ever' va justo antes del participio.",
+      "feedback_correct": "¡Excelente! Have you ever seen snow? Have + sujeto + ever + participio.",
+      "feedback_wrong": "La pregunta empieza con 'Have' (con 'you' no se usa 'has'), luego 'you ever' y el participio 'seen'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "seen", "kind": "text", "text": "seen" },
+          { "id": "has", "kind": "text", "text": "Has" },
+          { "id": "snow", "kind": "text", "text": "snow?" },
+          { "id": "you", "kind": "text", "text": "you" },
+          { "id": "saw", "kind": "text", "text": "saw" },
+          { "id": "ever", "kind": "text", "text": "ever" },
+          { "id": "have", "kind": "text", "text": "Have" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu pregunta" },
+        "validation": { "rule": "ordered-match", "answer": ["have", "you", "ever", "seen", "snow"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Para contar experiencias: have o has + participio (visited, eaten, seen).",
+    "tomorrow": [
+      "En una entrevista: 'I have worked in a team before'.",
+      "Para conocer a alguien: 'Have you ever been to…?'."
+    ]
+  }
+}

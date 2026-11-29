@@ -1,4 +1,4 @@
-// Las seis lecciones del candidato de integración se cargan y se pueden mostrar con
+// Todas las lecciones del repositorio se cargan y se pueden mostrar con
 // el shell. Renderizado sin DOM. Retirar una lección exige actualizar esta lista;
 // agregar otra, no.
 import { createElement } from 'react'
@@ -15,12 +15,26 @@ beforeAll(() => vi.stubGlobal('window', new EventTarget()))
 afterAll(() => vi.unstubAllGlobals())
 
 const catalog: [id: string, subject: Subject, engine: EngineName][] = [
-  ['fractions', 'matematicas', 'fraction-bars'],
   ['fractions-universal', 'matematicas', 'universal'],
-  ['first-conditional', 'ingles', 'sentence-builder'],
+  ['fraction-addition', 'matematicas', 'universal'],
+  ['order-of-operations', 'matematicas', 'universal'],
+  ['fraction-subtraction', 'matematicas', 'universal'],
+  ['linear-equations', 'matematicas', 'universal'],
   ['first-conditional-universal', 'ingles', 'universal'],
+  ['second-conditional', 'ingles', 'universal'],
+  ['present-perfect', 'ingles', 'universal'],
+  ['simple-past', 'ingles', 'universal'],
+  ['present-simple-questions', 'ingles', 'universal'],
   ['water-cycle', 'ciencias', 'universal'],
+  ['states-of-matter', 'ciencias', 'universal'],
+  ['food-chain', 'ciencias', 'universal'],
+  ['digestion', 'ciencias', 'universal'],
+  ['levels-of-organization', 'ciencias', 'universal'],
   ['algorithm-sequence', 'programacion', 'universal'],
+  ['conditionals', 'programacion', 'universal'],
+  ['loops', 'programacion', 'universal'],
+  ['variables', 'programacion', 'universal'],
+  ['functions', 'programacion', 'universal'],
 ]
 
 describe.each(catalog)('lección %s', (id, subject, engine) => {

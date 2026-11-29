@@ -2,7 +2,8 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { getLessonById } from '@/lessons'
+import legacyFractions from '@/engines/fixtures/legacy-fractions.json'
+import legacyFirstConditional from '@/engines/fixtures/legacy-first-conditional.json'
 import type { EngineMode, Lesson, OrderingActivity } from '@/types'
 import EngineView from './EngineView'
 
@@ -49,14 +50,16 @@ describe('EngineView', () => {
     expect(render(universal, 'challenge')).toContain('data-engine="universal"')
   })
 
+  // Ninguna lección del repositorio usa ya los motores originales; se prueban con
+  // las lecciones heredadas guardadas como fixtures.
   it.each([
-    ['fractions', 'fraction-bars'],
-    ['first-conditional', 'sentence-builder'],
-  ])('mantiene la lección %s en su motor original', (id, engine) => {
-    const lesson = getLessonById(id)
-    expect(lesson?.engine).toBe(engine)
+    ['fraction-bars', legacyFractions],
+    ['sentence-builder', legacyFirstConditional],
+  ])('sigue dirigiendo el motor %s', (engine, fixture) => {
+    const lesson = fixture as Lesson
+    expect(lesson.engine).toBe(engine)
     for (const mode of ['explore', 'challenge'] as const) {
-      expect(render(lesson as Lesson, mode)).toContain(`data-engine="${engine}"`)
+      expect(render(lesson, mode)).toContain(`data-engine="${engine}"`)
     }
   })
 })

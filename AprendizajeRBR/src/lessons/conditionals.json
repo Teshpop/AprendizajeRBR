@@ -1,0 +1,91 @@
+{
+  "id": "conditionals",
+  "subject": "programacion",
+  "title": "Condicionales",
+  "engine": "universal",
+  "hook": "Tu celular decide solo: si la batería baja del 20 %, activa el ahorro de energía. Así toma decisiones un programa.",
+  "explore": {
+    "instructions": "Arma una decisión con SI, SI NO y FIN SI. Cambia de lugar las acciones y piensa qué haría el programa en cada caso.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "si-no", "kind": "text", "text": "SI NO" },
+        { "id": "paraguas", "kind": "text", "text": "lleva paraguas" },
+        { "id": "fin", "kind": "text", "text": "FIN SI" },
+        { "id": "si", "kind": "text", "text": "SI llueve ENTONCES" },
+        { "id": "gorra", "kind": "text", "text": "lleva gorra" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+      "validation": { "rule": "ordered-match", "answer": ["si", "paraguas", "si-no", "gorra", "fin"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Arma el programa: si llueve, lleva paraguas.",
+      "hint": "La condición va arriba, la acción en medio y FIN SI cierra el bloque.",
+      "feedback_correct": "¡Correcto! Primero se revisa la condición, luego va la acción y al final se cierra el bloque.",
+      "feedback_wrong": "Un condicional empieza con SI… ENTONCES, después va la acción y termina con FIN SI.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "paraguas", "kind": "text", "text": "lleva paraguas" },
+          { "id": "fin", "kind": "text", "text": "FIN SI" },
+          { "id": "si", "kind": "text", "text": "SI llueve ENTONCES" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["si", "paraguas", "fin"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Arma un programa que muestre «Aprobado» con calificación de 6 o más, y «Reprobado» en otro caso.",
+      "hint": "La acción del caso en que se cumple la condición va antes de SI NO; la otra, después.",
+      "feedback_correct": "¡Bien! Si la condición se cumple se muestra «Aprobado»; en cualquier otro caso, «Reprobado».",
+      "feedback_wrong": "Revisa qué mensaje va en cada caso: «Aprobado» va justo después de la condición y «Reprobado» después de SI NO.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "reprobado", "kind": "text", "text": "muestra «Reprobado»" },
+          { "id": "si", "kind": "text", "text": "SI calificación ≥ 6 ENTONCES" },
+          { "id": "fin", "kind": "text", "text": "FIN SI" },
+          { "id": "aprobado", "kind": "text", "text": "muestra «Aprobado»" },
+          { "id": "si-no", "kind": "text", "text": "SI NO" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["si", "aprobado", "si-no", "reprobado", "fin"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Programa el celular: con menos de 20 % de batería, ahorro de energía; si no, modo normal. Sobra una pieza.",
+      "hint": "No hace falta repetir nada: el programa solo decide una vez entre dos caminos.",
+      "feedback_correct": "¡Excelente! El programa elige un solo camino según la batería, igual que tu celular.",
+      "feedback_wrong": "Usa SI… ENTONCES, SI NO y FIN SI, con el ahorro de energía en el caso de batería baja. «REPITE» no forma parte de una decisión.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "normal", "kind": "text", "text": "usa el modo normal" },
+          { "id": "repite", "kind": "text", "text": "REPITE 20 VECES" },
+          { "id": "si-no", "kind": "text", "text": "SI NO" },
+          { "id": "ahorro", "kind": "text", "text": "activa el ahorro de energía" },
+          { "id": "fin", "kind": "text", "text": "FIN SI" },
+          { "id": "si", "kind": "text", "text": "SI batería < 20 % ENTONCES" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["si", "ahorro", "si-no", "normal", "fin"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Un condicional ejecuta una acción solo si se cumple una condición: SI… ENTONCES, SI NO y FIN SI.",
+    "tomorrow": [
+      "Muchas apps usan condicionales: si no hay internet, muestran un aviso.",
+      "Decide como un programa: si termino la tarea, entonces juego; si no, sigo estudiando."
+    ]
+  }
+}

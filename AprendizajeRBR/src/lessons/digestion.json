@@ -1,0 +1,92 @@
+{
+  "id": "digestion",
+  "subject": "ciencias",
+  "title": "El viaje de la digestión",
+  "engine": "universal",
+  "hook": "La torta que comiste en el recreo no se queda en tu estómago: hace un viaje de varios metros por tu cuerpo.",
+  "explore": {
+    "instructions": "Ordena los órganos por donde pasa la comida, desde que entra hasta el final del recorrido.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "estomago", "kind": "text", "text": "Estómago" },
+        { "id": "grueso", "kind": "text", "text": "Intestino grueso" },
+        { "id": "boca", "kind": "text", "text": "Boca" },
+        { "id": "delgado", "kind": "text", "text": "Intestino delgado" },
+        { "id": "esofago", "kind": "text", "text": "Esófago" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "El recorrido de la comida" },
+      "validation": { "rule": "ordered-match", "answer": ["boca", "esofago", "estomago", "delgado", "grueso"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Ordena los órganos por donde pasa la comida.",
+      "hint": "Después de tragar, la comida baja por un tubo hasta el estómago; los intestinos van al final.",
+      "feedback_correct": "¡Correcto! Boca, esófago, estómago, intestino delgado e intestino grueso.",
+      "feedback_wrong": "Sigue el camino: entra por la boca, baja por el esófago al estómago y luego pasa al intestino delgado antes que al grueso.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "delgado", "kind": "text", "text": "Intestino delgado" },
+          { "id": "boca", "kind": "text", "text": "Boca" },
+          { "id": "grueso", "kind": "text", "text": "Intestino grueso" },
+          { "id": "esofago", "kind": "text", "text": "Esófago" },
+          { "id": "estomago", "kind": "text", "text": "Estómago" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "El recorrido de la comida" },
+        "validation": { "rule": "ordered-match", "answer": ["boca", "esofago", "estomago", "delgado", "grueso"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "¿Qué pasa en cada parada? Ordena lo que le ocurre a la comida, desde la boca.",
+      "hint": "Primero se tritura, luego viaja, se deshace con jugos, se absorben los nutrientes y al final el agua.",
+      "feedback_correct": "¡Bien! Se tritura, baja, se deshace, sus nutrientes pasan a la sangre y al final se absorbe el agua.",
+      "feedback_wrong": "Piensa en el orden de los órganos: boca (triturar), esófago (bajar), estómago (jugos), intestino delgado (nutrientes) e intestino grueso (agua).",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "nutrientes", "kind": "text", "text": "Los nutrientes pasan a la sangre" },
+          { "id": "baja", "kind": "text", "text": "El esófago lleva la comida al estómago" },
+          { "id": "agua", "kind": "text", "text": "Se absorbe el agua y se forman los desechos" },
+          { "id": "tritura", "kind": "text", "text": "Los dientes trituran y la saliva ablanda la comida" },
+          { "id": "jugos", "kind": "text", "text": "Los jugos gástricos deshacen la comida" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Lo que le pasa a la comida" },
+        "validation": { "rule": "ordered-match", "answer": ["tritura", "baja", "jugos", "nutrientes", "agua"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Sigue el viaje de una manzana. Una pieza es una idea equivocada: déjala fuera.",
+      "hint": "Los pulmones son para respirar: la comida nunca pasa por ellos.",
+      "feedback_correct": "¡Excelente! Masticas, tragas, el estómago la mezcla y el intestino delgado aprovecha sus nutrientes.",
+      "feedback_wrong": "Revisa el orden de los órganos y deja fuera la idea de los pulmones: la comida va por el tubo digestivo, no por el respiratorio.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "estomago", "kind": "text", "text": "El estómago la mezcla con jugos gástricos" },
+          { "id": "pulmones", "kind": "text", "text": "Los pulmones absorben su azúcar" },
+          { "id": "traga", "kind": "text", "text": "La tragas y baja por el esófago" },
+          { "id": "intestino", "kind": "text", "text": "El intestino delgado absorbe sus nutrientes" },
+          { "id": "mastica", "kind": "text", "text": "Muerdes y masticas la manzana" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "El viaje de la manzana" },
+        "validation": { "rule": "ordered-match", "answer": ["mastica", "traga", "estomago", "intestino"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "La digestión convierte la comida en nutrientes: boca, esófago, estómago, intestino delgado (absorbe nutrientes) e intestino grueso (absorbe agua).",
+    "tomorrow": [
+      "Masticar bien ayuda: el estómago recibe la comida más fácil de deshacer.",
+      "Tomar agua y comer fibra ayuda al intestino grueso a hacer su trabajo."
+    ]
+  }
+}

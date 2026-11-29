@@ -1,0 +1,93 @@
+{
+  "id": "linear-equations",
+  "subject": "matematicas",
+  "title": "Ecuaciones de primer grado",
+  "engine": "universal",
+  "hook": "Compraste un juego y te sobraron $30 de tus $200. ¿Cuánto costó? Una ecuación encuentra el número que falta.",
+  "explore": {
+    "instructions": "Ordena los pasos para despejar x y fíjate qué operación se usa para «deshacer» la suma.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "resultado", "kind": "text", "text": "x = 4" },
+        { "id": "ecuacion", "kind": "text", "text": "x + 3 = 7" },
+        { "id": "despeje", "kind": "text", "text": "x = 7 − 3" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Tu procedimiento" },
+      "validation": { "rule": "ordered-match", "answer": ["ecuacion", "despeje", "resultado"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Resuelve x + 5 = 12. Ordena los pasos.",
+      "hint": "Para quitar el + 5 de un lado, réstalo en el otro.",
+      "feedback_correct": "¡Correcto! El + 5 pasa restando: x = 12 − 5 = 7.",
+      "feedback_wrong": "Empieza por la ecuación, después pasa el 5 restando y al final calcula x.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "despeje", "kind": "text", "text": "x = 12 − 5" },
+          { "id": "resultado", "kind": "text", "text": "x = 7" },
+          { "id": "ecuacion", "kind": "text", "text": "x + 5 = 12" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu procedimiento" },
+        "validation": { "rule": "ordered-match", "answer": ["ecuacion", "despeje", "resultado"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Resuelve 2x = 10. Sobran dos pasos.",
+      "hint": "2x significa 2 por x: lo contrario de multiplicar es dividir.",
+      "feedback_correct": "¡Bien! El 2 multiplica, así que pasa dividiendo: x = 10 ÷ 2 = 5.",
+      "feedback_wrong": "El 2 está multiplicando a x, no sumando: pásalo dividiendo, no restando.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "resta-erronea", "kind": "text", "text": "x = 10 − 2" },
+          { "id": "ecuacion", "kind": "text", "text": "2x = 10" },
+          { "id": "resultado", "kind": "text", "text": "x = 5" },
+          { "id": "resultado-erroneo", "kind": "text", "text": "x = 8" },
+          { "id": "despeje", "kind": "text", "text": "x = 10 ÷ 2" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu procedimiento" },
+        "validation": { "rule": "ordered-match", "answer": ["ecuacion", "despeje", "resultado"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Resuelve 3x + 2 = 14 en dos despejes. Sobran dos pasos.",
+      "hint": "Primero quita el + 2 restando; después quita el 3 dividiendo.",
+      "feedback_correct": "¡Excelente! 3x = 14 − 2 = 12 y luego x = 12 ÷ 3 = 4. Comprueba: 3 × 4 + 2 = 14.",
+      "feedback_wrong": "Despeja de afuera hacia adentro: primero pasa el 2 restando y después el 3 dividiendo.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "divide", "kind": "text", "text": "x = 12 ÷ 3" },
+          { "id": "suma-erronea", "kind": "text", "text": "3x = 14 + 2" },
+          { "id": "ecuacion", "kind": "text", "text": "3x + 2 = 14" },
+          { "id": "resultado", "kind": "text", "text": "x = 4" },
+          { "id": "resta-erronea", "kind": "text", "text": "x = 12 − 3" },
+          { "id": "resta", "kind": "text", "text": "3x = 14 − 2" },
+          { "id": "simplifica", "kind": "text", "text": "3x = 12" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu procedimiento" },
+        "validation": {
+          "rule": "ordered-match",
+          "answer": ["ecuacion", "resta", "simplifica", "divide", "resultado"]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Para despejar x, aplica la operación contraria en el otro lado: lo que suma pasa restando y lo que multiplica pasa dividiendo.",
+    "tomorrow": [
+      "Si pagaste $50 por 2 boletos iguales, 2x = 50: cada uno costó $25.",
+      "Si te sobraron $30 de $200, x + 30 = 200: el juego costó $170."
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "food-chain",
+  "subject": "ciencias",
+  "title": "Cadenas alimentarias",
+  "engine": "universal",
+  "hook": "Cuando comes una ensalada aprovechas energía que empezó en el Sol. ¿Cómo viaja esa energía de un ser vivo a otro?",
+  "explore": {
+    "instructions": "Ordena por dónde pasa la energía, empezando por el Sol, y piensa quién se come a quién.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "conejo", "kind": "text", "text": "Conejo" },
+        { "id": "sol", "kind": "text", "text": "Sol" },
+        { "id": "zorro", "kind": "text", "text": "Zorro" },
+        { "id": "pasto", "kind": "text", "text": "Pasto" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "El camino de la energía" },
+      "validation": { "rule": "ordered-match", "answer": ["sol", "pasto", "conejo", "zorro"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Ordena la cadena alimentaria empezando por la fuente de energía.",
+      "hint": "El pasto fabrica su alimento con la luz; el conejo come pasto y el zorro come conejos.",
+      "feedback_correct": "¡Correcto! Sol → pasto → conejo → zorro. La energía pasa de quien es comido a quien se lo come.",
+      "feedback_wrong": "Sigue la energía: viene del Sol, la captura la planta y luego pasa a quien se la come.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "zorro", "kind": "text", "text": "Zorro" },
+          { "id": "pasto", "kind": "text", "text": "Pasto" },
+          { "id": "sol", "kind": "text", "text": "Sol" },
+          { "id": "conejo", "kind": "text", "text": "Conejo" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "El camino de la energía" },
+        "validation": { "rule": "ordered-match", "answer": ["sol", "pasto", "conejo", "zorro"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "En el mar también hay cadenas. Ordénala del productor al consumidor terciario.",
+      "hint": "Primero va quien hace fotosíntesis; después, cada animal se come al anterior.",
+      "feedback_correct": "¡Bien! Algas, camarón, pez y gaviota: cada nivel obtiene su energía del anterior.",
+      "feedback_wrong": "Empieza por el productor (las algas) y sigue con quien se come a cada uno.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "pez", "kind": "text", "text": "Pez (consumidor secundario)" },
+          { "id": "gaviota", "kind": "text", "text": "Gaviota (consumidor terciario)" },
+          { "id": "algas", "kind": "text", "text": "Algas (productor)" },
+          { "id": "camaron", "kind": "text", "text": "Camarón (consumidor primario)" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Cadena marina" },
+        "validation": { "rule": "ordered-match", "answer": ["algas", "camaron", "pez", "gaviota"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "En una milpa: ordena la cadena de cinco eslabones, desde el Sol.",
+      "hint": "El saltamontes come hojas de maíz, la rana come insectos y la serpiente come ranas.",
+      "feedback_correct": "¡Excelente! Sol → maíz → saltamontes → rana → serpiente. En cada paso se pierde energía; por eso hay menos depredadores que plantas.",
+      "feedback_wrong": "Pregúntate quién se come a quién: la rana come saltamontes y la serpiente come ranas.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "rana", "kind": "text", "text": "Rana" },
+          { "id": "sol", "kind": "text", "text": "Sol" },
+          { "id": "serpiente", "kind": "text", "text": "Serpiente" },
+          { "id": "maiz", "kind": "text", "text": "Planta de maíz" },
+          { "id": "saltamontes", "kind": "text", "text": "Saltamontes" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Cadena de la milpa" },
+        "validation": { "rule": "ordered-match", "answer": ["sol", "maiz", "saltamontes", "rana", "serpiente"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "En una cadena alimentaria, la energía viaja en un solo sentido: del Sol a los productores y de ellos a los consumidores.",
+    "tomorrow": [
+      "Si desaparece un eslabón, como los insectos, también se afectan los animales que dependen de él.",
+      "Cuando comes frutas y verduras te alimentas directamente de productores."
+    ]
+  }
+}
