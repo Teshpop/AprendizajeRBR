@@ -18,15 +18,23 @@ const catalog: [id: string, subject: Subject, engine: EngineName][] = [
   ['fractions-universal', 'matematicas', 'universal'],
   ['fraction-addition', 'matematicas', 'universal'],
   ['order-of-operations', 'matematicas', 'universal'],
+  ['fraction-subtraction', 'matematicas', 'universal'],
+  ['linear-equations', 'matematicas', 'universal'],
   ['first-conditional-universal', 'ingles', 'universal'],
   ['second-conditional', 'ingles', 'universal'],
   ['present-perfect', 'ingles', 'universal'],
+  ['simple-past', 'ingles', 'universal'],
+  ['present-simple-questions', 'ingles', 'universal'],
   ['water-cycle', 'ciencias', 'universal'],
   ['states-of-matter', 'ciencias', 'universal'],
   ['food-chain', 'ciencias', 'universal'],
+  ['digestion', 'ciencias', 'universal'],
+  ['levels-of-organization', 'ciencias', 'universal'],
   ['algorithm-sequence', 'programacion', 'universal'],
   ['conditionals', 'programacion', 'universal'],
   ['loops', 'programacion', 'universal'],
+  ['variables', 'programacion', 'universal'],
+  ['functions', 'programacion', 'universal'],
 ]
 
 describe.each(catalog)('lección %s', (id, subject, engine) => {

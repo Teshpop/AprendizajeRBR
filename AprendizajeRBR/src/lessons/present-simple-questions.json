@@ -1,0 +1,98 @@
+{
+  "id": "present-simple-questions",
+  "subject": "ingles",
+  "title": "Preguntas con Do y Does",
+  "engine": "universal",
+  "hook": "¿Te gusta la pizza? ¿Tu amiga juega fútbol? Para preguntar en presente, el inglés necesita un ayudante: do o does.",
+  "explore": {
+    "instructions": "Arma una pregunta y compara qué pasa si usas 'Do' o 'Does'.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "lang": "en",
+      "elements": [
+        { "id": "like", "kind": "text", "text": "like" },
+        { "id": "does", "kind": "text", "text": "Does" },
+        { "id": "pizza", "kind": "text", "text": "pizza?" },
+        { "id": "do", "kind": "text", "text": "Do" },
+        { "id": "you", "kind": "text", "text": "you" }
+      ],
+      "layout": { "direction": "inline", "answerLabel": "Tu pregunta" },
+      "validation": { "rule": "ordered-match", "answer": ["do", "you", "like", "pizza"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Pregunta: ¿ellos juegan fútbol?",
+      "hint": "Con I, you, we y they se usa 'Do'.",
+      "feedback_correct": "¡Bien! Do they play soccer? Do + sujeto + verbo.",
+      "feedback_wrong": "Con 'they' va 'Do', y la pregunta empieza por él: Do they play…?",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "soccer", "kind": "text", "text": "soccer?" },
+          { "id": "they", "kind": "text", "text": "they" },
+          { "id": "does", "kind": "text", "text": "Does" },
+          { "id": "play", "kind": "text", "text": "play" },
+          { "id": "do", "kind": "text", "text": "Do" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu pregunta" },
+        "validation": { "rule": "ordered-match", "answer": ["do", "they", "play", "soccer"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Pregunta: ¿ella toca la guitarra?",
+      "hint": "Con he, she e it se usa 'Does', y el verbo pierde la -s.",
+      "feedback_correct": "¡Exacto! Does she play the guitar? La -s ya está en 'does', por eso el verbo va sin ella.",
+      "feedback_wrong": "Con 'she' va 'Does', y como 'does' ya lleva la -s, el verbo queda 'play', no 'plays'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "plays", "kind": "text", "text": "plays" },
+          { "id": "do", "kind": "text", "text": "Do" },
+          { "id": "guitar", "kind": "text", "text": "the guitar?" },
+          { "id": "she", "kind": "text", "text": "she" },
+          { "id": "play", "kind": "text", "text": "play" },
+          { "id": "does", "kind": "text", "text": "Does" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu pregunta" },
+        "validation": { "rule": "ordered-match", "answer": ["does", "she", "play", "guitar"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Pregunta: ¿dónde trabaja tu hermano?",
+      "hint": "Palabra de pregunta + does + sujeto + verbo base.",
+      "feedback_correct": "¡Excelente! Where does your brother work? La palabra de pregunta va primero y luego la misma fórmula.",
+      "feedback_wrong": "Empieza con 'Where', luego 'does' (tu hermano = he) y el verbo sin -s: 'work?'.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "lang": "en",
+        "elements": [
+          { "id": "works", "kind": "text", "text": "works?" },
+          { "id": "brother", "kind": "text", "text": "your brother" },
+          { "id": "where", "kind": "text", "text": "Where" },
+          { "id": "do", "kind": "text", "text": "do" },
+          { "id": "work", "kind": "text", "text": "work?" },
+          { "id": "does", "kind": "text", "text": "does" }
+        ],
+        "layout": { "direction": "inline", "answerLabel": "Tu pregunta" },
+        "validation": { "rule": "ordered-match", "answer": ["where", "does", "brother", "work"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Para preguntar en presente: Do o Does + sujeto + verbo base. Con he, she e it se usa Does y el verbo pierde la -s.",
+    "tomorrow": [
+      "Conoce a alguien: 'Do you like music? What do you do?'.",
+      "Pregunta por otros: 'Does your teacher give homework?'."
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "levels-of-organization",
+  "subject": "ciencias",
+  "title": "Niveles de organización de los seres vivos",
+  "engine": "universal",
+  "hook": "Tu corazón está hecho de millones de piezas diminutas que trabajan en equipo. ¿Cómo se pasa de una célula a un ser vivo completo?",
+  "explore": {
+    "instructions": "Ordena los niveles del más pequeño al más grande y piensa cómo cada uno está hecho del anterior.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "organo", "kind": "text", "text": "Órgano" },
+        { "id": "celula", "kind": "text", "text": "Célula" },
+        { "id": "organismo", "kind": "text", "text": "Organismo" },
+        { "id": "tejido", "kind": "text", "text": "Tejido" },
+        { "id": "sistema", "kind": "text", "text": "Sistema" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "De lo más pequeño a lo más grande" },
+      "validation": { "rule": "ordered-match", "answer": ["celula", "tejido", "organo", "sistema", "organismo"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Ordena los niveles de organización del más pequeño al más grande.",
+      "hint": "Muchas células iguales forman un tejido; varios tejidos forman un órgano.",
+      "feedback_correct": "¡Correcto! Célula, tejido, órgano, sistema y organismo: cada nivel está hecho del anterior.",
+      "feedback_wrong": "Empieza por la célula, la unidad más pequeña de la vida, y pregúntate qué se forma al juntar varias.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "sistema", "kind": "text", "text": "Sistema" },
+          { "id": "tejido", "kind": "text", "text": "Tejido" },
+          { "id": "organismo", "kind": "text", "text": "Organismo" },
+          { "id": "celula", "kind": "text", "text": "Célula" },
+          { "id": "organo", "kind": "text", "text": "Órgano" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "De lo más pequeño a lo más grande" },
+        "validation": { "rule": "ordered-match", "answer": ["celula", "tejido", "organo", "sistema", "organismo"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Ordena este ejemplo del cuerpo humano, de lo más pequeño a lo más grande.",
+      "hint": "El corazón es un órgano y forma parte del sistema circulatorio.",
+      "feedback_correct": "¡Bien! Célula muscular, tejido muscular, corazón, sistema circulatorio y ser humano.",
+      "feedback_wrong": "Ubica primero el corazón: es un órgano. Lo que lo forma va antes y el sistema al que pertenece va después.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "corazon", "kind": "text", "text": "Corazón" },
+          { "id": "humano", "kind": "text", "text": "Ser humano" },
+          { "id": "tejido", "kind": "text", "text": "Tejido muscular del corazón" },
+          { "id": "sistema", "kind": "text", "text": "Sistema circulatorio" },
+          { "id": "celula", "kind": "text", "text": "Célula muscular del corazón" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Del cuerpo humano" },
+        "validation": { "rule": "ordered-match", "answer": ["celula", "tejido", "corazon", "sistema", "humano"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Las plantas también se organizan así. Ordena este ejemplo de una planta de frijol.",
+      "hint": "La hoja es un órgano; junto con el tallo forma el sistema de brotes.",
+      "feedback_correct": "¡Excelente! Célula, tejido, hoja, sistema de brotes y planta: el mismo patrón que en tu cuerpo.",
+      "feedback_wrong": "Ubica primero la hoja: es un órgano. Antes van sus células y su tejido; después, el sistema y la planta completa.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "sistema", "kind": "text", "text": "Sistema de brotes (tallo y hojas)" },
+          { "id": "celula", "kind": "text", "text": "Célula de la hoja" },
+          { "id": "planta", "kind": "text", "text": "Planta de frijol" },
+          { "id": "hoja", "kind": "text", "text": "Hoja" },
+          { "id": "tejido", "kind": "text", "text": "Tejido de la hoja" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "De la planta" },
+        "validation": { "rule": "ordered-match", "answer": ["celula", "tejido", "hoja", "sistema", "planta"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Los seres vivos se organizan en niveles: células forman tejidos, los tejidos forman órganos, los órganos forman sistemas y los sistemas, un organismo.",
+    "tomorrow": [
+      "Cuando te raspas, tu piel repara su tejido fabricando nuevas células.",
+      "Cuidar un órgano, como el corazón con ejercicio, ayuda a todo su sistema."
+    ]
+  }
+}

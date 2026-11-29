@@ -1,0 +1,91 @@
+{
+  "id": "functions",
+  "subject": "programacion",
+  "title": "Funciones",
+  "engine": "universal",
+  "hook": "Si cada mañana repites «lávate, vístete, desayuna», podrías llamarlo simplemente «prepárate». Eso es una función.",
+  "explore": {
+    "instructions": "Arma una función que salude y después úsala. Fíjate qué partes van dentro de la función y cuál va fuera.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "llamada", "kind": "text", "text": "saludar(«Ana»)" },
+        { "id": "fin", "kind": "text", "text": "FIN FUNCIÓN" },
+        { "id": "define", "kind": "text", "text": "FUNCIÓN saludar(nombre)" },
+        { "id": "cuerpo", "kind": "text", "text": "muestra «Hola, » + nombre" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+      "validation": { "rule": "ordered-match", "answer": ["define", "cuerpo", "fin", "llamada"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Define la función aplaudir y después úsala una vez.",
+      "hint": "Primero se define (FUNCIÓN … FIN FUNCIÓN) y luego se llama por su nombre.",
+      "feedback_correct": "¡Correcto! La función se define una vez y después se llama por su nombre.",
+      "feedback_wrong": "Una función se define primero, con su contenido entre FUNCIÓN y FIN FUNCIÓN; la llamada va al final.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "llamada", "kind": "text", "text": "aplaudir()" },
+          { "id": "cuerpo", "kind": "text", "text": "aplaude" },
+          { "id": "define", "kind": "text", "text": "FUNCIÓN aplaudir()" },
+          { "id": "fin", "kind": "text", "text": "FIN FUNCIÓN" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["define", "cuerpo", "fin", "llamada"] }
+      }
+    },
+    {
+      "id": "c2",
+      "prompt": "Crea una función que devuelva el doble de un número y muestra el doble de 4. Sobra una pieza.",
+      "hint": "Dentro de la función se usa el parámetro n; fuera, se llama con el número que quieras.",
+      "feedback_correct": "¡Bien! doble(4) envía 4 como n, la función devuelve 4 × 2 y se muestra 8.",
+      "feedback_wrong": "La variable n solo existe dentro de la función: afuera hay que llamar a doble(4) para obtener el resultado.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "fin", "kind": "text", "text": "FIN FUNCIÓN" },
+          { "id": "fuera", "kind": "text", "text": "muestra n × 2" },
+          { "id": "define", "kind": "text", "text": "FUNCIÓN doble(n)" },
+          { "id": "llamada", "kind": "text", "text": "muestra doble(4)" },
+          { "id": "devuelve", "kind": "text", "text": "devuelve n × 2" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["define", "devuelve", "fin", "llamada"] }
+      }
+    },
+    {
+      "id": "c3",
+      "prompt": "Define una función que calcule el área de un rectángulo y úsala dos veces: primero 3 × 4 y luego 5 × 2. Sobra una pieza.",
+      "hint": "El área de un rectángulo es base por altura. La misma función sirve para los dos rectángulos.",
+      "feedback_correct": "¡Excelente! Una sola definición calcula el área de cualquier rectángulo: 12 y luego 10.",
+      "feedback_wrong": "El área se calcula multiplicando base por altura, no sumando. Define la función una vez y después llámala dos veces.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "llamada-2", "kind": "text", "text": "muestra area(5, 2)" },
+          { "id": "suma", "kind": "text", "text": "devuelve base + altura" },
+          { "id": "fin", "kind": "text", "text": "FIN FUNCIÓN" },
+          { "id": "llamada-1", "kind": "text", "text": "muestra area(3, 4)" },
+          { "id": "define", "kind": "text", "text": "FUNCIÓN area(base, altura)" },
+          { "id": "devuelve", "kind": "text", "text": "devuelve base × altura" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Tu programa" },
+        "validation": { "rule": "ordered-match", "answer": ["define", "devuelve", "fin", "llamada-1", "llamada-2"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Una función agrupa instrucciones bajo un nombre: se define una vez y se puede llamar las veces que quieras, con datos distintos.",
+    "tomorrow": [
+      "Los botones de las apps llaman funciones: «enviar», «guardar» o «compartir».",
+      "Cuando una tarea se repite con pequeños cambios, piensa qué datos podrían ser sus parámetros."
+    ]
+  }
+}
