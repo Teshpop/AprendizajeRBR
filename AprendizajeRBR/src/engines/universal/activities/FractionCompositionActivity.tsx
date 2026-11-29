@@ -112,7 +112,7 @@ function FractionCompositionActivity({ data, mode, locked, onChange }: EnginePro
           </DropZone>
         </div>
 
-        <p className={base.status} aria-live="polite">
+        <p className={`${base.status} ${styles.total}`} aria-live="polite">
           Llevas: <strong>{format(total)}</strong>
           {reachedTargetInExplore(data, board, mode) && <span className={styles.match}> ¡Igualaste la meta!</span>}
         </p>

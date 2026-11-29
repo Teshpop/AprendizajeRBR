@@ -7,31 +7,47 @@
   width: 100%;
 }
 
-/* Zona de suelta: sin padding horizontal para que la barra empiece en x = 0,
-   alineada con la meta. */
+/* Zona de suelta: hueco hundido. Sin padding horizontal para que la barra empiece en
+   x = 0, alineada con la meta. */
 .zone {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   padding-block: var(--space-2);
   border-radius: var(--radius-md);
-  background: var(--color-background);
-  outline: 2px dashed var(--color-border);
-  outline-offset: 2px;
+  background: var(--subject-soft, var(--color-background));
+  box-shadow: var(--shadow-well);
+  outline: 3px dashed color-mix(in oklch, var(--subject-color, var(--color-text)) 65%, var(--color-text));
+  outline-offset: 3px;
   transition:
-    background-color 120ms,
-    outline-color 120ms;
+    background-color 150ms,
+    outline-color 150ms;
 }
 
 .zoneOver {
-  background: var(--subject-soft, var(--color-selected));
+  background: color-mix(
+    in oklch,
+    var(--subject-color, var(--color-text)) 25%,
+    var(--subject-soft, var(--color-background))
+  );
   outline-color: var(--subject-color, var(--color-text));
 }
 
-/* El texto comunica el logro; el color y el peso solo lo destacan. */
+/* Total actual, como píldora de arcilla. */
+.total strong {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0.125rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-clay-sm);
+  font-weight: 900;
+}
+
+/* El texto comunica el logro; el peso solo lo destaca. */
 .match {
-  color: var(--subject-color, var(--color-text));
-  font-weight: 700;
+  margin-left: var(--space-2);
+  font-weight: 900;
 }
 
 .bar {
@@ -47,13 +63,14 @@
 
 .guideWhole {
   fill: none;
-  stroke: var(--color-border);
+  stroke: var(--color-text);
+  stroke-opacity: 0.2;
   stroke-width: 2;
   stroke-dasharray: 6 4;
 }
 
 .guideTarget {
-  stroke: var(--subject-color, var(--color-text));
+  stroke: var(--color-text);
   stroke-width: 3;
   stroke-dasharray: 6 4;
 }
@@ -79,16 +96,20 @@
 .hint {
   min-height: calc(var(--touch-target) + 2 * var(--space-2));
   padding: var(--space-4);
+  color: var(--color-muted);
   font-size: 0.875rem;
+  font-weight: 800;
   pointer-events: none;
 }
 
-/* Sin borde ni padding horizontal: no alteran la proporción del dibujo. El ancho
-   mínimo táctil (44 px) viene de la pieza base. */
+/* Ficha de arcilla clara bajo la barra de color. Sin padding horizontal: no altera la
+   proporción del dibujo. El ancho mínimo táctil (44 px) viene de la pieza base. */
 button.piece {
   flex: none;
-  padding: var(--space-2) 0 0;
-  border-width: 0;
+  padding: 0.375rem 0 0.25rem;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .pieceContent {
