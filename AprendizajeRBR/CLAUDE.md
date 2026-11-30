@@ -292,3 +292,65 @@ El ejemplo muestra la forma de los datos con un solo reto; la lección definitiv
   }
 }
 ```
+
+## 16. Estado actual del proyecto (actualizaciones posteriores al MVP)
+> **Esta sección prevalece** sobre lo anterior cuando se contradicen (en especial §2, §3, §5 `/lessons`, §8 `subject`, §14 y el ejemplo de §15, que describen el MVP original de 2 lecciones).
+
+### 16.1 Alcance actual
+- **4 materias** (`Subject`): `matematicas`, `ingles`, `ciencias` y `programacion`.
+- **20 lecciones, 5 por materia**, todas con el engine `universal` y **3 retos** de dificultad creciente:
+
+| Materia | Lecciones (`id`) |
+|---|---|
+| Matemáticas | `fractions-universal`, `fraction-addition`, `fraction-subtraction`, `order-of-operations`, `linear-equations` |
+| Inglés | `first-conditional-universal`, `second-conditional`, `present-perfect`, `simple-past`, `present-simple-questions` |
+| Ciencias | `water-cycle`, `states-of-matter`, `food-chain`, `digestion`, `levels-of-organization` |
+| Programación | `algorithm-sequence`, `conditionals`, `loops`, `variables`, `functions` |
+
+- Agregar lecciones y materias **sí está permitido** (deja sin efecto la restricción "solo las 2 definidas" de §3).
+
+### 16.2 Engine `universal`
+- Vive en `src/engines/universal/` y `EngineView` lo elige con `engine: "universal"`. Su contrato está en `src/types/universal.ts`.
+- Cada `explore.data` y cada `challenges[i].data` es una **actividad autocontenida** (`schemaVersion: 1`) de uno de dos tipos:
+  - `ordering`: piezas de texto que se ordenan en ranuras. `validation: { rule: "ordered-match", answer: [ids] }`; `answer.length` es el número de ranuras. Opcional: `lang` (p. ej. `"en"`) y `layout: { direction: "inline" | "stacked", answerLabel }`.
+  - `fraction-composition`: piezas de fracción que se suman hasta igualar una meta. `validation: { rule: "fraction-sum-equals", target: { num, den } }`.
+- Cada elemento declara su propio `id` (minúsculas, dígitos y guiones, único en la actividad); no se usan las posiciones `p0`, `p1`…
+- Límites del esquema (los aplica `validateActivity`): de 1 a 12 elementos; piezas con `num` y `den` de 1 a 12; meta con `num` de 1 a 24 y `den` de 1 a 12; enteros seguros.
+- Una actividad mal configurada muestra un error (`ConfigError`, `ActivityErrorBoundary`) sin romper el resto de la app.
+- Los engines `fraction-bars` y `sentence-builder` siguen en el código, pero **ninguna lección los usa**.
+
+### 16.3 Receta para crear una lección
+1. Trabaja en la rama `content/nuevas-lecciones` (ver §16.7).
+2. Crea `src/lessons/<id>.json` con `engine: "universal"`; el cargador lo detecta solo.
+3. Usa el **mismo tipo de actividad** en la exploración y en los 3 retos.
+4. Cumple las reglas pedagógicas que comprueba `lessons.test.ts`:
+   - `ordering`: al menos 2 ranuras, textos de 80 caracteres como máximo y **un único orden válido**. Las piezas distractoras van en `elements` pero no en `answer`. En inglés, declara `"lang": "en"`.
+   - `fraction-composition`: meta ≤ 2, piezas que suman ≤ 3 y denominadores con color propio (1, 2, 3, 4, 6, 8 o 12). Cada reto debe tener solución, y `feedback_correct` debe valer para cualquier combinación correcta.
+5. Actualiza `src/components/lessonCatalog.test.ts` (lista de lecciones) y los conteos de `src/pages/Home.test.ts` (lecciones por materia).
+6. Verifica con `npm run lint`, `npm test` y `npm run build`, y juega la lección completa en escritorio y móvil.
+
+### 16.4 Cargador de lecciones
+- `src/lessons/index.ts` carga todos los `*.json` de la carpeta con `import.meta.glob` y los filtra con `selectLessons` (`validateLesson.ts`).
+- Un JSON inválido o con `id` repetido se omite con `console.warn` y el resto sigue funcionando. Las lecciones se ordenan por nombre de archivo.
+- Exporta `lessons`, `getLessonById(id)` y `getLessonsBySubject(subject)`.
+
+### 16.5 Lecciones heredadas
+- `fractions.json` y `first-conditional.json` (engines originales) ya no son lecciones: están en `src/engines/fixtures/` como `legacy-*.json`, porque `parity.test.ts` y `EngineView.test.ts` siguen probando los engines originales con esos datos.
+- Sus versiones universales se llaman "Fracciones equivalentes" y "First conditional", y conservan los `id` `fractions-universal` y `first-conditional-universal`, que son las claves de su progreso.
+
+### 16.6 Diseño de la Home
+- Colores de las materias nuevas en `index.css`: `--color-science(-soft/-on)` y `--color-programming(-soft/-on)`.
+- **`LessonCard` es un acordeón**: cerrada solo muestra el título y un chevron; al pulsarla despliega estado, gancho, recorrido, mejor intento y el botón Empezar (`aria-expanded`, `aria-controls`, detalles con `hidden`). Solo hay una abierta a la vez, todas aparecen cerradas al cambiar de materia, y la que se abre se desplaza a la vista.
+- **Contenedor de lecciones** (`.lessonPanel`): en escritorio la vista de materia tiene altura fija (`clamp(22rem, calc(100dvh - 15rem), 44rem)`) y la lista se desplaza dentro, así la página no se alarga ni se estira el banner. En móvil la lista sigue el flujo normal de la página.
+- Detalles que evitan que la página vuelva a crecer: `.subjectView` usa `flex: none` y `grid-template-rows: minmax(0, 1fr)`, y `.card` lleva `position: relative` para que la lista recorte el texto `.srOnly`.
+
+### 16.7 Flujo de ramas y Pull Requests
+- **Lecciones nuevas: siempre en `content/nuevas-lecciones`.** No se crean ramas nuevas para contenido. Antes de empezar, sincronízala con `develop` (`git merge origin/develop`). Después de cada merge no se borra.
+- Cambios visuales: `style/polish-responsive`.
+- Todo entra a `develop` por Pull Request aprobado por la otra persona, con **Create a merge commit**.
+- Sin `gh` instalado, el PR se abre con el enlace `https://github.com/Teshpop/AprendizajeRBR/compare/develop...<rama>`.
+
+### 16.8 Pruebas añadidas
+- `validateLesson.test.ts` comprueba que **todas las lecciones usan el engine universal**.
+- `universalProgress.test.ts` busca automáticamente una combinación de piezas que resuelva cada reto de fracciones, así cubre las lecciones nuevas sin escribir sus soluciones a mano.
+- `LessonCard.test.ts` cubre el acordeón: cerrada oculta los detalles, abierta los muestra, y el botón controla su región.
