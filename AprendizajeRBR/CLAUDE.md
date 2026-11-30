@@ -354,3 +354,12 @@ El ejemplo muestra la forma de los datos con un solo reto; la lección definitiv
 - `validateLesson.test.ts` comprueba que **todas las lecciones usan el engine universal**.
 - `universalProgress.test.ts` busca automáticamente una combinación de piezas que resuelva cada reto de fracciones, así cubre las lecciones nuevas sin escribir sus soluciones a mano.
 - `LessonCard.test.ts` cubre el acordeón: cerrada oculta los detalles, abierta los muestra, y el botón controla su región.
+
+### 16.9 «Crea tu lección» (contenido de los usuarios)
+- Pantalla `pages/CreateContent.tsx`, accesible desde la tarjeta «¿Quieres enseñar algo?» de la Home. Reúne la guía (`CreatorGuide`), la subida (`LessonUploader`) y la lista de lecciones guardadas (`CustomLessonList`).
+- El usuario sube una lección por archivo `.json` (hasta 100 KB) o pegando el JSON. Solo se aceptan lecciones con `engine: "universal"`.
+- **Validación** en `components/customLessons.ts` (`checkCustomLesson`, `checkLessonText`): reutiliza `getInvalidReason`, `validateActivity` (con retos que deben tener solución) y `getPedagogicalIssues`, que ahora vive en `engines/universal/schema/pedagogy.ts` y comparten la app y `lessons.test.ts`. Además exige un `id` en minúsculas con guiones que no sea de una lección del repositorio, de 1 a 10 retos y textos largos de hasta 300 caracteres. Devuelve todos los problemas en español y con su ubicación.
+- **Persistencia** en `hooks/useCustomLessons.ts`, clave `conceptia:custom-lessons`, siempre dentro de `try/catch` (deja sin efecto el «solo en `useProgress.ts`» de §9: ahora son dos puntos). Máximo 30 lecciones. Si el navegador no permite guardar, no se cambia el estado y se avisa. Subir una lección con el mismo `id` que otra propia la reemplaza.
+- `App.tsx` combina las lecciones del repositorio con las propias y pasa la lista a `Home` (props `lessons`, `customIds`, `onCreate`) y a `Lesson` (prop `lesson`). Las propias llevan la etiqueta «Creada por ti» en `LessonCard` y registran progreso con su `id`.
+- Plantillas descargables en `src/lessons/templates/` (fuera del alcance del cargador `./*.json`). Los ejemplos de la guía están en `components/creatorExamples.ts` y se prueban con el validador.
+- Sin backend: lo subido solo existe en ese navegador. Auditoría y cuestionario de testeo en `docs/crea-tu-leccion-auditoria.md`.

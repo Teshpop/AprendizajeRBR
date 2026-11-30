@@ -1,0 +1,48 @@
+{
+  "id": "mi-leccion-ordenar",
+  "subject": "ciencias",
+  "title": "Mi lección: las fases de la Luna",
+  "engine": "universal",
+  "hook": "Cada noche la Luna parece cambiar de forma. ¿En qué orden se ven sus fases?",
+  "explore": {
+    "instructions": "Ordena las fases como creas que ocurren y lee la secuencia que se forma.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "ordering",
+      "elements": [
+        { "id": "llena", "kind": "text", "text": "Luna llena" },
+        { "id": "nueva", "kind": "text", "text": "Luna nueva" },
+        { "id": "menguante", "kind": "text", "text": "Cuarto menguante" },
+        { "id": "creciente", "kind": "text", "text": "Cuarto creciente" }
+      ],
+      "layout": { "direction": "stacked", "answerLabel": "Fases de la Luna" },
+      "validation": { "rule": "ordered-match", "answer": ["nueva", "creciente", "llena", "menguante"] }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Ordena las cuatro fases principales empezando por la luna nueva.",
+      "hint": "Después de la luna nueva, la parte iluminada crece hasta verse completa.",
+      "feedback_correct": "¡Correcto! Nueva, cuarto creciente, llena y cuarto menguante.",
+      "feedback_wrong": "Todavía no. Tras la luna nueva la parte iluminada crece hasta la luna llena y luego mengua.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "ordering",
+        "elements": [
+          { "id": "menguante", "kind": "text", "text": "Cuarto menguante" },
+          { "id": "nueva", "kind": "text", "text": "Luna nueva" },
+          { "id": "creciente", "kind": "text", "text": "Cuarto creciente" },
+          { "id": "llena", "kind": "text", "text": "Luna llena" },
+          { "id": "eclipse", "kind": "text", "text": "Eclipse de Sol" }
+        ],
+        "layout": { "direction": "stacked", "answerLabel": "Fases de la Luna" },
+        "validation": { "rule": "ordered-match", "answer": ["nueva", "creciente", "llena", "menguante"] }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "La Luna pasa por las fases nueva, cuarto creciente, llena y cuarto menguante en unos 29 días.",
+    "tomorrow": ["Mira el cielo esta noche y adivina en qué fase está la Luna."]
+  }
+}

@@ -4,13 +4,26 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { subjectInfo, subjectOrder } from '@/components'
-import { getLessonsBySubject, lessons } from '@/lessons'
-import type { ProgressMap, Subject } from '@/types'
+import { getLessonsBySubject, lessons, orderingTemplate } from '@/lessons'
+import type { Lesson, ProgressMap, Subject } from '@/types'
 import Home from './Home'
 
-const render = (subject: Subject | null, progress: ProgressMap = {}) =>
+const render = (
+  subject: Subject | null,
+  progress: ProgressMap = {},
+  list: Lesson[] = lessons,
+  customIds: ReadonlySet<string> = new Set(),
+) =>
   renderToStaticMarkup(
-    createElement(Home, { subject, progress, onSelectSubject: vi.fn(), onSelectLesson: vi.fn() }),
+    createElement(Home, {
+      lessons: list,
+      customIds,
+      subject,
+      progress,
+      onSelectSubject: vi.fn(),
+      onSelectLesson: vi.fn(),
+      onCreate: vi.fn(),
+    }),
   )
 
 const count = (html: string, pattern: RegExp) => html.match(pattern)?.length ?? 0
@@ -19,8 +32,9 @@ const titleOf = (title: string) => `>${title}</span>`
 describe('Home: materias', () => {
   const html = render(null)
 
-  it('ofrece un botón por cada materia con lecciones, en su orden', () => {
-    expect(count(html, /<button/g)).toBe(4)
+  it('ofrece un botón por cada materia con lecciones, en su orden, y otro para crear', () => {
+    expect(count(html, /<button/g)).toBe(5)
+    expect(html).toContain('Crea tu lección')
     const positions = subjectOrder.map((subject) => html.indexOf(`>${subjectInfo[subject].label}</span>`))
     expect(positions.every((position) => position >= 0)).toBe(true)
     expect(positions).toEqual([...positions].sort((a, b) => a - b))
@@ -91,5 +105,24 @@ describe('Home: lecciones de una materia', () => {
     expect(count(html, />Sin empezar</g)).toBe(4)
     expect(html).toContain('Repetir<span class="srOnly"> Fracciones equivalentes</span>')
     expect(html).toContain('Empezar<span class="srOnly"> Jerarquía de operaciones</span>')
+  })
+})
+
+describe('Home: lecciones creadas por el usuario', () => {
+  const custom = { ...orderingTemplate, id: 'mi-leccion-propia' } as Lesson
+  const list = [...lessons, custom]
+
+  it('aparecen en su materia con la etiqueta «Creada por ti»', () => {
+    const html = render(custom.subject, {}, list, new Set([custom.id]))
+    expect(html).toContain(titleOf(custom.title))
+    expect(count(html, /Creada por ti/g)).toBe(1)
+  })
+
+  it('cuentan en el total de lecciones', () => {
+    expect(render(null, {}, list, new Set([custom.id]))).toContain(`0 de ${list.length} lecciones completadas`)
+  })
+
+  it('las del repositorio no llevan la etiqueta', () => {
+    expect(render(custom.subject)).not.toContain('Creada por ti')
   })
 })

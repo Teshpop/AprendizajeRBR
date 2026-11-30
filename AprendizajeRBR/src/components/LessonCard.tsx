@@ -26,11 +26,13 @@ interface LessonCardProps {
   progress: LessonProgress | undefined
   /** Cerrada solo muestra el título; abierta, todo lo necesario para empezar. */
   expanded: boolean
+  /** Lección creada por el usuario: se marca con una etiqueta. */
+  custom?: boolean
   onToggle: () => void
   onSelect: () => void
 }
 
-function LessonCard({ lesson, progress, expanded, onToggle, onSelect }: LessonCardProps) {
+function LessonCard({ lesson, progress, expanded, custom = false, onToggle, onSelect }: LessonCardProps) {
   const detailsId = useId()
   const cardRef = useRef<HTMLElement>(null)
 
@@ -59,7 +61,10 @@ function LessonCard({ lesson, progress, expanded, onToggle, onSelect }: LessonCa
           onClick={onToggle}
           className={styles.toggle}
         >
-          <span className={styles.title}>{lesson.title}</span>
+          <span className={styles.titleGroup}>
+            <span className={styles.title}>{lesson.title}</span>
+            {custom && <span className={styles.customTag}>Creada por ti</span>}
+          </span>
           <span aria-hidden="true" className={styles.chevron}>
             <Icon name="chevronRight" size={22} />
           </span>

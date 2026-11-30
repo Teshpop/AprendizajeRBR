@@ -15,3 +15,11 @@ export function getLessonById(id: string): Lesson | undefined {
 export function getLessonsBySubject(subject: Subject): Lesson[] {
   return lessons.filter((lesson) => lesson.subject === subject)
 }
+
+// Validación estructural, para comprobar también las lecciones que suben los usuarios.
+export { getInvalidReason } from './validateLesson'
+
+// Plantillas descargables para crear lecciones. Están en una subcarpeta para que el
+// cargador (`./*.json`) no las trate como lecciones.
+export { default as orderingTemplate } from './templates/plantilla-ordenar.json'
+export { default as fractionTemplate } from './templates/plantilla-fracciones.json'

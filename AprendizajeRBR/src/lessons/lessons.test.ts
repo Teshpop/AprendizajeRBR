@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sum, toRatio } from '@/engines/fractions/fractionMath'
+import { getPedagogicalIssues } from '@/engines/universal/schema/pedagogy'
 import { validateActivity } from '@/engines/universal/schema/validateActivity'
 import type { EngineName, Fraction, Subject, UniversalActivity } from '@/types'
 import { lessons } from './index'
@@ -28,38 +28,6 @@ const dataValidators: Record<EngineName, (data: unknown) => boolean> = {
   'fraction-bars': (data) => isObject(data) && isFraction(data.target) && isListOf(data.pieces, isFraction),
   'sentence-builder': (data) => isObject(data) && isListOf(data.pieces, isText) && isListOf(data.answer, isText),
   universal: (data) => validateActivity(data).ok,
-}
-
-const MAX_TEXT_LENGTH = 80
-/** Denominadores con color propio en las barras. */
-const LEGIBLE_DENOMINATORS = [1, 2, 3, 4, 6, 8, 12]
-
-/**
- * Reglas pedagógicas de una lección universal (la aplicación no las exige).
- * Recibe actividades ya validadas: la de exploración y las de los retos.
- */
-function getPedagogicalIssues(activities: UniversalActivity[]): string[] {
-  const issues: string[] = []
-  if (new Set(activities.map((activity) => activity.type)).size > 1) {
-    issues.push('la exploración y los retos usan tipos de actividad distintos')
-  }
-  for (const activity of activities) {
-    if (activity.type === 'ordering') {
-      if (activity.validation.answer.length < 2) issues.push('hay menos de 2 ranuras')
-      if (activity.elements.some((element) => element.text.length > MAX_TEXT_LENGTH)) {
-        issues.push(`hay textos de más de ${MAX_TEXT_LENGTH} caracteres`)
-      }
-    } else {
-      const pieces: Fraction[] = activity.elements.map((element) => element.fraction)
-      const { target } = activity.validation
-      if (toRatio(target) > 2) issues.push('la meta vale más de 2')
-      if (toRatio(sum(pieces)) > 3) issues.push('las piezas suman más de 3')
-      if ([...pieces, target].some(({ den }) => !LEGIBLE_DENOMINATORS.includes(den))) {
-        issues.push('hay denominadores sin color propio')
-      }
-    }
-  }
-  return issues
 }
 
 /** Cada texto de `answer` debe estar en `pieces` al menos tantas veces como se usa. */

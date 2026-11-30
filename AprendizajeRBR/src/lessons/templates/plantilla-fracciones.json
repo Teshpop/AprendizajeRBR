@@ -1,0 +1,44 @@
+{
+  "id": "mi-leccion-fracciones",
+  "subject": "matematicas",
+  "title": "Mi lección: completar el entero",
+  "engine": "universal",
+  "hook": "Para llenar una jarra puedes usar vasos de distintos tamaños. ¿Cuáles juntos llenan exactamente la jarra?",
+  "explore": {
+    "instructions": "Combina piezas en la barra y compara su largo con la meta.",
+    "data": {
+      "schemaVersion": 1,
+      "type": "fraction-composition",
+      "elements": [
+        { "id": "medio", "kind": "fraction", "fraction": { "num": 1, "den": 2 } },
+        { "id": "cuarto-1", "kind": "fraction", "fraction": { "num": 1, "den": 4 } },
+        { "id": "cuarto-2", "kind": "fraction", "fraction": { "num": 1, "den": 4 } }
+      ],
+      "validation": { "rule": "fraction-sum-equals", "target": { "num": 1, "den": 1 } }
+    }
+  },
+  "challenges": [
+    {
+      "id": "c1",
+      "prompt": "Llena exactamente un entero con las piezas.",
+      "hint": "Dos cuartos ocupan lo mismo que un medio.",
+      "feedback_correct": "¡Bien! Tus piezas suman exactamente un entero.",
+      "feedback_wrong": "Todavía no suman un entero. Pasa todo a cuartos y cuenta cuántos tienes.",
+      "data": {
+        "schemaVersion": 1,
+        "type": "fraction-composition",
+        "elements": [
+          { "id": "medio", "kind": "fraction", "fraction": { "num": 1, "den": 2 } },
+          { "id": "cuarto-1", "kind": "fraction", "fraction": { "num": 1, "den": 4 } },
+          { "id": "cuarto-2", "kind": "fraction", "fraction": { "num": 1, "den": 4 } },
+          { "id": "octavo", "kind": "fraction", "fraction": { "num": 1, "den": 8 } }
+        ],
+        "validation": { "rule": "fraction-sum-equals", "target": { "num": 1, "den": 1 } }
+      }
+    }
+  ],
+  "summary": {
+    "rule": "Fracciones distintas pueden sumar lo mismo: 1/2 + 1/4 + 1/4 = 1.",
+    "tomorrow": ["Al medir ingredientes, combina tazas de distintos tamaños para llegar a la cantidad exacta."]
+  }
+}

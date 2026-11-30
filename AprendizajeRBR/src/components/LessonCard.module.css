@@ -177,3 +177,19 @@
 .action {
   align-self: stretch;
 }
+
+.titleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  align-items: flex-start;
+}
+
+.customTag {
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-clay-sm);
+  font-size: 0.75rem;
+  font-weight: 900;
+}

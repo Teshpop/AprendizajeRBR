@@ -199,6 +199,53 @@
   text-align: center;
 }
 
+/* Acceso a «Crea tu lección», debajo de las materias. */
+.create {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-clay);
+}
+
+.createIcon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.125rem;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-clay-sm);
+}
+
+.createTitle {
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.createLead {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.createAction {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 48rem) {
+  .create {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .createAction {
+    grid-column: auto;
+  }
+}
+
 @media (min-width: 48rem) {
   .home {
     gap: var(--space-6);

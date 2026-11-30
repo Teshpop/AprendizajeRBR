@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Icon, Illustration, LessonCard, SubjectCard, subjectInfo, subjectOrder } from '@/components'
 import { useReveal } from '@/hooks'
-import { getLessonsBySubject, lessons } from '@/lessons'
 import type { Lesson, ProgressMap, Subject } from '@/types'
 import styles from './Home.module.css'
 
@@ -18,14 +17,19 @@ const countCompleted = (list: Lesson[], progress: ProgressMap) =>
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
 
 interface HomeProps {
+  /** Lecciones del repositorio y las que creó el usuario. */
+  lessons: Lesson[]
+  /** Ids de las lecciones creadas por el usuario. */
+  customIds: ReadonlySet<string>
   progress: ProgressMap
   /** Materia abierta; `null` muestra la lista de materias. */
   subject: Subject | null
   onSelectSubject: (subject: Subject | null) => void
   onSelectLesson: (lessonId: string) => void
+  onCreate: () => void
 }
 
-function Home({ progress, subject, onSelectSubject, onSelectLesson }: HomeProps) {
+function Home({ lessons, customIds, progress, subject, onSelectSubject, onSelectLesson, onCreate }: HomeProps) {
   const homeRef = useRef<HTMLElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   // `undefined` hasta el primer efecto: distingue el montaje inicial de un cambio de vista.
@@ -36,6 +40,7 @@ function Home({ progress, subject, onSelectSubject, onSelectLesson }: HomeProps)
   const [openLesson, setOpenLesson] = useState<{ subject: Subject; id: string } | null>(null)
   const openLessonId = openLesson?.subject === subject ? openLesson.id : null
 
+  const getLessonsBySubject = (item: Subject) => lessons.filter((lesson) => lesson.subject === item)
   const completed = countCompleted(lessons, progress)
   const subjects = subjectOrder.filter((item) => getLessonsBySubject(item).length > 0)
 
@@ -89,6 +94,19 @@ function Home({ progress, subject, onSelectSubject, onSelectLesson }: HomeProps)
               )
             })}
           </ul>
+          <div data-reveal className={styles.create}>
+            <span aria-hidden="true" className={styles.createIcon}>
+              <Icon name="plus" size={26} />
+            </span>
+            <div className={styles.createText}>
+              <p className={styles.createTitle}>¿Quieres enseñar algo?</p>
+              <p className={styles.createLead}>Crea tu propia lección con nuestra guía y juégala aquí mismo.</p>
+            </div>
+            <button type="button" onClick={onCreate} className={`button buttonPrimary ${styles.createAction}`}>
+              Crea tu lección
+              <Icon name="arrowRight" />
+            </button>
+          </div>
         </section>
       ) : (
         <section className={`${styles.section} ${styles.subjectView} ${subjectClasses[subject]}`}>
@@ -117,6 +135,7 @@ function Home({ progress, subject, onSelectSubject, onSelectLesson }: HomeProps)
                   <LessonCard
                     lesson={lesson}
                     progress={progress[lesson.id]}
+                    custom={customIds.has(lesson.id)}
                     expanded={openLessonId === lesson.id}
                     onToggle={() => setOpenLesson(openLessonId === lesson.id ? null : { subject, id: lesson.id })}
                     onSelect={() => onSelectLesson(lesson.id)}

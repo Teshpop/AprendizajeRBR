@@ -1,17 +1,16 @@
 import { Icon, LessonShell } from '@/components'
-import { getLessonById } from '@/lessons'
-import type { UseProgressResult } from '@/types'
+import type { Lesson as LessonData, UseProgressResult } from '@/types'
 import styles from './Lesson.module.css'
 
 interface LessonProps {
-  lessonId: string
+  /** `undefined` si no existe: p. ej. una lección propia que se eliminó. */
+  lesson: LessonData | undefined
   onChallengePassed: UseProgressResult['recordChallenge']
   onComplete: UseProgressResult['completeLesson']
   onExit: () => void
 }
 
-function Lesson({ lessonId, onChallengePassed, onComplete, onExit }: LessonProps) {
-  const lesson = getLessonById(lessonId)
+function Lesson({ lesson, onChallengePassed, onComplete, onExit }: LessonProps) {
 
   if (!lesson) {
     return (
